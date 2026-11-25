@@ -1,14 +1,27 @@
 import 'package:flutter/animation.dart' show Curves;
 import 'package:get/get.dart';
 
+import '../../core/widgets/animated_entrance.dart';
 import '../../features/activities/presentation/bindings/activities_binding.dart';
 import '../../features/activities/presentation/pages/activities_page.dart';
 import '../../features/analytics/presentation/bindings/analytics_binding.dart';
 import '../../features/analytics/presentation/pages/analytics_page.dart';
+import '../../features/billing/presentation/bindings/billing_binding.dart';
+import '../../features/billing/presentation/pages/billing_customer_page.dart';
+import '../../features/billing/presentation/pages/billing_page.dart';
+import '../../features/customers/presentation/bindings/customers_binding.dart';
+import '../../features/customers/presentation/pages/customer_profile_page.dart';
+import '../../features/customers/presentation/pages/customers_page.dart';
 import '../../features/dashboard/presentation/bindings/dashboard_binding.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
+import '../../features/employees/presentation/employees_page.dart';
 import '../../features/follow_ups/presentation/bindings/follow_ups_binding.dart';
 import '../../features/follow_ups/presentation/pages/follow_ups_page.dart';
+import '../../features/interventions/presentation/bindings/interventions_binding.dart';
+import '../../features/interventions/presentation/pages/intervention_detail_page.dart';
+import '../../features/interventions/presentation/pages/interventions_page.dart';
+import '../../features/news/presentation/bindings/news_binding.dart';
+import '../../features/news/presentation/pages/news_page.dart';
 import '../../features/pipeline/presentation/bindings/pipeline_binding.dart';
 import '../../features/pipeline/presentation/pages/pipeline_page.dart';
 import '../../features/products/presentation/bindings/products_binding.dart';
@@ -16,29 +29,18 @@ import '../../features/products/presentation/pages/products_page.dart';
 import '../../features/prospects/presentation/bindings/prospects_binding.dart';
 import '../../features/prospects/presentation/pages/prospect_details_page.dart';
 import '../../features/prospects/presentation/pages/prospects_page.dart';
+import '../../features/releases/presentation/bindings/releases_binding.dart';
+import '../../features/releases/presentation/pages/releases_page.dart';
+import '../../features/scheduling/presentation/bindings/scheduling_bindings.dart';
+import '../../features/scheduling/presentation/pages/calendar_page.dart';
+import '../../features/scheduling/presentation/pages/pending_requests_page.dart';
+import '../../features/scheduling/presentation/pages/training_page.dart';
 import '../../features/settings/presentation/bindings/settings_bindings.dart';
 import '../../features/settings/presentation/pages/connection_settings_page.dart';
 import '../../features/settings/presentation/pages/loss_reasons_settings_page.dart';
 import '../../features/settings/presentation/pages/prospect_form_options_settings_page.dart';
 import '../../features/settings/presentation/pages/stages_settings_page.dart';
-import '../../features/customers/presentation/bindings/customers_binding.dart';
-import '../../features/customers/presentation/pages/customer_profile_page.dart';
-import '../../features/customers/presentation/pages/customers_page.dart';
-import '../../features/employees/presentation/employees_page.dart';
-import '../../features/interventions/presentation/bindings/interventions_binding.dart';
-import '../../features/interventions/presentation/pages/intervention_detail_page.dart';
-import '../../features/interventions/presentation/pages/interventions_page.dart';
-import '../../features/scheduling/presentation/bindings/scheduling_bindings.dart';
-import '../../features/scheduling/presentation/pages/calendar_page.dart';
-import '../../features/scheduling/presentation/pages/pending_requests_page.dart';
-import '../../features/scheduling/presentation/pages/training_page.dart';
 import '../../features/workflow_settings/presentation/workflow_settings_page.dart';
-import '../../features/releases/presentation/bindings/releases_binding.dart';
-import '../../features/releases/presentation/pages/releases_page.dart';
-import '../../features/billing/presentation/bindings/billing_binding.dart';
-import '../../features/billing/presentation/pages/billing_customer_page.dart';
-import '../../features/billing/presentation/pages/billing_page.dart';
-import '../../core/widgets/animated_entrance.dart';
 import 'app_routes.dart';
 
 abstract final class AppPages {
@@ -50,12 +52,8 @@ abstract final class AppPages {
   /// Top-level pages cross-fade in 200 ms, detail pages slide in 220 ms.
   /// Collapsed to zero when the OS asks to reduce motion (sampled at start-up,
   /// because route definitions have no BuildContext).
-  static final _duration = AppMotion.platformReduced
-      ? Duration.zero
-      : AppMotion.page;
-  static final _detailDuration = AppMotion.platformReduced
-      ? Duration.zero
-      : AppMotion.detailPage;
+  static final _duration = AppMotion.platformReduced ? Duration.zero : AppMotion.page;
+  static final _detailDuration = AppMotion.platformReduced ? Duration.zero : AppMotion.detailPage;
 
   /// Fallback used by `GetMaterialApp` for routes without their own duration.
   static Duration get defaultDuration => _duration;
@@ -197,6 +195,14 @@ abstract final class AppPages {
       name: Routes.releases,
       page: () => const ReleasesPage(),
       binding: ReleasesBinding(),
+      transition: _transition,
+      transitionDuration: _duration,
+      curve: _curve,
+    ),
+    GetPage(
+      name: Routes.news,
+      page: () => const NewsPage(),
+      binding: NewsBinding(),
       transition: _transition,
       transitionDuration: _duration,
       curve: _curve,

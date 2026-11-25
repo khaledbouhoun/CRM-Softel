@@ -3106,6 +3106,67 @@ class AppLocalizationsAr extends AppLocalizations {
   String get prPackHint => 'منتج واحد لكل حزمة.';
 
   @override
+  String get cfgConfigure => 'تهيئة';
+
+  @override
+  String get cfgTitle => 'إعداد المنتج';
+
+  @override
+  String get cfgPlan => 'الباقة';
+
+  @override
+  String get cfgVariant => 'النسخة';
+
+  @override
+  String get cfgModules => 'الوحدات';
+
+  @override
+  String get cfgAddons => 'الملحقات';
+
+  @override
+  String get cfgIncluded => 'مشمول';
+
+  @override
+  String get cfgLevel => 'المستوى';
+
+  @override
+  String get cfgAllVariants => 'جميع النسخ مشمولة';
+
+  @override
+  String get cfgInheritsVariant => 'نفس نسخة الباقة';
+
+  @override
+  String get cfgExclusiveGroup => 'واحد فقط من المجموعة';
+
+  @override
+  String get cfgNotConfigured => 'غير مهيأ';
+
+  @override
+  String get cfgChoosePlan => 'اختر باقة.';
+
+  @override
+  String get cfgChooseVariant => 'اختر نسخة.';
+
+  @override
+  String get cfgApply => 'تطبيق';
+
+  @override
+  String cfgNeedsConfig(Object name) {
+    return 'قم بتهيئة «$name»: اختر الباقة والخيارات.';
+  }
+
+  @override
+  String cfgExclusiveError(Object name) {
+    return 'يمكن اختيار عنصر واحد فقط من المجموعة «$name».';
+  }
+
+  @override
+  String get cfgCatalogTitle => 'الباقات والوحدات';
+
+  @override
+  String get cfgCatalogEmpty => 'لا توجد باقات لهذا المنتج: يُباع كما هو.';
+
+  @override
   String get navReleases => 'إصدارات المنتجات';
 
   @override
@@ -3191,6 +3252,165 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rlAllProducts => 'كل المنتجات';
+
+  @override
+  String get navNews => 'الأخبار';
+
+  @override
+  String get newsSubtitle => 'إعلانات وأخبار تُنشر على الموقع الإلكتروني.';
+
+  @override
+  String get newsNew => 'منشور جديد';
+
+  @override
+  String get newsEdit => 'تعديل المنشور';
+
+  @override
+  String get newsFieldTitle => 'العنوان';
+
+  @override
+  String get newsFieldContent => 'المحتوى';
+
+  @override
+  String get newsContentHint => 'يدعم Markdown: نص غامق، قوائم، روابط.';
+
+  @override
+  String get newsTitleRequired => 'العنوان مطلوب.';
+
+  @override
+  String get newsContentRequired => 'المحتوى مطلوب.';
+
+  @override
+  String get newsBadgeSection => 'الشارة';
+
+  @override
+  String get newsBadgeText => 'نص الشارة';
+
+  @override
+  String get newsBadgeColor => 'اللون';
+
+  @override
+  String get newsColorNone => 'بدون';
+
+  @override
+  String get newsColorPrimary => 'أساسي';
+
+  @override
+  String get newsColorSuccess => 'نجاح';
+
+  @override
+  String get newsColorWarning => 'تحذير';
+
+  @override
+  String get newsColorDanger => 'حرج';
+
+  @override
+  String get newsColorInfo => 'معلومة';
+
+  @override
+  String get newsColorNeutral => 'محايد';
+
+  @override
+  String get newsColorCustom => 'مخصص';
+
+  @override
+  String get newsBadgeAlert => 'تنبيه هام';
+
+  @override
+  String get newsBadgeMilestone => 'إنجاز';
+
+  @override
+  String get newsBadgeSurvey => 'استبيان';
+
+  @override
+  String get newsBadgeUpdate => 'تحديث';
+
+  @override
+  String get newsImage => 'الصورة';
+
+  @override
+  String get newsImageHint => 'JPG أو PNG أو WebP أو GIF، بحد أقصى 5 ميغابايت';
+
+  @override
+  String get newsPickImage => 'اختيار صورة';
+
+  @override
+  String get newsRemoveImage => 'إزالة الصورة';
+
+  @override
+  String get newsActionSection => 'زر الإجراء';
+
+  @override
+  String get newsActionUrl => 'الرابط (مثل Google Form)';
+
+  @override
+  String get newsActionButtonText => 'نص الزر';
+
+  @override
+  String get newsButtonNeedsUrl => 'أضف رابطًا أولاً.';
+
+  @override
+  String get newsEventTime => 'موعد الحدث';
+
+  @override
+  String get newsEventTimeHint => 'نص حر، مثل: اليوم من 16:00 إلى 17:00';
+
+  @override
+  String get newsPinned => 'تثبيت في الأعلى';
+
+  @override
+  String get newsPinnedHint => 'تظهر المنشورات المثبتة قبل بقية المنشورات.';
+
+  @override
+  String get newsPublished => 'منشور';
+
+  @override
+  String get newsPublishedHint => 'ظاهر على الموقع الإلكتروني.';
+
+  @override
+  String get newsDraft => 'مسودة';
+
+  @override
+  String get newsUploading => 'جارٍ رفع الصورة…';
+
+  @override
+  String get newsNoPosts => 'لا توجد أخبار بعد';
+
+  @override
+  String get newsNoPostsHint => 'انشر أول إعلان لموقعك الإلكتروني.';
+
+  @override
+  String get newsDeleteTitle => 'حذف هذا المنشور؟';
+
+  @override
+  String get newsDeleteBody => 'سيختفي من الموقع الإلكتروني.';
+
+  @override
+  String get newsSaved => 'تم حفظ المنشور.';
+
+  @override
+  String get newsDeleted => 'تم حذف المنشور.';
+
+  @override
+  String get newsPublishedToast => 'تم النشر على الموقع الإلكتروني.';
+
+  @override
+  String get newsUnpublishedToast => 'تم سحب المنشور من الموقع الإلكتروني.';
+
+  @override
+  String get newsSearchHint => 'ابحث في الأخبار…';
+
+  @override
+  String get newsAllStatuses => 'كل الحالات';
+
+  @override
+  String get newsDateColumn => 'تاريخ النشر';
+
+  @override
+  String get newsPin => 'تثبيت';
+
+  @override
+  String get newsUnpin => 'إلغاء التثبيت';
 
   @override
   String get helpTooltip => 'مساعدة';

@@ -5608,6 +5608,120 @@ abstract class AppLocalizations {
   /// **'Un seul produit par pack.'**
   String get prPackHint;
 
+  /// No description provided for @cfgConfigure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurer'**
+  String get cfgConfigure;
+
+  /// No description provided for @cfgTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configuration du produit'**
+  String get cfgTitle;
+
+  /// No description provided for @cfgPlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formule'**
+  String get cfgPlan;
+
+  /// No description provided for @cfgVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variante'**
+  String get cfgVariant;
+
+  /// No description provided for @cfgModules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modules'**
+  String get cfgModules;
+
+  /// No description provided for @cfgAddons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Extensions'**
+  String get cfgAddons;
+
+  /// No description provided for @cfgIncluded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inclus'**
+  String get cfgIncluded;
+
+  /// No description provided for @cfgLevel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Niveau'**
+  String get cfgLevel;
+
+  /// No description provided for @cfgAllVariants.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les variantes incluses'**
+  String get cfgAllVariants;
+
+  /// No description provided for @cfgInheritsVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variante de la formule'**
+  String get cfgInheritsVariant;
+
+  /// No description provided for @cfgExclusiveGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un seul du groupe'**
+  String get cfgExclusiveGroup;
+
+  /// No description provided for @cfgNotConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non configuré'**
+  String get cfgNotConfigured;
+
+  /// No description provided for @cfgChoosePlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une formule.'**
+  String get cfgChoosePlan;
+
+  /// No description provided for @cfgChooseVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une variante.'**
+  String get cfgChooseVariant;
+
+  /// No description provided for @cfgApply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appliquer'**
+  String get cfgApply;
+
+  /// No description provided for @cfgNeedsConfig.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurez « {name} » : choisissez sa formule et ses options.'**
+  String cfgNeedsConfig(Object name);
+
+  /// No description provided for @cfgExclusiveError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un seul élément du groupe « {name} » peut être choisi.'**
+  String cfgExclusiveError(Object name);
+
+  /// No description provided for @cfgCatalogTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formules et modules'**
+  String get cfgCatalogTitle;
+
+  /// No description provided for @cfgCatalogEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce produit n’a pas de formules : il est vendu tel quel.'**
+  String get cfgCatalogEmpty;
+
   /// No description provided for @navReleases.
   ///
   /// In fr, this message translates to:
@@ -5781,6 +5895,324 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tous les produits'**
   String get rlAllProducts;
+
+  /// No description provided for @navNews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualités'**
+  String get navNews;
+
+  /// No description provided for @newsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonces et actualités publiées sur le site web.'**
+  String get newsSubtitle;
+
+  /// No description provided for @newsNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle actualité'**
+  String get newsNew;
+
+  /// No description provided for @newsEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'actualité'**
+  String get newsEdit;
+
+  /// No description provided for @newsFieldTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get newsFieldTitle;
+
+  /// No description provided for @newsFieldContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu'**
+  String get newsFieldContent;
+
+  /// No description provided for @newsContentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Markdown pris en charge : gras, listes, liens.'**
+  String get newsContentHint;
+
+  /// No description provided for @newsTitleRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le titre est obligatoire.'**
+  String get newsTitleRequired;
+
+  /// No description provided for @newsContentRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu est obligatoire.'**
+  String get newsContentRequired;
+
+  /// No description provided for @newsBadgeSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étiquette'**
+  String get newsBadgeSection;
+
+  /// No description provided for @newsBadgeText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte de l\'étiquette'**
+  String get newsBadgeText;
+
+  /// No description provided for @newsBadgeColor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur'**
+  String get newsBadgeColor;
+
+  /// No description provided for @newsColorNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune'**
+  String get newsColorNone;
+
+  /// No description provided for @newsColorPrimary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Principal'**
+  String get newsColorPrimary;
+
+  /// No description provided for @newsColorSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Succès'**
+  String get newsColorSuccess;
+
+  /// No description provided for @newsColorWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avertissement'**
+  String get newsColorWarning;
+
+  /// No description provided for @newsColorDanger.
+  ///
+  /// In fr, this message translates to:
+  /// **'Critique'**
+  String get newsColorDanger;
+
+  /// No description provided for @newsColorInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Information'**
+  String get newsColorInfo;
+
+  /// No description provided for @newsColorNeutral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Neutre'**
+  String get newsColorNeutral;
+
+  /// No description provided for @newsColorCustom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalisée'**
+  String get newsColorCustom;
+
+  /// No description provided for @newsBadgeAlert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alerte importante'**
+  String get newsBadgeAlert;
+
+  /// No description provided for @newsBadgeMilestone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réussite'**
+  String get newsBadgeMilestone;
+
+  /// No description provided for @newsBadgeSurvey.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sondage'**
+  String get newsBadgeSurvey;
+
+  /// No description provided for @newsBadgeUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour'**
+  String get newsBadgeUpdate;
+
+  /// No description provided for @newsImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image'**
+  String get newsImage;
+
+  /// No description provided for @newsImageHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'JPG, PNG, WebP ou GIF, 5 Mo maximum'**
+  String get newsImageHint;
+
+  /// No description provided for @newsPickImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une image'**
+  String get newsPickImage;
+
+  /// No description provided for @newsRemoveImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer l\'image'**
+  String get newsRemoveImage;
+
+  /// No description provided for @newsActionSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bouton d\'action'**
+  String get newsActionSection;
+
+  /// No description provided for @newsActionUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien (ex. Google Form)'**
+  String get newsActionUrl;
+
+  /// No description provided for @newsActionButtonText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du bouton'**
+  String get newsActionButtonText;
+
+  /// No description provided for @newsButtonNeedsUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez d\'abord un lien.'**
+  String get newsButtonNeedsUrl;
+
+  /// No description provided for @newsEventTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date ou horaire de l\'événement'**
+  String get newsEventTime;
+
+  /// No description provided for @newsEventTimeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte libre, ex. Aujourd\'hui de 16h à 17h'**
+  String get newsEventTimeHint;
+
+  /// No description provided for @newsPinned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épingler en haut'**
+  String get newsPinned;
+
+  /// No description provided for @newsPinnedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les actualités épinglées s\'affichent avant les autres.'**
+  String get newsPinnedHint;
+
+  /// No description provided for @newsPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié'**
+  String get newsPublished;
+
+  /// No description provided for @newsPublishedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visible sur le site web.'**
+  String get newsPublishedHint;
+
+  /// No description provided for @newsDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get newsDraft;
+
+  /// No description provided for @newsUploading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi de l\'image…'**
+  String get newsUploading;
+
+  /// No description provided for @newsNoPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune actualité'**
+  String get newsNoPosts;
+
+  /// No description provided for @newsNoPostsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiez votre première annonce pour le site web.'**
+  String get newsNoPostsHint;
+
+  /// No description provided for @newsDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette actualité ?'**
+  String get newsDeleteTitle;
+
+  /// No description provided for @newsDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle disparaîtra du site web.'**
+  String get newsDeleteBody;
+
+  /// No description provided for @newsSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualité enregistrée.'**
+  String get newsSaved;
+
+  /// No description provided for @newsDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualité supprimée.'**
+  String get newsDeleted;
+
+  /// No description provided for @newsPublishedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiée sur le site web.'**
+  String get newsPublishedToast;
+
+  /// No description provided for @newsUnpublishedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirée du site web.'**
+  String get newsUnpublishedToast;
+
+  /// No description provided for @newsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une actualité…'**
+  String get newsSearchHint;
+
+  /// No description provided for @newsAllStatuses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les statuts'**
+  String get newsAllStatuses;
+
+  /// No description provided for @newsDateColumn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication'**
+  String get newsDateColumn;
+
+  /// No description provided for @newsPin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épingler'**
+  String get newsPin;
+
+  /// No description provided for @newsUnpin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désépingler'**
+  String get newsUnpin;
 
   /// No description provided for @helpTooltip.
   ///

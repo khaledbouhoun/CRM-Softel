@@ -16,6 +16,7 @@ abstract final class Routes {
   static const afterSalesDetails = '/after-sales/:id';
   static const employees = '/employees';
   static const releases = '/releases';
+  static const news = '/news';
   static const billing = '/billing';
   static const billingDetails = '/billing/:id';
   static const workflowSettings = '/settings/workflow';

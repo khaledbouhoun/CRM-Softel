@@ -81,6 +81,7 @@ List<_Workspace> get _workspaces => [
       HugeIcons.strokeRoundedDownload04,
       HugeIcons.strokeRoundedSoftwareLicense,
     ),
+    _NavItem(Routes.news, tr.navNews, HugeIcons.strokeRoundedMegaphone01),
   ]),
   // 5. Team & workstations.
   _Workspace(tr.navWorkspaceTeam, [

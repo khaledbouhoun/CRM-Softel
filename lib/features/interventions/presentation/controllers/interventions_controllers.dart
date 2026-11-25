@@ -83,6 +83,12 @@ class InterventionsController extends GetxController {
     return load();
   }
 
+  Future<void> setSearch(String query) {
+    final value = query.trim();
+    if (value == filter.value.search) return Future.value();
+    return setFilter(filter.value.copyWith(search: value));
+  }
+
   Future<void> goToPage(int value) {
     filter.value = filter.value.copyWith(page: value);
     return load();

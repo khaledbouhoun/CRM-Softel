@@ -101,6 +101,11 @@ class ApiEndpoints {
   static String productReleaseDownload(int id) =>
       '/product-releases/$id/download';
 
+  // Website news / announcements (staff management)
+  static const news = '/news';
+  static String newsPost(int id) => '/news/$id';
+  static String newsPostImage(int id) => '/news/$id/image';
+
   // Billing (cash only): subscriptions, renewals, invoices, scanned receipts
   static const billingSubscriptions = '/billing/subscriptions';
   static String billingCustomer(int prospectId) =>

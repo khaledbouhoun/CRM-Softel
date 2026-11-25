@@ -3131,6 +3131,68 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prPackHint => 'Un seul produit par pack.';
 
   @override
+  String get cfgConfigure => 'Configurer';
+
+  @override
+  String get cfgTitle => 'Configuration du produit';
+
+  @override
+  String get cfgPlan => 'Formule';
+
+  @override
+  String get cfgVariant => 'Variante';
+
+  @override
+  String get cfgModules => 'Modules';
+
+  @override
+  String get cfgAddons => 'Extensions';
+
+  @override
+  String get cfgIncluded => 'Inclus';
+
+  @override
+  String get cfgLevel => 'Niveau';
+
+  @override
+  String get cfgAllVariants => 'Toutes les variantes incluses';
+
+  @override
+  String get cfgInheritsVariant => 'Variante de la formule';
+
+  @override
+  String get cfgExclusiveGroup => 'Un seul du groupe';
+
+  @override
+  String get cfgNotConfigured => 'Non configuré';
+
+  @override
+  String get cfgChoosePlan => 'Choisissez une formule.';
+
+  @override
+  String get cfgChooseVariant => 'Choisissez une variante.';
+
+  @override
+  String get cfgApply => 'Appliquer';
+
+  @override
+  String cfgNeedsConfig(Object name) {
+    return 'Configurez « $name » : choisissez sa formule et ses options.';
+  }
+
+  @override
+  String cfgExclusiveError(Object name) {
+    return 'Un seul élément du groupe « $name » peut être choisi.';
+  }
+
+  @override
+  String get cfgCatalogTitle => 'Formules et modules';
+
+  @override
+  String get cfgCatalogEmpty =>
+      'Ce produit n’a pas de formules : il est vendu tel quel.';
+
+  @override
   String get navReleases => 'Mises à jour produits';
 
   @override
@@ -3217,6 +3279,168 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rlAllProducts => 'Tous les produits';
+
+  @override
+  String get navNews => 'Actualités';
+
+  @override
+  String get newsSubtitle => 'Annonces et actualités publiées sur le site web.';
+
+  @override
+  String get newsNew => 'Nouvelle actualité';
+
+  @override
+  String get newsEdit => 'Modifier l\'actualité';
+
+  @override
+  String get newsFieldTitle => 'Titre';
+
+  @override
+  String get newsFieldContent => 'Contenu';
+
+  @override
+  String get newsContentHint =>
+      'Markdown pris en charge : gras, listes, liens.';
+
+  @override
+  String get newsTitleRequired => 'Le titre est obligatoire.';
+
+  @override
+  String get newsContentRequired => 'Le contenu est obligatoire.';
+
+  @override
+  String get newsBadgeSection => 'Étiquette';
+
+  @override
+  String get newsBadgeText => 'Texte de l\'étiquette';
+
+  @override
+  String get newsBadgeColor => 'Couleur';
+
+  @override
+  String get newsColorNone => 'Aucune';
+
+  @override
+  String get newsColorPrimary => 'Principal';
+
+  @override
+  String get newsColorSuccess => 'Succès';
+
+  @override
+  String get newsColorWarning => 'Avertissement';
+
+  @override
+  String get newsColorDanger => 'Critique';
+
+  @override
+  String get newsColorInfo => 'Information';
+
+  @override
+  String get newsColorNeutral => 'Neutre';
+
+  @override
+  String get newsColorCustom => 'Personnalisée';
+
+  @override
+  String get newsBadgeAlert => 'Alerte importante';
+
+  @override
+  String get newsBadgeMilestone => 'Réussite';
+
+  @override
+  String get newsBadgeSurvey => 'Sondage';
+
+  @override
+  String get newsBadgeUpdate => 'Mise à jour';
+
+  @override
+  String get newsImage => 'Image';
+
+  @override
+  String get newsImageHint => 'JPG, PNG, WebP ou GIF, 5 Mo maximum';
+
+  @override
+  String get newsPickImage => 'Choisir une image';
+
+  @override
+  String get newsRemoveImage => 'Retirer l\'image';
+
+  @override
+  String get newsActionSection => 'Bouton d\'action';
+
+  @override
+  String get newsActionUrl => 'Lien (ex. Google Form)';
+
+  @override
+  String get newsActionButtonText => 'Texte du bouton';
+
+  @override
+  String get newsButtonNeedsUrl => 'Ajoutez d\'abord un lien.';
+
+  @override
+  String get newsEventTime => 'Date ou horaire de l\'événement';
+
+  @override
+  String get newsEventTimeHint => 'Texte libre, ex. Aujourd\'hui de 16h à 17h';
+
+  @override
+  String get newsPinned => 'Épingler en haut';
+
+  @override
+  String get newsPinnedHint =>
+      'Les actualités épinglées s\'affichent avant les autres.';
+
+  @override
+  String get newsPublished => 'Publié';
+
+  @override
+  String get newsPublishedHint => 'Visible sur le site web.';
+
+  @override
+  String get newsDraft => 'Brouillon';
+
+  @override
+  String get newsUploading => 'Envoi de l\'image…';
+
+  @override
+  String get newsNoPosts => 'Aucune actualité';
+
+  @override
+  String get newsNoPostsHint =>
+      'Publiez votre première annonce pour le site web.';
+
+  @override
+  String get newsDeleteTitle => 'Supprimer cette actualité ?';
+
+  @override
+  String get newsDeleteBody => 'Elle disparaîtra du site web.';
+
+  @override
+  String get newsSaved => 'Actualité enregistrée.';
+
+  @override
+  String get newsDeleted => 'Actualité supprimée.';
+
+  @override
+  String get newsPublishedToast => 'Publiée sur le site web.';
+
+  @override
+  String get newsUnpublishedToast => 'Retirée du site web.';
+
+  @override
+  String get newsSearchHint => 'Rechercher une actualité…';
+
+  @override
+  String get newsAllStatuses => 'Tous les statuts';
+
+  @override
+  String get newsDateColumn => 'Publication';
+
+  @override
+  String get newsPin => 'Épingler';
+
+  @override
+  String get newsUnpin => 'Désépingler';
 
   @override
   String get helpTooltip => 'Aide';

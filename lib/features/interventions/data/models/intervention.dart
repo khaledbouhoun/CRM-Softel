@@ -366,6 +366,7 @@ class InterventionFilter {
     this.assignedEmployee,
     this.prospectId,
     this.open,
+    this.search = '',
     this.page = 1,
     this.perPage = 25,
   });
@@ -379,6 +380,9 @@ class InterventionFilter {
 
   /// true = open only, false = closed only, null = all.
   final bool? open;
+
+  /// Matches the client (prospect or linked customer) name.
+  final String search;
   final int page;
   final int perPage;
 
@@ -388,7 +392,8 @@ class InterventionFilter {
       typeId != null ||
       source != null ||
       assignedEmployee != null ||
-      open != null;
+      open != null ||
+      search.isNotEmpty;
 
   Map<String, dynamic> toQuery() => {
     'status_id': statusId,
@@ -398,6 +403,7 @@ class InterventionFilter {
     'assigned_employee': assignedEmployee,
     'prospect_id': prospectId,
     'open': open,
+    if (search.isNotEmpty) 'search': search,
     'page': page,
     'per_page': perPage,
   };
@@ -409,6 +415,7 @@ class InterventionFilter {
     Object? source = _keep,
     Object? assignedEmployee = _keep,
     Object? open = _keep,
+    String? search,
     int? page,
   }) => InterventionFilter(
     statusId: identical(statusId, _keep) ? this.statusId : statusId as int?,
@@ -422,6 +429,7 @@ class InterventionFilter {
         : assignedEmployee as String?,
     prospectId: prospectId,
     open: identical(open, _keep) ? this.open : open as bool?,
+    search: search ?? this.search,
     page: page ?? this.page,
     perPage: perPage,
   );

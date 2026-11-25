@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hugeicons/hugeicons.dart';
 
 import '../../../../app/l10n/l10n.dart';
 import '../../../../app/routes/app_routes.dart';
 import '../../../../app/shell/app_shell.dart';
-import '../../../../app/shell/settings_nav.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/widgets/app_feedback.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
@@ -15,9 +15,7 @@ import '../../data/models/prospect_form_option.dart';
 import '../controllers/prospect_form_options_settings_controllers.dart';
 import '../widgets/reorderable_settings_list.dart';
 
-import 'package:hugeicons/hugeicons.dart';
-class ProspectFormOptionsSettingsPage
-    extends GetView<ProspectFormOptionsSettingsController> {
+class ProspectFormOptionsSettingsPage extends GetView<ProspectFormOptionsSettingsController> {
   const ProspectFormOptionsSettingsPage({super.key});
 
   static String _typeLabel(String type) => switch (type) {
@@ -35,15 +33,8 @@ class ProspectFormOptionsSettingsPage
 
   Future<void> _openForm([ProspectFormOption? option]) async {
     final type = controller.selectedType.value;
-    final formController = ProspectFormOptionFormController(
-      repository: Get.find(),
-      type: type,
-      initial: option,
-    );
-    final saved = await showControllerDialog<
-      ProspectFormOptionFormController,
-      ProspectFormOption
-    >(
+    final formController = ProspectFormOptionFormController(repository: Get.find(), type: type, initial: option);
+    final saved = await showControllerDialog<ProspectFormOptionFormController, ProspectFormOption>(
       controller: formController,
       builder: (c) => _ProspectFormOptionFormDialog(c),
     );
@@ -52,9 +43,7 @@ class ProspectFormOptionsSettingsPage
       return;
     }
     AppFeedback.success(
-      option == null
-          ? 'Option "${saved.name}" added successfully.'
-          : 'Option "${saved.name}" updated successfully.',
+      option == null ? 'Option "${saved.name}" added successfully.' : 'Option "${saved.name}" updated successfully.',
     );
     await controller.afterMutation();
   }
@@ -71,9 +60,7 @@ class ProspectFormOptionsSettingsPage
     }
     final result = await controller.setActive(opt, activate);
     result.isSuccess
-        ? AppFeedback.success(
-            activate ? 'Option reactivated.' : 'Option deactivated.',
-          )
+        ? AppFeedback.success(activate ? 'Option reactivated.' : 'Option deactivated.')
         : AppFeedback.error(result.error!);
   }
 
@@ -90,10 +77,7 @@ class ProspectFormOptionsSettingsPage
     if (result.isSuccess) {
       AppFeedback.success('Option deleted successfully.');
     } else {
-      AppFeedback.error(
-        result.error!,
-        prefix: 'Cannot delete: ',
-      );
+      AppFeedback.error(result.error!, prefix: 'Cannot delete: ');
     }
   }
 
@@ -106,14 +90,14 @@ class ProspectFormOptionsSettingsPage
 
   @override
   Widget build(BuildContext context) => Obx(() {
-      final readOnly = controller.isReadOnly.value;
-      final currentType = controller.selectedType.value;
-      final currentItems = controller.currentOptions;
+    final readOnly = controller.isReadOnly.value;
+    final currentType = controller.selectedType.value;
+    final currentItems = controller.currentOptions;
 
-      return AppShell(
-        route: Routes.prospectListsSettings,
-        settingsSection: currentType,
-        child: Column(
+    return AppShell(
+      route: Routes.prospectListsSettings,
+      settingsSection: currentType,
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PageHeader(
@@ -137,7 +121,7 @@ class ProspectFormOptionsSettingsPage
                 ),
             ],
           ),
-        SettingsSubNav(route: Routes.prospectListsSettings, section: currentType),
+          // SettingsSubNav(route: Routes.prospectListsSettings, section: currentType),
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(28, 0, 28, 12),
             child: SingleChildScrollView(
@@ -149,14 +133,17 @@ class ProspectFormOptionsSettingsPage
                     ButtonSegment(
                       value: t,
                       label: Text(_typeLabel(t)),
-                      icon: HugeIcon(icon: switch (t) {
-                        ProspectFormOption.typeSource => HugeIcons.strokeRoundedMegaphone01,
-                        ProspectFormOption.typePreviousSoftware => HugeIcons.strokeRoundedGridView,
-                        ProspectFormOption.typeBusinessActivity => HugeIcons.strokeRoundedStore01,
-                        ProspectFormOption.typeCity => HugeIcons.strokeRoundedCity01,
-                        ProspectFormOption.typeProfession => HugeIcons.strokeRoundedBriefcase01,
-                        _ => HugeIcons.strokeRoundedListView,
-                      }, size: 18),
+                      icon: HugeIcon(
+                        icon: switch (t) {
+                          ProspectFormOption.typeSource => HugeIcons.strokeRoundedMegaphone01,
+                          ProspectFormOption.typePreviousSoftware => HugeIcons.strokeRoundedGridView,
+                          ProspectFormOption.typeBusinessActivity => HugeIcons.strokeRoundedStore01,
+                          ProspectFormOption.typeCity => HugeIcons.strokeRoundedCity01,
+                          ProspectFormOption.typeProfession => HugeIcons.strokeRoundedBriefcase01,
+                          _ => HugeIcons.strokeRoundedListView,
+                        },
+                        size: 18,
+                      ),
                     ),
                 ],
                 selected: {currentType},
@@ -171,10 +158,7 @@ class ProspectFormOptionsSettingsPage
               padding: const EdgeInsetsDirectional.fromSTEB(28, 0, 28, 12),
               child: Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: context.crm.warningContainer,
-                  borderRadius: BorderRadius.circular(8),
-                ),
+                decoration: BoxDecoration(color: context.crm.warningContainer, borderRadius: BorderRadius.circular(8)),
                 child: const Text('Options management is currently read-only.'),
               ),
             ),
@@ -209,18 +193,13 @@ class ProspectFormOptionsSettingsPage
                                     opt.name,
                                     style: context.text.bodyMedium?.copyWith(
                                       fontWeight: FontWeight.w600,
-                                      color: opt.isActive
-                                          ? null
-                                          : context.colors.outline,
+                                      color: opt.isActive ? null : context.colors.outline,
                                     ),
                                   ),
                                   if (opt.requiresDetails) ...[
                                     const SizedBox(width: 8),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 2,
-                                      ),
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                       decoration: BoxDecoration(
                                         color: context.colors.secondaryContainer,
                                         borderRadius: BorderRadius.circular(12),
@@ -228,8 +207,8 @@ class ProspectFormOptionsSettingsPage
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          HugeIcon(icon: 
-                                            HugeIcons.strokeRoundedEdit01,
+                                          HugeIcon(
+                                            icon: HugeIcons.strokeRoundedEdit01,
                                             size: 14,
                                             color: context.colors.onSecondaryContainer,
                                           ),
@@ -247,19 +226,14 @@ class ProspectFormOptionsSettingsPage
                                   if (!opt.isActive) ...[
                                     const SizedBox(width: 8),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 6,
-                                        vertical: 2,
-                                      ),
+                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                       decoration: BoxDecoration(
                                         color: context.colors.surfaceContainerHighest,
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Text(
                                         tr.statusInactive,
-                                        style: context.text.labelSmall?.copyWith(
-                                          color: context.colors.outline,
-                                        ),
+                                        style: context.text.labelSmall?.copyWith(color: context.colors.outline),
                                       ),
                                     ),
                                   ],
@@ -268,10 +242,7 @@ class ProspectFormOptionsSettingsPage
                             ],
                           ),
                         ),
-                        Switch(
-                          value: opt.isActive,
-                          onChanged: readOnly ? null : (_) => _toggle(opt),
-                        ),
+                        Switch(value: opt.isActive, onChanged: readOnly ? null : (_) => _toggle(opt)),
                         if (!readOnly) ...[
                           IconButton(
                             tooltip: tr.actionEdit,
@@ -280,8 +251,8 @@ class ProspectFormOptionsSettingsPage
                           ),
                           IconButton(
                             tooltip: tr.actionDelete,
-                            icon: HugeIcon(icon: 
-                              HugeIcons.strokeRoundedDelete02,
+                            icon: HugeIcon(
+                              icon: HugeIcons.strokeRoundedDelete02,
                               size: 18,
                               color: context.colors.error,
                             ),
@@ -296,9 +267,9 @@ class ProspectFormOptionsSettingsPage
             ),
           ),
         ],
-        ),
-      );
-    });
+      ),
+    );
+  });
 }
 
 class _ProspectFormOptionFormDialog extends StatelessWidget {
@@ -314,9 +285,7 @@ class _ProspectFormOptionFormDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Obx(
     () => FormDialog(
-      title: c.isEdit
-          ? 'Edit Option'
-          : 'New ${ProspectFormOptionsSettingsPage._typeLabel(c.type)} Option',
+      title: c.isEdit ? 'Edit Option' : 'New ${ProspectFormOptionsSettingsPage._typeLabel(c.type)} Option',
       icon: HugeIcons.strokeRoundedListView,
       busy: c.isSubmitting.value,
       errorMessage: c.errorMessage.value,
@@ -346,9 +315,7 @@ class _ProspectFormOptionFormDialog extends StatelessWidget {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(tr.detailsRequired),
-              subtitle: const Text(
-                'Require additional details text when this value is selected in the prospect form.',
-              ),
+              subtitle: const Text('Require additional details text when this value is selected in the prospect form.'),
               value: c.requiresDetails.value,
               onChanged: (v) => c.requiresDetails.value = v,
             ),

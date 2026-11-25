@@ -64,6 +64,11 @@ class InterventionsPage extends GetView<InterventionsController> {
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
+                  SearchField(
+                    initialValue: f.search,
+                    hint: tr.wfCustomerSearchHint,
+                    onChanged: controller.setSearch,
+                  ),
                   SegmentedButton<bool?>(
                     showSelectedIcon: false,
                     segments: [
