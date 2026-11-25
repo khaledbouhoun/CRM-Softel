@@ -22,6 +22,10 @@ class Product {
     this.summaryI18n,
     this.descriptionI18n,
     this.sortOrder = 0,
+    this.parentProductId,
+    this.requiredParentPlans = const [],
+    this.exclusiveGroup,
+    this.inheritParentVariant = false,
     this.configurator = ProductConfigurator.empty,
     this.configuration,
   });
@@ -60,6 +64,12 @@ class Product {
   final Map<String, String>? descriptionI18n;
   final int sortOrder;
 
+  /// Cross-product bundle rules (when this product is an add-on of another).
+  final int? parentProductId;
+  final List<String> requiredParentPlans;
+  final String? exclusiveGroup;
+  final bool inheritParentVariant;
+
   /// Plans / modules / add-ons the product can be configured with. Empty
   /// (`hasPlans == false`) for classic fixed products.
   final ProductConfigurator configurator;
@@ -96,6 +106,10 @@ class Product {
       summaryI18n: _i18n(json['summary_i18n']),
       descriptionI18n: _i18n(json['description_i18n']),
       sortOrder: asInt(json['sort_order']),
+      parentProductId: asIntOrNull(json['parent_product_id']),
+      requiredParentPlans: _stringList(json['required_parent_plans']),
+      exclusiveGroup: asStringOrNull(json['exclusive_group']),
+      inheritParentVariant: asBool(json['inherit_parent_variant']),
       configurator: asMapOrNull(json['configurator']) == null
           ? ProductConfigurator.empty
           : ProductConfigurator.fromJson(asMapOrNull(json['configurator'])!),

@@ -45,7 +45,25 @@ class ProductSelector extends StatelessWidget {
     );
     if (result == null) return;
     if (!selectedIds.contains(product.id)) _select(product);
+    // Drop child add-on products that are not allowed under the new plan.
+    for (final child in products) {
+      if (child.parentProductId == product.id &&
+          selectedIds.contains(child.id) &&
+          child.requiredParentPlans.isNotEmpty &&
+          !child.requiredParentPlans.contains(result.plan)) {
+        onToggle(child.id, false);
+      }
+    }
     onConfigured?.call(product.id, result);
+  }
+
+  bool _isBlocked(Product product) {
+    final parentId = product.parentProductId;
+    if (parentId == null || product.requiredParentPlans.isEmpty) return false;
+    if (!selectedIds.contains(parentId)) return true;
+    final parentPlan = configurations[parentId]?.plan;
+    if (parentPlan == null) return true;
+    return !product.requiredParentPlans.contains(parentPlan);
   }
 
   void _select(Product product) {
@@ -62,6 +80,27 @@ class ProductSelector extends StatelessWidget {
       AppFeedback.warning(
         tr.prPackReplaced(replaced.map((p) => p.name).join(', ')),
       );
+    }
+    // Exclusive group across add-on products (e.g. Production KIT vs EN in Standard).
+    final group = product.exclusiveGroup;
+    if (group != null && group.isNotEmpty) {
+      final parentId = product.parentProductId;
+      final parent = parentId == null
+          ? null
+          : products.where((p) => p.id == parentId).firstOrNull;
+      final parentPlan = parent?.configurator.plan(
+        configurations[parent.id]?.plan,
+      );
+      if (parentPlan == null || parentPlan.enforceExclusiveGroups) {
+        for (final other in products) {
+          if (other.id != product.id &&
+              selectedIds.contains(other.id) &&
+              other.parentProductId == parentId &&
+              other.exclusiveGroup == group) {
+            onToggle(other.id, false);
+          }
+        }
+      }
     }
     onToggle(product.id, true);
   }
@@ -91,7 +130,7 @@ class ProductSelector extends StatelessWidget {
                           : tr.productInactiveSuffix(product.name),
                     ),
                     selected: selectedIds.contains(product.id),
-                    onSelected: !enabled
+                    onSelected: (!enabled || _isBlocked(product))
                         ? null
                         : (selected) {
                             if (selected && !product.isActive) return;
@@ -104,6 +143,12 @@ class ProductSelector extends StatelessWidget {
                             if (selected) {
                               _select(product);
                               return;
+                            }
+                            for (final child in products) {
+                              if (child.parentProductId == product.id &&
+                                  selectedIds.contains(child.id)) {
+                                onToggle(child.id, false);
+                              }
                             }
                             onToggle(product.id, false);
                           },
