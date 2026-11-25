@@ -22,10 +22,6 @@ class Product {
     this.summaryI18n,
     this.descriptionI18n,
     this.sortOrder = 0,
-    this.parentProductId,
-    this.requiredParentPlans = const [],
-    this.exclusiveGroup,
-    this.inheritParentVariant = false,
     this.configurator = ProductConfigurator.empty,
     this.configuration,
   });
@@ -64,12 +60,6 @@ class Product {
   final Map<String, String>? descriptionI18n;
   final int sortOrder;
 
-  /// Cross-product bundle rules (when this product is an add-on of another).
-  final int? parentProductId;
-  final List<String> requiredParentPlans;
-  final String? exclusiveGroup;
-  final bool inheritParentVariant;
-
   /// Plans / modules / add-ons the product can be configured with. Empty
   /// (`hasPlans == false`) for classic fixed products.
   final ProductConfigurator configurator;
@@ -106,10 +96,6 @@ class Product {
       summaryI18n: _i18n(json['summary_i18n']),
       descriptionI18n: _i18n(json['description_i18n']),
       sortOrder: asInt(json['sort_order']),
-      parentProductId: asIntOrNull(json['parent_product_id']),
-      requiredParentPlans: _stringList(json['required_parent_plans']),
-      exclusiveGroup: asStringOrNull(json['exclusive_group']),
-      inheritParentVariant: asBool(json['inherit_parent_variant']),
       configurator: asMapOrNull(json['configurator']) == null
           ? ProductConfigurator.empty
           : ProductConfigurator.fromJson(asMapOrNull(json['configurator'])!),
@@ -165,8 +151,7 @@ Map<String, String>? _i18n(Object? value) {
   if (value is! Map) return null;
   final out = <String, String>{
     for (final e in value.entries)
-      if (e.value != null && e.value.toString().trim().isNotEmpty)
-        e.key.toString(): e.value.toString(),
+      if (e.value != null && e.value.toString().trim().isNotEmpty) e.key.toString(): e.value.toString(),
   };
   return out.isEmpty ? null : out;
 }
@@ -238,12 +223,10 @@ class ProductPayload {
           for (final f in features!)
             if (f.trim().isNotEmpty) f.trim(),
         ],
-      if (fullDescription != null)
-        'full_description': _blankToNull(fullDescription),
+      if (fullDescription != null) 'full_description': _blankToNull(fullDescription),
       if (titleI18n != null) 'title_i18n': _cleanI18n(titleI18n!),
       if (summaryI18n != null) 'summary_i18n': _cleanI18n(summaryI18n!),
-      if (descriptionI18n != null)
-        'description_i18n': _cleanI18n(descriptionI18n!),
+      if (descriptionI18n != null) 'description_i18n': _cleanI18n(descriptionI18n!),
       if (sortOrder != null) 'sort_order': sortOrder,
     };
   }

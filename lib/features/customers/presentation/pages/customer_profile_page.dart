@@ -19,6 +19,7 @@ import '../../../interventions/data/models/intervention.dart';
 import '../../../prospects/data/models/prospect.dart';
 import '../../../prospects/data/models/prospect_catalogs.dart';
 import '../../../prospects/data/models/stage_history_entry.dart';
+import '../../../prospects/presentation/dialogs/prospect_dialogs.dart';
 import '../../../settings/presentation/widgets/stage_widgets.dart';
 import '../../../scheduling/data/models/appointment.dart';
 import '../../../scheduling/presentation/dialogs/appointment_dialogs.dart';
@@ -199,7 +200,14 @@ class _ProfileBodyState extends State<_ProfileBody>
             children: [
               _TabScroll([
                 _InfoCard(p),
-                _ProductsCard(profile.products),
+                _ProductsCard(
+                  profile.products,
+                  onEdit: () async {
+                    // Staff can re-choose the pack / options at any time, even after conversion.
+                    final updated = await showProspectProductsDialog(p);
+                    if (updated != null) await c.load();
+                  },
+                ),
                 _SubscriptionsCard(
                   profile.subscriptions.where((s) => !s.isMaintenance).toList(),
                   title: tr.customerSubscriptionLifetime,
@@ -550,14 +558,24 @@ class _InfoCard extends StatelessWidget {
 }
 
 class _ProductsCard extends StatelessWidget {
-  const _ProductsCard(this.products);
+  const _ProductsCard(this.products, {this.onEdit});
 
   final List<CustomerProduct> products;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) => SectionCard(
     title: tr.wfCustomerProducts,
     icon: HugeIcons.strokeRoundedPackageOpen,
+    actions: [
+      if (onEdit != null)
+        TextButton.icon(
+          key: const ValueKey('customer-edit-products'),
+          onPressed: onEdit,
+          icon: const HugeIcon(icon: HugeIcons.strokeRoundedEdit02, size: 18),
+          label: Text(tr.actionEdit),
+        ),
+    ],
     child: products.isEmpty
         ? EmptyView(compact: true, title: tr.wfNoCustomerProducts)
         : Column(

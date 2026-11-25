@@ -40,11 +40,92 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
   bool _busy = false;
   bool _dirty = false;
 
+  /// Website display title (shown to clients), per language. The internal CRM
+  /// `name` (shown to staff) is never changed here.
+  static const _titleLocales = [('en', 'English'), ('fr', 'Français'), ('ar', 'العربية')];
+  late final Map<String, TextEditingController> _webTitles = {
+    for (final l in _titleLocales)
+      l.$1: TextEditingController(text: widget.product.titleI18n?[l.$1] ?? ''),
+  };
+  bool _titleBusy = false;
+
   @override
   void initState() {
     super.initState();
     _load();
   }
+
+  @override
+  void dispose() {
+    for (final c in _webTitles.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _saveWebTitle() async {
+    if (_titleBusy) return;
+    final p = widget.product;
+    setState(() {
+      _titleBusy = true;
+      _error = null;
+    });
+    try {
+      await _repo.updateProduct(
+        p.id,
+        ProductPayload(
+          name: p.name,
+          description: p.description,
+          isActive: p.isActive,
+          packId: p.packId,
+          demoUrl: p.demoUrl,
+          isActiveOnWeb: p.isActiveOnWeb,
+          titleI18n: {for (final e in _webTitles.entries) e.key: e.value.text},
+        ),
+      );
+      AppFeedback.success('Website display title saved');
+    } on ValidationException catch (e) {
+      if (mounted) setState(() => _error = [e.message, ...e.allMessages].join('\n'));
+    } catch (e) {
+      if (mounted) setState(() => _error = ApiException.from(e).message);
+    } finally {
+      if (mounted) setState(() => _titleBusy = false);
+    }
+  }
+
+  Widget _namesSection(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text('Internal name (CRM, staff only)', style: context.text.labelMedium),
+      const SizedBox(height: 2),
+      Text(widget.product.name, style: context.text.titleSmall),
+      const SizedBox(height: 12),
+      Text('Website display title (shown to clients)', style: context.text.labelMedium),
+      const SizedBox(height: 6),
+      for (final l in _titleLocales)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: TextField(
+            key: ValueKey('web-title-${l.$1}'),
+            controller: _webTitles[l.$1],
+            textDirection: l.$1 == 'ar' ? TextDirection.rtl : null,
+            decoration: InputDecoration(
+              labelText: 'Website display title (shown to clients) · ${l.$2}',
+              isDense: true,
+            ),
+          ),
+        ),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: OutlinedButton(
+          key: const ValueKey('web-title-save'),
+          onPressed: _titleBusy ? null : _saveWebTitle,
+          child: Text(tr.actionSave),
+        ),
+      ),
+      const Divider(height: 28),
+    ],
+  );
 
   Future<void> _load() async {
     try {
@@ -175,6 +256,7 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                _namesSection(context),
                 if (schema.plans.isEmpty)
                   Text(tr.cfgCatalogEmpty, style: context.text.bodyMedium),
                 for (final plan in schema.plans)
