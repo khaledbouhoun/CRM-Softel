@@ -8,6 +8,7 @@ import '../../../../core/network/api_response.dart';
 import '../../../../core/state/action_result.dart';
 import '../../../../core/state/load_state.dart';
 import '../../../products/data/models/product.dart';
+import '../../../products/data/models/product_configurator.dart';
 import '../../../products/domain/pack_rules.dart';
 import '../../../products/domain/products_repository.dart';
 import '../../../prospects/data/models/prospect.dart';
@@ -169,6 +170,9 @@ class ConvertProspectController extends GetxController {
     this.catalog = const [],
   }) : _repository = repository {
     selectedProductIds.addAll(prospect.products.map((p) => p.id));
+    for (final p in prospect.products) {
+      if (p.configuration != null) configurations[p.id] = p.configuration!;
+    }
   }
 
   final CustomersRepository _repository;
@@ -181,6 +185,9 @@ class ConvertProspectController extends GetxController {
 
   final note = TextEditingController();
   final selectedProductIds = <int>{}.obs;
+
+  /// Licence (plan, variant, modules, add-ons) of each configurable product.
+  final configurations = <int, ProductConfiguration>{}.obs;
   final isSubmitting = false.obs;
   final errorMessage = RxnString();
 
@@ -203,16 +210,40 @@ class ConvertProspectController extends GetxController {
     selectedProductIds
       ..clear()
       ..addAll(next);
+    configurations.removeWhere((id, _) => !selectedProductIds.contains(id));
     return dropped;
   }
+
+  void setConfiguration(int productId, ProductConfiguration configuration) {
+    configurations[productId] = configuration;
+  }
+
+  /// Selected products sold through plans that still have no configuration:
+  /// the server refuses to convert them (`product_configurations`).
+  List<Product> unconfiguredProducts(Iterable<Product> products) => [
+    for (final p in products)
+      if (selectedProductIds.contains(p.id) &&
+          p.isConfigurable &&
+          configurations[p.id] == null)
+        p,
+  ];
 
   ConvertPayload buildPayload() => ConvertPayload(
     productIds: selectedProductIds.toList()..sort(),
     note: note.text,
+    productConfigurations: {
+      for (final e in configurations.entries)
+        if (selectedProductIds.contains(e.key)) e.key: e.value,
+    },
   );
 
   Future<Prospect?> submit() async {
     if (isSubmitting.value) return null;
+    final missing = unconfiguredProducts(catalog);
+    if (missing.isNotEmpty) {
+      errorMessage.value = tr.cfgNeedsConfig(missing.first.name);
+      return null;
+    }
     isSubmitting.value = true;
     errorMessage.value = null;
     alreadyCustomer.value = false;
@@ -231,7 +262,7 @@ class ConvertProspectController extends GetxController {
       e.fieldErrors.forEach((k, m) {
         if (m.isNotEmpty) serverErrors[k.split('.').first] = m.first;
       });
-      errorMessage.value = e.describeFor(const {'note'});
+      errorMessage.value = e.describeFor(const {'note', 'product_configurations'});
       return null;
     } catch (e) {
       errorMessage.value = ApiException.from(e).message;

@@ -1,3 +1,4 @@
+import '../../products/data/models/product_configurator.dart';
 import '../../../core/network/api_response.dart';
 import '../data/models/prospect.dart';
 import '../data/models/prospect_filter.dart';
@@ -13,7 +14,11 @@ abstract interface class ProspectsRepository {
   Future<Prospect> updateProspect(int id, ProspectPayload payload);
 
   /// Replaces the prospect's interested products.
-  Future<Prospect> updateProducts(int id, List<int> productIds);
+  Future<Prospect> updateProducts(
+    int id,
+    List<int> productIds, {
+    Map<int, ProductConfiguration> configurations,
+  });
 
   /// Moves the prospect to another stage; the backend records the history.
   Future<Prospect> changeStage(int id, StageTransitionRequest request);

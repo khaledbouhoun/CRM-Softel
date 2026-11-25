@@ -38,6 +38,7 @@ class ApiEndpoints {
   // Products
   static const products = '/products';
   static String product(int id) => '/products/$id';
+  static String productConfigurator(int id) => '/products/$id/configurator';
   static const uploadProductDemo = '/products/upload-demo';
   static const uploadProductImage = '/products/upload-image';
 

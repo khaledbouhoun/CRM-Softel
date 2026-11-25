@@ -7,6 +7,8 @@ import '../../../../core/network/api_exceptions.dart';
 import '../../../../core/state/load_state.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_feedback.dart';
+import '../../../products/data/models/product.dart';
+import '../../../products/data/models/product_configurator.dart';
 import '../../../settings/data/models/prospect_form_option.dart';
 import '../../../settings/data/models/sales_stage.dart';
 import '../../data/models/prospect.dart';
@@ -75,6 +77,9 @@ class ProspectFormController extends GetxController {
   final selectedStage = Rxn<SalesStage>();
   final selectedProductIds = <int>{}.obs;
 
+  /// Plan / variant / modules / add-ons of the configurable products.
+  final configurations = <int, ProductConfiguration>{}.obs;
+
   final lookupState = LoadState();
   final isSubmitting = false.obs;
   final errorMessage = RxnString();
@@ -140,6 +145,9 @@ class ProspectFormController extends GetxController {
   void onInit() {
     super.onInit();
     selectedProductIds.addAll(initial?.products.map((p) => p.id) ?? const []);
+    for (final p in initial?.products ?? const <Product>[]) {
+      if (p.configuration != null) configurations[p.id] = p.configuration!;
+    }
     loadLookups();
   }
 
@@ -158,7 +166,13 @@ class ProspectFormController extends GetxController {
       selectedProductIds.add(productId);
     } else {
       selectedProductIds.remove(productId);
+      configurations.remove(productId);
     }
+    serverErrors.remove('product_ids');
+  }
+
+  void setConfiguration(int productId, ProductConfiguration configuration) {
+    configurations[productId] = configuration;
     serverErrors.remove('product_ids');
   }
 
@@ -363,6 +377,10 @@ class ProspectFormController extends GetxController {
     notes: notes.text,
     salesStageId: isEdit ? null : selectedStage.value?.id,
     productIds: selectedProductIds.toList()..sort(),
+    productConfigurations: {
+      for (final e in configurations.entries)
+        if (selectedProductIds.contains(e.key)) e.key: e.value,
+    },
   );
 
   /// Returns the saved prospect, or null if validation / the API failed

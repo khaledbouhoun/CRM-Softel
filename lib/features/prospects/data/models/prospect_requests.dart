@@ -1,5 +1,7 @@
 import '../../../../app/l10n/l10n.dart';
 import '../../../../core/utils/json_utils.dart';
+import '../../../products/data/models/product_configurator.dart';
+import '../../../products/domain/product_config_rules.dart';
 import '../../../settings/data/models/loss_reason.dart';
 import '../../../settings/data/models/sales_stage.dart';
 
@@ -24,6 +26,7 @@ class ProspectPayload {
     this.notes,
     this.salesStageId,
     this.productIds = const [],
+    this.productConfigurations = const {},
   });
 
   final String companyName;
@@ -52,6 +55,9 @@ class ProspectPayload {
   /// Replaces the prospect's whole product list.
   final List<int> productIds;
 
+  /// Plan / variant / modules / add-ons of the configurable products above.
+  final Map<int, ProductConfiguration> productConfigurations;
+
   static String? _clean(String? value) {
     final v = value?.trim();
     return (v == null || v.isEmpty) ? null : v;
@@ -75,6 +81,11 @@ class ProspectPayload {
     'notes': _clean(notes),
     if (isCreate) 'sales_stage_id': salesStageId,
     'product_ids': productIds,
+    if (productConfigurations.isNotEmpty)
+      'product_configurations': ProductConfigRules.payload(
+        productConfigurations,
+        productIds,
+      ),
   };
 }
 

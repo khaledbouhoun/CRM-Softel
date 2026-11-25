@@ -3,6 +3,7 @@ import '../../domain/products_repository.dart';
 import '../datasources/products_remote_data_source.dart';
 import '../models/pack.dart';
 import '../models/product.dart';
+import '../models/product_configurator.dart';
 
 class ProductsRepositoryImpl implements ProductsRepository {
   const ProductsRepositoryImpl(this._remote);
@@ -22,6 +23,16 @@ class ProductsRepositoryImpl implements ProductsRepository {
     int? productId,
     void Function(int sent, int total)? onProgress,
   }) => _remote.uploadImage(file, productId: productId, onProgress: onProgress);
+
+  @override
+  Future<ProductConfigurator> getConfigurator(int productId) =>
+      _remote.fetchConfigurator(productId);
+
+  @override
+  Future<ProductConfigurator> saveConfigurator(
+    int productId,
+    ProductConfigurator configurator,
+  ) => _remote.saveConfigurator(productId, configurator);
 
   @override
   Future<List<Product>> getProducts({

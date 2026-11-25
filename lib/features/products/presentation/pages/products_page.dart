@@ -1,3 +1,4 @@
+import '../dialogs/product_catalog_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -243,6 +244,11 @@ class ProductsPage extends GetView<ProductsController> {
                                       value: p.isActive,
                                       onChanged: controller.busyIds.contains(p.id) ? null : (_) => _toggle(p),
                                     ),
+                                  ),
+                                  IconButton(
+                                    tooltip: tr.cfgCatalogTitle,
+                                    icon: const HugeIcon(icon: HugeIcons.strokeRoundedPackageOpen, size: 20),
+                                    onPressed: () => showProductCatalogDialog(p),
                                   ),
                                   IconButton(
                                     tooltip: tr.wfProductResources,

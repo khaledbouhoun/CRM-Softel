@@ -1,6 +1,7 @@
 import '../../../../core/utils/file_access.dart';
 import '../data/models/pack.dart';
 import '../data/models/product.dart';
+import '../data/models/product_configurator.dart';
 
 abstract interface class ProductsRepository {
   /// Uploads an installer / demo file to the server and returns its public URL.
@@ -33,6 +34,13 @@ abstract interface class ProductsRepository {
   Future<Product> createProduct(ProductPayload payload);
   Future<Product> updateProduct(int id, ProductPayload payload);
   Future<Product> setProductActive(int id, bool isActive);
+
+  /// Plans, modules and rules of a product.
+  Future<ProductConfigurator> getConfigurator(int productId);
+  Future<ProductConfigurator> saveConfigurator(
+    int productId,
+    ProductConfigurator configurator,
+  );
 
   /// Packs management
   Future<List<Pack>> getPacks();

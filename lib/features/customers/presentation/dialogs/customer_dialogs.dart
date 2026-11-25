@@ -1,3 +1,5 @@
+import '../../../products/presentation/dialogs/product_configurator_dialog.dart';
+import '../../../products/presentation/widgets/product_config_summary.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -88,8 +90,18 @@ class _ConvertDialog extends StatelessWidget {
                             label: Text(p.packName!),
                           ),
                         ),
-                  onChanged: (v) {
-                    final dropped = c.toggleProduct(p.id, v ?? false);
+                  onChanged: (v) async {
+                    final checked = v ?? false;
+                    if (checked && p.isConfigurable) {
+                      // Plan products need their licence before they can be bought.
+                      final cfg = await showProductConfiguratorDialog(
+                        p,
+                        initial: c.configurations[p.id],
+                      );
+                      if (cfg == null) return;
+                      c.setConfiguration(p.id, cfg);
+                    }
+                    final dropped = c.toggleProduct(p.id, checked);
                     if (dropped.isNotEmpty) {
                       AppFeedback.warning(
                         tr.prPackReplaced(dropped.map((e) => e.name).join(', ')),
@@ -97,6 +109,39 @@ class _ConvertDialog extends StatelessWidget {
                     }
                   },
                 ),
+            for (final p in products.where(
+              (p) => p.isConfigurable && c.selectedProductIds.contains(p.id),
+            ))
+              Padding(
+                key: ValueKey('convert-cfg-${p.id}'),
+                padding: const EdgeInsetsDirectional.only(start: 40, bottom: 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: c.configurations[p.id] == null
+                          ? Text(
+                              tr.cfgNotConfigured,
+                              style: context.text.bodySmall?.copyWith(
+                                color: context.colors.error,
+                              ),
+                            )
+                          : ProductConfigSummary(
+                              configuration: c.configurations[p.id]!,
+                            ),
+                    ),
+                    TextButton(
+                      onPressed: () async {
+                        final cfg = await showProductConfiguratorDialog(
+                          p,
+                          initial: c.configurations[p.id],
+                        );
+                        if (cfg != null) c.setConfiguration(p.id, cfg);
+                      },
+                      child: Text(tr.cfgConfigure),
+                    ),
+                  ],
+                ),
+              ),
             const SizedBox(height: 10),
             TextField(
               controller: c.note,

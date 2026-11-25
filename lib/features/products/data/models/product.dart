@@ -1,4 +1,5 @@
 import '../../../../core/utils/json_utils.dart';
+import 'product_configurator.dart';
 
 class Product {
   const Product({
@@ -21,6 +22,8 @@ class Product {
     this.summaryI18n,
     this.descriptionI18n,
     this.sortOrder = 0,
+    this.configurator = ProductConfigurator.empty,
+    this.configuration,
   });
 
   final int id;
@@ -57,6 +60,16 @@ class Product {
   final Map<String, String>? descriptionI18n;
   final int sortOrder;
 
+  /// Plans / modules / add-ons the product can be configured with. Empty
+  /// (`hasPlans == false`) for classic fixed products.
+  final ProductConfigurator configurator;
+
+  /// Saved selection when the product is read through a prospect/customer.
+  final ProductConfiguration? configuration;
+
+  /// Configurable product: staff must choose a plan (and options) when linking it.
+  bool get isConfigurable => configurator.hasPlans;
+
   bool get hasImage => imagePath != null && imagePath!.trim().isNotEmpty;
 
   bool get hasDemo => demoUrl != null && demoUrl!.trim().isNotEmpty;
@@ -83,6 +96,12 @@ class Product {
       summaryI18n: _i18n(json['summary_i18n']),
       descriptionI18n: _i18n(json['description_i18n']),
       sortOrder: asInt(json['sort_order']),
+      configurator: asMapOrNull(json['configurator']) == null
+          ? ProductConfigurator.empty
+          : ProductConfigurator.fromJson(asMapOrNull(json['configurator'])!),
+      configuration: asMapOrNull(json['configuration']) == null
+          ? null
+          : ProductConfiguration.fromJson(asMapOrNull(json['configuration'])!),
     );
   }
 

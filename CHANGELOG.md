@@ -10,6 +10,7 @@ and the entries below are reconstructed from the Git history.
 ## [Unreleased]
 
 ### Added
+- Product configurator: `ProductConfigRules` (client twin of the server rules), plan/module models, a configurator dialog (plan, variant A/B, optional modules with level, add-ons) used by the product selector and the convert-to-customer dialog, configuration summary chips, and a "Plans & modules" admin dialog on the products page. Configurations are sent as `product_configurations`.
 - Project documentation: architecture, contributing, security policy,
   deployment guide, and a README for the `tool/` scripts.
 - `.editorconfig`.

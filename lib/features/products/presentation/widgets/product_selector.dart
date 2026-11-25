@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/widgets/app_feedback.dart';
 import '../../data/models/product.dart';
+import '../../data/models/product_configurator.dart';
 import '../../domain/pack_rules.dart';
+import '../dialogs/product_configurator_dialog.dart';
+import 'product_config_summary.dart';
 import '../../../../app/l10n/l10n.dart';
 
 /// Multi-select of products shown as filter chips.
@@ -18,6 +21,8 @@ class ProductSelector extends StatelessWidget {
     required this.onToggle,
     this.errorText,
     this.enabled = true,
+    this.configurations = const {},
+    this.onConfigured,
   });
 
   final List<Product> products;
@@ -25,6 +30,41 @@ class ProductSelector extends StatelessWidget {
   final void Function(int productId, bool selected) onToggle;
   final String? errorText;
   final bool enabled;
+
+  /// Saved configuration per configurable product id. When [onConfigured] is
+  /// provided, checking a product that has plans opens the configurator
+  /// (cancelling leaves it unchecked) and the choice is reported through it.
+  final Map<int, ProductConfiguration> configurations;
+  final void Function(int productId, ProductConfiguration configuration)?
+  onConfigured;
+
+  Future<void> _configure(Product product) async {
+    final result = await showProductConfiguratorDialog(
+      product,
+      initial: configurations[product.id],
+    );
+    if (result == null) return;
+    if (!selectedIds.contains(product.id)) _select(product);
+    onConfigured?.call(product.id, result);
+  }
+
+  void _select(Product product) {
+    // One product per pack: checking a tier unchecks its siblings.
+    final replaced = PackRules.siblingsToClear(
+      catalog: products,
+      selected: selectedIds,
+      productId: product.id,
+    );
+    for (final sibling in replaced) {
+      onToggle(sibling.id, false);
+    }
+    if (replaced.isNotEmpty) {
+      AppFeedback.warning(
+        tr.prPackReplaced(replaced.map((p) => p.name).join(', ')),
+      );
+    }
+    onToggle(product.id, true);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,32 +95,73 @@ class ProductSelector extends StatelessWidget {
                         ? null
                         : (selected) {
                             if (selected && !product.isActive) return;
-                            if (selected) {
-                              // One product per pack: checking a tier
-                              // unchecks its siblings.
-                              final replaced = PackRules.siblingsToClear(
-                                catalog: products,
-                                selected: selectedIds,
-                                productId: product.id,
-                              );
-                              for (final sibling in replaced) {
-                                onToggle(sibling.id, false);
-                              }
-                              if (replaced.isNotEmpty) {
-                                AppFeedback.warning(
-                                  tr.prPackReplaced(
-                                    replaced.map((p) => p.name).join(', '),
-                                  ),
-                                );
-                              }
+                            if (selected &&
+                                product.isConfigurable &&
+                                onConfigured != null) {
+                              _configure(product);
+                              return;
                             }
-                            onToggle(product.id, selected);
+                            if (selected) {
+                              _select(product);
+                              return;
+                            }
+                            onToggle(product.id, false);
                           },
                   ),
+                for (final product in visible)
+                  if (onConfigured != null &&
+                      product.isConfigurable &&
+                      selectedIds.contains(product.id))
+                    _ConfigurationRow(
+                      product: product,
+                      configuration: configurations[product.id],
+                      enabled: enabled,
+                      onConfigure: () => _configure(product),
+                    ),
               ],
             ),
     );
   }
+}
+
+/// Saved configuration of one selected configurable product, with an edit button.
+class _ConfigurationRow extends StatelessWidget {
+  const _ConfigurationRow({
+    required this.product,
+    required this.configuration,
+    required this.enabled,
+    required this.onConfigure,
+  });
+
+  final Product product;
+  final ProductConfiguration? configuration;
+  final bool enabled;
+  final VoidCallback onConfigure;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Row(
+      key: ValueKey('cfg-row-${product.id}'),
+      children: [
+        Text('${product.name}: ', style: context.text.labelMedium),
+        Expanded(
+          child: configuration == null
+              ? Text(
+                  tr.cfgNotConfigured,
+                  style: context.text.bodySmall?.copyWith(
+                    color: context.colors.error,
+                  ),
+                )
+              : ProductConfigSummary(configuration: configuration!),
+        ),
+        TextButton(
+          onPressed: enabled ? onConfigure : null,
+          child: Text(tr.cfgConfigure),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Read-only list of product chips.
