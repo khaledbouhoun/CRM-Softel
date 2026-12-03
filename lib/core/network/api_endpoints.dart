@@ -70,6 +70,8 @@ class ApiEndpoints {
   static const customers = '/customers';
   static String customer(int id) => '/customers/$id';
   static String prospectConvert(int id) => '/prospects/$id/convert';
+  static String customerQuotas(int id) => '/customers/$id/quotas';
+  static String customerTimeline(int id) => '/customers/$id/timeline';
   static String prospectTrials(int id) => '/prospects/$id/trials';
   static String trialRevoke(int id) => '/trials/$id/revoke';
 
@@ -86,6 +88,7 @@ class ApiEndpoints {
 
   // Interventions (after-sales)
   static const interventions = '/interventions';
+  static const interventionDetails = '/intervention-details';
   static String intervention(int id) => '/interventions/$id';
   static String interventionAction(int id, String action) =>
       '/interventions/$id/$action';

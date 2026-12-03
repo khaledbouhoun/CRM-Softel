@@ -3,6 +3,7 @@ import '../../../prospects/data/models/prospect.dart';
 import '../../domain/customers_repository.dart';
 import '../datasources/customers_remote_data_source.dart';
 import '../models/customer_models.dart';
+import '../models/customer_timeline.dart';
 
 class CustomersRepositoryImpl implements CustomersRepository {
   const CustomersRepositoryImpl(this._remote);
@@ -36,6 +37,14 @@ class CustomersRepositoryImpl implements CustomersRepository {
   @override
   Future<Prospect> convertProspect(int prospectId, ConvertPayload payload) =>
       _remote.convert(prospectId, payload);
+
+  @override
+  Future<QuotaChangeResult> addQuota(int customerId, {required QuotaKind kind, required int quantity, String? note}) =>
+      _remote.addQuota(customerId, kind: kind, quantity: quantity, note: note);
+
+  @override
+  Future<Paginated<TimelineItem>> getTimeline(int customerId, {String? category, int page = 1, int perPage = 200}) =>
+      _remote.getTimeline(customerId, category: category, page: page, perPage: perPage);
 
   @override
   Future<List<Trial>> getTrials(int prospectId) =>

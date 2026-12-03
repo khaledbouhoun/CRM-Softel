@@ -8,10 +8,10 @@ class AnalyticsRemoteDataSource {
 
   final ApiClient _api;
 
-  Future<AnalyticsData> fetch(String range) async {
+  Future<AnalyticsData> fetch(String range, {int? interventionTypeId}) async {
     final body = await _api.get(
       ApiEndpoints.analytics,
-      query: {'range': range},
+      query: {'range': range, 'intervention_type_id': ?interventionTypeId},
     );
     return AnalyticsData.fromJson(ApiResponse.object(body));
   }

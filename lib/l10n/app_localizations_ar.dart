@@ -4152,4 +4152,197 @@ class AppLocalizationsAr extends AppLocalizations {
   String analyticsExpiringCount(int count) {
     return '$count صيانة تحتاج إلى تجديد قريبًا';
   }
+
+  @override
+  String get chPostes => 'الأجهزة (Postes)';
+
+  @override
+  String get chDossiers => 'الملفات (Dossiers)';
+
+  @override
+  String get chPosteOne => 'جهاز (Poste)';
+
+  @override
+  String get chDossierOne => 'ملف (Dossier)';
+
+  @override
+  String get chAddQuota => 'إضافة جهاز / ملف';
+
+  @override
+  String get chAddQuotaTitle => 'إضافة أجهزة / ملفات';
+
+  @override
+  String get chQuotaKind => 'ما الذي تريد إضافته';
+
+  @override
+  String get chQuotaQuantity => 'الكمية المضافة';
+
+  @override
+  String get chQuotaNote => 'ملاحظة (مستحسنة)';
+
+  @override
+  String chQuotaPreview(Object before, Object after) {
+    return 'الحالي: $before ← بعد الإضافة: $after';
+  }
+
+  @override
+  String get chQuotaAdded => 'تم تحديث الأجهزة / الملفات.';
+
+  @override
+  String get chQuantityInvalid => 'أدخل عددًا صحيحًا لا يقل عن 1.';
+
+  @override
+  String get chConvertQuotasHint =>
+      'الأجهزة والملفات التي اشتراها العميل. يمكن إضافة المزيد لاحقًا من ملف العميل.';
+
+  @override
+  String get chQuotaManagedHint =>
+      'الأجهزة / الملفات الفعلية للعميل (تُدار من ملف العميل).';
+
+  @override
+  String get chTimeline => 'السجل';
+
+  @override
+  String get chEventTimeline => 'سجل الأحداث';
+
+  @override
+  String chTimelineTitle(Object name) {
+    return 'سجل الأحداث · $name';
+  }
+
+  @override
+  String get chTimelineEmpty => 'لا توجد أحداث مسجلة لهذا التصفية بعد.';
+
+  @override
+  String get chFilterAll => 'الكل';
+
+  @override
+  String get chFilterQuotas => 'الأجهزة والملفات';
+
+  @override
+  String get chFilterBilling => 'الفوترة';
+
+  @override
+  String get chFilterInterventions => 'التدخلات';
+
+  @override
+  String get chFilterAppointments => 'التكوين والمواعيد';
+
+  @override
+  String get chFilterProducts => 'المنتجات والخيارات';
+
+  @override
+  String get chFilterSales => 'المبيعات والأنشطة';
+
+  @override
+  String chQuotaChange(
+    Object before,
+    Object after,
+    Object label,
+    Object added,
+  ) {
+    return '$before ← $after $label (إضافة $added+)';
+  }
+
+  @override
+  String chBy(Object name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String get ivConsultationTitle => 'الاستشارة والتفاصيل';
+
+  @override
+  String get ivConsultationHint =>
+      'اختياري. حدّد المواضيع المتكررة (تُحتسب في الإحصائيات) واكتب ملاحظة مفصلة.';
+
+  @override
+  String get ivDetailsLabel => 'المواضيع / التفاصيل';
+
+  @override
+  String get ivDetailsSearch => 'ابحث عن موضوع…';
+
+  @override
+  String ivAddToList(Object query) {
+    return '+ إضافة \"$query\" إلى القائمة';
+  }
+
+  @override
+  String get ivConsultationNote => 'ملاحظة الاستشارة / الحل';
+
+  @override
+  String get ivConsultationSaved => 'تم حفظ الاستشارة.';
+
+  @override
+  String get ivConsultationOptional => 'الاستشارة (اختياري)';
+
+  @override
+  String get analyticsDetailsBreakdown => 'توزيع تفاصيل الاستشارة';
+
+  @override
+  String get analyticsAllTypes => 'كل الأنواع';
+
+  @override
+  String get wfCfgInterventionDetails => 'تفاصيل الاستشارة';
+
+  @override
+  String get wfCfgInterventionDetailsHint =>
+      'مواضيع قابلة لإعادة الاستخدام تُربط بالتدخلات وتُحتسب في الإحصائيات. عطّلها بدل حذفها.';
+
+  @override
+  String get wfGlobalAllTypes => 'كل الأنواع (عام)';
+
+  @override
+  String get wfTypeDefinition => 'التعريف';
+
+  @override
+  String get ivVisibleToClient => 'مرئي للعميل';
+
+  @override
+  String get ivVisibleToClientHint =>
+      'يرى العملاء المرتبطون هذا التدخل في بوابتهم.';
+
+  @override
+  String get ivAllowClientChat => 'السماح بمحادثة العميل';
+
+  @override
+  String get ivAllowClientChatHint => 'يمكن للعميل الرد وإرفاق الملفات.';
+
+  @override
+  String get ivGroupChatDisabled =>
+      'محادثة العميل غير متاحة عند ربط عدة عملاء.';
+
+  @override
+  String get ivVisibilityTitle => 'ظهور العميل والمحادثة';
+
+  @override
+  String get ivCustomerResolution => 'الحل المعروض للعميل';
+
+  @override
+  String get ivInternalOnlyHint =>
+      'محادثة العميل معطلة لهذا التدخل: يمكن إضافة ملاحظات داخلية فقط.';
+
+  @override
+  String get ivTabDetails => 'التفاصيل والاستشارة';
+
+  @override
+  String get ivTabChat => 'المحادثة والملاحظات الداخلية';
+
+  @override
+  String get ivTabCustomers => 'العملاء والمرفقات';
+
+  @override
+  String get ivNoAttachments => 'لا توجد مرفقات بعد.';
+
+  @override
+  String get ivAttachmentsTitle => 'المرفقات';
+
+  @override
+  String get cfgLinkedProduct => 'منتج مستقل مرتبط';
+
+  @override
+  String get cfgNoLinkedProduct => 'لا شيء';
+
+  @override
+  String get cfgLinkedProductsTitle => 'الوحدات المرتبطة بمنتجات مستقلة';
 }

@@ -121,6 +121,23 @@ class DemoConversionItem {
   );
 }
 
+/// How many interventions were tagged with one reusable consultation detail.
+class DetailCount {
+  const DetailCount({required this.id, required this.name, required this.count, this.interventionTypeId});
+
+  final int id;
+  final String name;
+  final int? interventionTypeId;
+  final int count;
+
+  factory DetailCount.fromJson(JsonMap json) => DetailCount(
+    id: asInt(json['id']),
+    name: asString(json['name']),
+    interventionTypeId: asIntOrNull(json['intervention_type_id']),
+    count: asInt(json['count']),
+  );
+}
+
 class SupportAnalytics {
   const SupportAnalytics({
     this.totalTickets = 0,
@@ -128,6 +145,7 @@ class SupportAnalytics {
     this.resolutionRate,
     this.avgResolutionHours,
     this.byType = const [],
+    this.byDetail = const [],
     this.demoConversion = const [],
   });
 
@@ -136,6 +154,9 @@ class SupportAnalytics {
   final double? resolutionRate;
   final double? avgResolutionHours;
   final List<CountItem> byType;
+
+  /// Consultation details ranking (most used first).
+  final List<DetailCount> byDetail;
   final List<DemoConversionItem> demoConversion;
 
   int get demoTotal => demoConversion.fold(0, (s, d) => s + d.count);
@@ -151,6 +172,7 @@ class SupportAnalytics {
     resolutionRate: _asDoubleOrNull(json['resolution_rate']),
     avgResolutionHours: _asDoubleOrNull(json['avg_resolution_hours']),
     byType: _list(json['by_type'], (j) => CountItem.fromJson(j, 'type')),
+    byDetail: _list(json['by_detail'], DetailCount.fromJson),
     demoConversion: _list(json['demo_conversion'], DemoConversionItem.fromJson),
   );
 }

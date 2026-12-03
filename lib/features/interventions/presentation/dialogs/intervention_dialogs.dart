@@ -14,7 +14,10 @@ import '../../data/models/intervention.dart';
 import '../controllers/interventions_controllers.dart';
 
 import 'package:hugeicons/hugeicons.dart';
+
 import '../../../../core/widgets/animated_entrance.dart';
+import '../widgets/consultation_widgets.dart';
+
 /// New employee-originated intervention (fix, release, update ...). The
 /// affected customers see it only once it is published.
 Future<Intervention?> showInterventionFormDialog() async {
@@ -160,7 +163,10 @@ class _FormDialog extends StatelessWidget {
                       onDeleted: () => c.removeCustomer(customer),
                     ),
                   ActionChip(
-                    avatar: const HugeIcon(icon: HugeIcons.strokeRoundedAdd01, size: 16),
+                    avatar: const HugeIcon(
+                      icon: HugeIcons.strokeRoundedAdd01,
+                      size: 16,
+                    ),
                     label: Text(tr.wfAddCustomer),
                     onPressed: () async {
                       final picked = await showProspectSearchDialog(
@@ -178,6 +184,14 @@ class _FormDialog extends StatelessWidget {
                     },
                   ),
                 ],
+              ),
+              const SizedBox(height: 10),
+              VisibilitySwitches(
+                isPublished: c.isPublished.value,
+                allowCustomerChat: c.allowCustomerChat.value,
+                canAllowChat: c.canAllowChat,
+                onPublished: (v) => c.isPublished.value = v,
+                onChat: (v) => c.allowCustomerChat.value = v,
               ),
             ],
           ),
@@ -283,7 +297,10 @@ Future<String?> showReopenDialog() {
                   const SizedBox(width: 8),
                   FilledButton.icon(
                     onPressed: () => Get.back(result: text.text),
-                    icon: const HugeIcon(icon: HugeIcons.strokeRoundedLockOpen, size: 18),
+                    icon: const HugeIcon(
+                      icon: HugeIcons.strokeRoundedLockOpen,
+                      size: 18,
+                    ),
                     label: Text(tr.ivReopen),
                   ),
                 ],
@@ -342,7 +359,10 @@ Future<String?> showPublishDialog(Intervention intervention) {
                   const SizedBox(width: 8),
                   FilledButton.icon(
                     onPressed: () => Get.back(result: text.text),
-                    icon: const HugeIcon(icon: HugeIcons.strokeRoundedMegaphone01, size: 18),
+                    icon: const HugeIcon(
+                      icon: HugeIcons.strokeRoundedMegaphone01,
+                      size: 18,
+                    ),
                     label: Text(tr.wfPublish),
                   ),
                 ],
@@ -352,5 +372,150 @@ Future<String?> showPublishDialog(Intervention intervention) {
         ),
       ),
     ),
+  );
+}
+
+/// Result of the closing / delivery dialog: the customer-visible message and
+/// the optional consultation data.
+typedef CompletionResult = ({String message, String note, List<int> detailIds});
+
+/// Status change to a delivered / closed status: same customer message as
+/// [showStatusChangeDialog], plus the optional "Consultation & Details".
+Future<CompletionResult?> showCompletionDialog({
+  required String statusName,
+  required String customerLabel,
+  required ConsultationEditorState consultation,
+}) async {
+  final text = TextEditingController();
+  try {
+    return await showAppDialog<CompletionResult>(
+      Dialog(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 620, maxHeight: 760),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  tr.wfChangeStatusTo(statusName),
+                  style: Get.textTheme.titleLarge,
+                ),
+                const SizedBox(height: 6),
+                Text(tr.wfCustomerSeesStatus(customerLabel)),
+                const SizedBox(height: 12),
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        TextField(
+                          controller: text,
+                          minLines: 2,
+                          maxLines: 5,
+                          decoration: InputDecoration(
+                            labelText: tr.wfStatusExplanation,
+                            helperText: tr.wfCustomerVisibleHint,
+                            helperMaxLines: 2,
+                            alignLabelWithHint: true,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        Text(
+                          tr.ivConsultationOptional,
+                          style: Get.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          tr.ivConsultationHint,
+                          style: Get.textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 10),
+                        ConsultationEditor(state: consultation),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () => Get.back(),
+                      child: Text(tr.actionCancel),
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton(
+                      onPressed: () => Get.back(
+                        result: (
+                          message: text.text,
+                          note: consultation.note.text,
+                          detailIds: consultation.detailIds,
+                        ),
+                      ),
+                      child: Text(tr.actionConfirm),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  } finally {
+    text.dispose();
+  }
+}
+
+/// "Visible to client" and "Allow client chat" switches. Chat is disabled
+/// (and unchecked) whenever more than one customer is linked.
+class VisibilitySwitches extends StatelessWidget {
+  const VisibilitySwitches({
+    super.key,
+    required this.isPublished,
+    required this.allowCustomerChat,
+    required this.canAllowChat,
+    required this.onPublished,
+    required this.onChat,
+    this.enabled = true,
+  });
+
+  final bool isPublished;
+  final bool allowCustomerChat;
+  final bool canAllowChat;
+  final ValueChanged<bool> onPublished;
+  final ValueChanged<bool> onChat;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SwitchListTile(
+        key: const ValueKey('switch-visible-to-client'),
+        contentPadding: EdgeInsets.zero,
+        secondary: const HugeIcon(icon: HugeIcons.strokeRoundedView, size: 20),
+        title: Text(tr.ivVisibleToClient),
+        subtitle: Text(tr.ivVisibleToClientHint),
+        value: isPublished,
+        onChanged: enabled ? onPublished : null,
+      ),
+      SwitchListTile(
+        key: const ValueKey('switch-allow-client-chat'),
+        contentPadding: EdgeInsets.zero,
+        secondary: const HugeIcon(
+          icon: HugeIcons.strokeRoundedBubbleChat,
+          size: 20,
+        ),
+        title: Text(tr.ivAllowClientChat),
+        subtitle: Text(
+          canAllowChat ? tr.ivAllowClientChatHint : tr.ivGroupChatDisabled,
+        ),
+        value: canAllowChat && allowCustomerChat,
+        onChanged: enabled && canAllowChat ? onChat : null,
+      ),
+    ],
   );
 }

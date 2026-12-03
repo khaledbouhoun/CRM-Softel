@@ -111,8 +111,6 @@ class RenewalRequest {
     required this.status,
     this.reference,
     this.amountDzd,
-    this.workstationsCount = 1,
-    this.dossiersCount = 1,
     this.notes,
     this.quotedAt,
     this.quotedBy,
@@ -129,8 +127,6 @@ class RenewalRequest {
   /// Proforma reference and price: only known once staff quoted the request.
   final String? reference;
   final int? amountDzd;
-  final int workstationsCount;
-  final int dossiersCount;
   final String? notes;
   final DateTime? quotedAt;
   final String? quotedBy;
@@ -150,8 +146,6 @@ class RenewalRequest {
     reference: asStringOrNull(json['reference']),
     years: asInt(json['years']),
     amountDzd: asIntOrNull(json['amount_dzd']),
-    workstationsCount: asInt(json['workstations_count'], fallback: 1),
-    dossiersCount: asInt(json['dossiers_count'], fallback: 1),
     notes: asStringOrNull(json['notes']),
     quotedAt: asDateTimeOrNull(json['quoted_at']),
     quotedBy: asStringOrNull(json['quoted_by']),
@@ -219,9 +213,16 @@ class CustomerBilling {
     this.contactPerson,
     this.phone,
     this.email,
+    this.workstationsCount = 0,
+    this.dossiersCount = 0,
   });
 
   final int customerId;
+
+  /// The customer's actual Postes (PCs) and Dossiers, managed by staff on the
+  /// customer profile: what a renewal is priced from.
+  final int workstationsCount;
+  final int dossiersCount;
   final String customerName;
   final String? contactPerson;
   final String? phone;
@@ -245,6 +246,8 @@ class CustomerBilling {
       contactPerson: asStringOrNull(customer['contact_person']),
       phone: asStringOrNull(customer['phone']),
       email: asStringOrNull(customer['email']),
+      workstationsCount: asInt(customer['workstations_count']),
+      dossiersCount: asInt(customer['dossiers_count']),
       licenseSince: asDateTimeOrNull(license['since']),
       maintenance: MaintenanceInfo.fromJsonOrNone(json['maintenance']),
       renewalRequests: asList(

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 import '../../../../app/l10n/l10n.dart';
+import '../../../../app/services/lookup_service.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/network/api_exceptions.dart';
 import '../../../../core/widgets/animated_entrance.dart';
@@ -20,7 +21,11 @@ Future<void> showProductCatalogDialog(Product product) =>
     showAppDialog<void>(ProductCatalogDialog(product: product));
 
 class ProductCatalogDialog extends StatefulWidget {
-  const ProductCatalogDialog({super.key, required this.product, this.repository});
+  const ProductCatalogDialog({
+    super.key,
+    required this.product,
+    this.repository,
+  });
 
   final Product product;
 
@@ -42,7 +47,11 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
 
   /// Website display title (shown to clients), per language. The internal CRM
   /// `name` (shown to staff) is never changed here.
-  static const _titleLocales = [('en', 'English'), ('fr', 'Français'), ('ar', 'العربية')];
+  static const _titleLocales = [
+    ('en', 'English'),
+    ('fr', 'Français'),
+    ('ar', 'العربية'),
+  ];
   late final Map<String, TextEditingController> _webTitles = {
     for (final l in _titleLocales)
       l.$1: TextEditingController(text: widget.product.titleI18n?[l.$1] ?? ''),
@@ -85,7 +94,9 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
       );
       AppFeedback.success('Website display title saved');
     } on ValidationException catch (e) {
-      if (mounted) setState(() => _error = [e.message, ...e.allMessages].join('\n'));
+      if (mounted) {
+        setState(() => _error = [e.message, ...e.allMessages].join('\n'));
+      }
     } catch (e) {
       if (mounted) setState(() => _error = ApiException.from(e).message);
     } finally {
@@ -100,7 +111,10 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
       const SizedBox(height: 2),
       Text(widget.product.name, style: context.text.titleSmall),
       const SizedBox(height: 12),
-      Text('Website display title (shown to clients)', style: context.text.labelMedium),
+      Text(
+        'Website display title (shown to clients)',
+        style: context.text.labelMedium,
+      ),
       const SizedBox(height: 6),
       for (final l in _titleLocales)
         Padding(
@@ -169,7 +183,9 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
   void _updatePlan(String code, ProductPlan Function(ProductPlan) change) {
     final s = _schema!;
     _edit(
-      s.copyWith(plans: [for (final p in s.plans) p.code == code ? change(p) : p]),
+      s.copyWith(
+        plans: [for (final p in s.plans) p.code == code ? change(p) : p],
+      ),
     );
   }
 
@@ -261,6 +277,7 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
                   Text(tr.cfgCatalogEmpty, style: context.text.bodyMedium),
                 for (final plan in schema.plans)
                   _planTile(schema, plan, locale),
+                if (schema.modules.isNotEmpty) _linkedSection(schema, locale),
                 const SizedBox(height: 10),
                 Wrap(
                   spacing: 8,
@@ -284,7 +301,86 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
     );
   }
 
-  Widget _planTile(ProductConfigurator schema, ProductPlan plan, String locale) {
+  /// Hybrid products: link a module / add-on to an existing active product
+  /// (e.g. GestCom's "paye" add-on to the standalone Paye product).
+  Widget _linkedSection(ProductConfigurator schema, String locale) {
+    final products = Get.isRegistered<LookupService>()
+        ? Get.find<LookupService>().activeProducts
+              .where((p) => p.id != widget.product.id)
+              .toList()
+        : const <Product>[];
+    return ExpansionTile(
+      key: const ValueKey('cfg-linked-products'),
+      tilePadding: EdgeInsets.zero,
+      leading: const HugeIcon(icon: HugeIcons.strokeRoundedLink01, size: 20),
+      title: Text(tr.cfgLinkedProductsTitle),
+      children: [
+        for (final module in schema.modules)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 4,
+                  child: Text(
+                    '${module.label(locale)}${module.isAddon ? '  ·  ${tr.cfgAddons}' : ''}',
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 5,
+                  child: DropdownButtonFormField<int?>(
+                    key: ValueKey('cfg-link-${module.code}'),
+                    initialValue:
+                        products.any((p) => p.id == module.linkedProductId)
+                        ? module.linkedProductId
+                        : null,
+                    isExpanded: true,
+                    isDense: true,
+                    decoration: InputDecoration(
+                      labelText: tr.cfgLinkedProduct,
+                      isDense: true,
+                    ),
+                    items: [
+                      DropdownMenuItem<int?>(
+                        value: null,
+                        child: Text(tr.cfgNoLinkedProduct),
+                      ),
+                      for (final p in products)
+                        DropdownMenuItem<int?>(
+                          value: p.id,
+                          child: Text(p.name, overflow: TextOverflow.ellipsis),
+                        ),
+                    ],
+                    onChanged: (v) => _edit(
+                      schema.copyWith(
+                        modules: [
+                          for (final m in schema.modules)
+                            m.code == module.code
+                                ? m.withLinkedProduct(
+                                    v,
+                                    name: products
+                                        .firstWhereOrNull((p) => p.id == v)
+                                        ?.name,
+                                  )
+                                : m,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _planTile(
+    ProductConfigurator schema,
+    ProductPlan plan,
+    String locale,
+  ) {
     final subtitle = [
       if (plan.variantMode != PlanVariantMode.none)
         '${tr.cfgVariant}: ${plan.variantMode.name} (${plan.allowedVariants.join('/')})',
@@ -297,7 +393,8 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
       subtitle: subtitle.isEmpty ? null : Text(subtitle),
       trailing: Switch(
         value: plan.isActive,
-        onChanged: (v) => _updatePlan(plan.code, (p) => p.copyWith(isActive: v)),
+        onChanged: (v) =>
+            _updatePlan(plan.code, (p) => p.copyWith(isActive: v)),
       ),
       children: [
         for (final module in schema.modules)
@@ -312,6 +409,8 @@ class _ProductCatalogDialogState extends State<ProductCatalogDialog> {
                 module.code,
                 if (module.exclusiveGroup != null) module.exclusiveGroup!,
                 if (module.inheritPlanVariant) tr.cfgInheritsVariant,
+                if (module.linkedProductName != null)
+                  '↔ ${module.linkedProductName}',
               ].join(' · '),
             ),
             trailing: SegmentedButton<_RuleState>(

@@ -13,6 +13,7 @@ import '../../../products/domain/pack_rules.dart';
 import '../../../products/domain/products_repository.dart';
 import '../../../prospects/data/models/prospect.dart';
 import '../../data/models/customer_models.dart';
+import '../../data/models/customer_timeline.dart';
 import '../../domain/customers_repository.dart';
 
 /// Customer list (converted prospects), searchable and paged by the server.
@@ -184,6 +185,10 @@ class ConvertProspectController extends GetxController {
   final List<Product> catalog;
 
   final note = TextEditingController();
+
+  /// Initial client quotas (Postes / Dossiers), required, default 1.
+  final workstations = TextEditingController(text: '1');
+  final dossiers = TextEditingController(text: '1');
   final selectedProductIds = <int>{}.obs;
 
   /// Licence (plan, variant, modules, add-ons) of each configurable product.
@@ -218,6 +223,20 @@ class ConvertProspectController extends GetxController {
     configurations[productId] = configuration;
   }
 
+  /// Products offered in the convert dialog: the prospect's linked products
+  /// first, then the catalog (active, or already linked) which overrides them
+  /// so the full `Product` with its configurator always wins.
+  List<Product> get products => mergeProducts(catalog, prospect.products);
+
+  static List<Product> mergeProducts(List<Product> catalog, List<Product> linked) {
+    final linkedIds = {for (final p in linked) p.id};
+    return {
+      for (final p in linked) p.id: p,
+      for (final p in catalog)
+        if (p.isActive || linkedIds.contains(p.id)) p.id: p,
+    }.values.toList();
+  }
+
   /// Selected products sold through plans that still have no configuration:
   /// the server refuses to convert them (`product_configurations`).
   List<Product> unconfiguredProducts(Iterable<Product> products) => [
@@ -228,9 +247,17 @@ class ConvertProspectController extends GetxController {
         p,
   ];
 
+  /// Validator of the Postes / Dossiers fields: whole number 1..9999.
+  static String? validateCount(String? value) {
+    final n = int.tryParse((value ?? '').trim());
+    return (n == null || n < 1 || n > 9999) ? tr.chQuantityInvalid : null;
+  }
+
   ConvertPayload buildPayload() => ConvertPayload(
     productIds: selectedProductIds.toList()..sort(),
     note: note.text,
+    workstationsCount: int.tryParse(workstations.text.trim()) ?? 1,
+    dossiersCount: int.tryParse(dossiers.text.trim()) ?? 1,
     productConfigurations: {
       for (final e in configurations.entries)
         if (selectedProductIds.contains(e.key)) e.key: e.value,
@@ -239,9 +266,13 @@ class ConvertProspectController extends GetxController {
 
   Future<Prospect?> submit() async {
     if (isSubmitting.value) return null;
-    final missing = unconfiguredProducts(catalog);
+    final missing = unconfiguredProducts(products);
     if (missing.isNotEmpty) {
       errorMessage.value = tr.cfgNeedsConfig(missing.first.name);
+      return null;
+    }
+    if (validateCount(workstations.text) != null || validateCount(dossiers.text) != null) {
+      errorMessage.value = tr.validFixFields;
       return null;
     }
     isSubmitting.value = true;
@@ -262,7 +293,7 @@ class ConvertProspectController extends GetxController {
       e.fieldErrors.forEach((k, m) {
         if (m.isNotEmpty) serverErrors[k.split('.').first] = m.first;
       });
-      errorMessage.value = e.describeFor(const {'note', 'product_configurations'});
+      errorMessage.value = e.describeFor(const {'note', 'product_configurations', 'workstations_count', 'dossiers_count'});
       return null;
     } catch (e) {
       errorMessage.value = ApiException.from(e).message;
@@ -275,7 +306,111 @@ class ConvertProspectController extends GetxController {
   @override
   void onClose() {
     note.dispose();
+    workstations.dispose();
+    dossiers.dispose();
     super.onClose();
+  }
+}
+
+/// "+ Add Poste / Dossier" on the customer profile (staff only). The change
+/// is recorded in the client history with before / added / after.
+class AddQuotaController extends GetxController {
+  AddQuotaController({
+    required CustomersRepository repository,
+    required this.customerId,
+    required this.currentWorkstations,
+    required this.currentDossiers,
+  }) : _repository = repository;
+
+  final CustomersRepository _repository;
+  final int customerId;
+  final int currentWorkstations;
+  final int currentDossiers;
+
+  final kind = QuotaKind.workstation.obs;
+  final quantity = TextEditingController(text: '1');
+  final note = TextEditingController();
+  final quantityValue = 1.obs;
+  final isSubmitting = false.obs;
+  final errorMessage = RxnString();
+
+  int get current => kind.value == QuotaKind.workstation ? currentWorkstations : currentDossiers;
+
+  String? validateQuantity(String? value) {
+    final n = int.tryParse((value ?? '').trim());
+    return (n == null || n < 1 || n > 999) ? tr.chQuantityInvalid : null;
+  }
+
+  void onQuantityChanged(String value) => quantityValue.value = int.tryParse(value.trim()) ?? 0;
+
+  Future<QuotaChangeResult?> submit() async {
+    if (isSubmitting.value) return null;
+    if (validateQuantity(quantity.text) != null) {
+      errorMessage.value = tr.chQuantityInvalid;
+      return null;
+    }
+    isSubmitting.value = true;
+    errorMessage.value = null;
+    try {
+      return await _repository.addQuota(
+        customerId,
+        kind: kind.value,
+        quantity: int.parse(quantity.text.trim()),
+        note: note.text,
+      );
+    } on ValidationException catch (e) {
+      errorMessage.value = e.describeFor(const {'kind', 'quantity', 'note'});
+      return null;
+    } catch (e) {
+      errorMessage.value = ApiException.from(e).message;
+      return null;
+    } finally {
+      isSubmitting.value = false;
+    }
+  }
+
+  @override
+  void onClose() {
+    quantity.dispose();
+    note.dispose();
+    super.onClose();
+  }
+}
+
+/// Unified client history (inline tab and full page), filterable by category.
+class CustomerTimelineController extends GetxController {
+  CustomerTimelineController({
+    required CustomersRepository repository,
+    required this.customerId,
+  }) : _repository = repository;
+
+  final CustomersRepository _repository;
+  final int customerId;
+
+  final items = <TimelineItem>[].obs;
+  final filter = TimelineFilter.all.obs;
+  final state = LoadState();
+
+  @override
+  void onInit() {
+    super.onInit();
+    load();
+  }
+
+  List<TimelineItem> get visible => items.where((i) => filter.value.matches(i.category)).toList();
+
+  Future<void> load() {
+    final requested = filter.value;
+    return state.run(() async {
+      final page = await _repository.getTimeline(customerId, category: requested.serverCategory);
+      if (requested == filter.value) items.assignAll(page.items);
+    });
+  }
+
+  Future<void> setFilter(TimelineFilter value) async {
+    if (value == filter.value) return;
+    filter.value = value;
+    await load();
   }
 }
 

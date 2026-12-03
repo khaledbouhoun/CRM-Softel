@@ -231,8 +231,11 @@ class Intervention {
     this.customers = const [],
     this.assignedEmployee,
     this.isPublished = false,
+    this.allowCustomerChat = false,
     this.publishedAt,
     this.customerResolution,
+    this.consultationNote,
+    this.details = const [],
     this.scheduledAt,
     this.closedAt,
     this.canReplyFlag,
@@ -257,8 +260,15 @@ class Intervention {
   final List<NamedRef> customers;
   final String? assignedEmployee;
   final bool isPublished;
+
+  /// Employee interventions: the client may reply (never for group ones).
+  final bool allowCustomerChat;
   final DateTime? publishedAt;
   final String? customerResolution;
+
+  /// Optional staff consultation / resolution note and reusable detail topics.
+  final String? consultationNote;
+  final List<InterventionDetail> details;
   final DateTime? scheduledAt;
   final DateTime? closedAt;
 
@@ -279,6 +289,15 @@ class Intervention {
   /// Employee-originated work items can be published as release notes.
   bool get canPublish => source == 'employee' || customers.isNotEmpty;
 
+  /// Linked customers (the direct prospect counts when no list is loaded).
+  int get customerCount =>
+      customers.isNotEmpty ? customers.length : (prospect == null ? 0 : 1);
+
+  /// Customer-facing replies are possible: always for customer requests,
+  /// only when published with client chat on for employee interventions.
+  bool get customerChatEnabled =>
+      isFromCustomer || (isPublished && allowCustomerChat);
+
   Intervention copyWithMessages(List<InterventionMessage> value) =>
       Intervention(
         id: id,
@@ -294,8 +313,11 @@ class Intervention {
         customers: customers,
         assignedEmployee: assignedEmployee,
         isPublished: isPublished,
+        allowCustomerChat: allowCustomerChat,
         publishedAt: publishedAt,
         customerResolution: customerResolution,
+        consultationNote: consultationNote,
+        details: details,
         scheduledAt: scheduledAt,
         closedAt: closedAt,
         canReplyFlag: canReplyFlag,
@@ -327,11 +349,16 @@ class Intervention {
       customers: asList(json['customers'], NamedRef.fromJson),
       assignedEmployee: asStringOrNull(json['assigned_employee']),
       isPublished: asBool(json['is_published']),
+      allowCustomerChat: asBool(json['allow_customer_chat']),
       publishedAt: asDateTimeOrNull(json['published_at']),
       customerResolution: asStringOrNull(json['customer_resolution']),
+      consultationNote: asStringOrNull(json['consultation_note']),
+      details: asList(json['details'], InterventionDetail.fromJson),
       scheduledAt: asDateTimeOrNull(json['scheduled_at']),
       closedAt: asDateTimeOrNull(json['closed_at']),
-      canReplyFlag: json['can_reply'] == null ? null : asBool(json['can_reply']),
+      canReplyFlag: json['can_reply'] == null
+          ? null
+          : asBool(json['can_reply']),
       messages: asList(json['messages'], InterventionMessage.fromJson),
       attachments: asList(json['attachments'], InterventionAttachment.fromJson),
       createdAt: asDateTimeOrNull(json['created_at']),
@@ -448,6 +475,8 @@ class InterventionPayload {
     this.customerIds = const [],
     this.assignedEmployee,
     this.scheduledAt,
+    this.isPublished = false,
+    this.allowCustomerChat = false,
   });
 
   final int typeId;
@@ -461,6 +490,12 @@ class InterventionPayload {
   final String? assignedEmployee;
   final DateTime? scheduledAt;
 
+  /// Visible to the linked customers in their portal.
+  final bool isPublished;
+
+  /// Client chat; always false with more than one customer.
+  final bool allowCustomerChat;
+
   JsonMap toJson() {
     final who = assignedEmployee?.trim();
     return {
@@ -472,6 +507,8 @@ class InterventionPayload {
       if (customerIds.isNotEmpty) 'customer_ids': customerIds,
       if (who != null && who.isNotEmpty) 'assigned_employee': who,
       if (scheduledAt != null) 'scheduled_at': toApiDateTime(scheduledAt!),
+      'is_published': isPublished,
+      'allow_customer_chat': allowCustomerChat && customerIds.length <= 1,
     };
   }
 }

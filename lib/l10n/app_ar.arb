@@ -1154,7 +1154,9 @@
   "customerMaintenanceActiveUntil": "صيانة نشطة حتى {date}",
   "@customerMaintenanceActiveUntil": {
     "placeholders": {
-      "date": {"type": "String"}
+      "date": {
+        "type": "String"
+      }
     }
   },
   "customerMaintenanceExpired": "صيانة منتهية",
@@ -1164,8 +1166,12 @@
   "customerSubscriptionPeriod": "من {start} إلى {end}",
   "@customerSubscriptionPeriod": {
     "placeholders": {
-      "start": {"type": "String"},
-      "end": {"type": "String"}
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
     }
   },
   "customerNoSubscriptions": "لا توجد اشتراكات",
@@ -1277,5 +1283,62 @@
         "type": "int"
       }
     }
-  }
+  },
+  "chPostes": "الأجهزة (Postes)",
+  "chDossiers": "الملفات (Dossiers)",
+  "chPosteOne": "جهاز (Poste)",
+  "chDossierOne": "ملف (Dossier)",
+  "chAddQuota": "إضافة جهاز / ملف",
+  "chAddQuotaTitle": "إضافة أجهزة / ملفات",
+  "chQuotaKind": "ما الذي تريد إضافته",
+  "chQuotaQuantity": "الكمية المضافة",
+  "chQuotaNote": "ملاحظة (مستحسنة)",
+  "chQuotaPreview": "الحالي: {before} ← بعد الإضافة: {after}",
+  "chQuotaAdded": "تم تحديث الأجهزة / الملفات.",
+  "chQuantityInvalid": "أدخل عددًا صحيحًا لا يقل عن 1.",
+  "chConvertQuotasHint": "الأجهزة والملفات التي اشتراها العميل. يمكن إضافة المزيد لاحقًا من ملف العميل.",
+  "chQuotaManagedHint": "الأجهزة / الملفات الفعلية للعميل (تُدار من ملف العميل).",
+  "chTimeline": "السجل",
+  "chEventTimeline": "سجل الأحداث",
+  "chTimelineTitle": "سجل الأحداث · {name}",
+  "chTimelineEmpty": "لا توجد أحداث مسجلة لهذا التصفية بعد.",
+  "chFilterAll": "الكل",
+  "chFilterQuotas": "الأجهزة والملفات",
+  "chFilterBilling": "الفوترة",
+  "chFilterInterventions": "التدخلات",
+  "chFilterAppointments": "التكوين والمواعيد",
+  "chFilterProducts": "المنتجات والخيارات",
+  "chFilterSales": "المبيعات والأنشطة",
+  "chQuotaChange": "{before} ← {after} {label} (إضافة {added}+)",
+  "chBy": "بواسطة {name}",
+  "ivConsultationTitle": "الاستشارة والتفاصيل",
+  "ivConsultationHint": "اختياري. حدّد المواضيع المتكررة (تُحتسب في الإحصائيات) واكتب ملاحظة مفصلة.",
+  "ivDetailsLabel": "المواضيع / التفاصيل",
+  "ivDetailsSearch": "ابحث عن موضوع…",
+  "ivAddToList": "+ إضافة \"{query}\" إلى القائمة",
+  "ivConsultationNote": "ملاحظة الاستشارة / الحل",
+  "ivConsultationSaved": "تم حفظ الاستشارة.",
+  "ivConsultationOptional": "الاستشارة (اختياري)",
+  "analyticsDetailsBreakdown": "توزيع تفاصيل الاستشارة",
+  "analyticsAllTypes": "كل الأنواع",
+  "wfCfgInterventionDetails": "تفاصيل الاستشارة",
+  "wfCfgInterventionDetailsHint": "مواضيع قابلة لإعادة الاستخدام تُربط بالتدخلات وتُحتسب في الإحصائيات. عطّلها بدل حذفها.",
+  "wfGlobalAllTypes": "كل الأنواع (عام)",
+  "wfTypeDefinition": "التعريف",
+  "ivVisibleToClient": "مرئي للعميل",
+  "ivVisibleToClientHint": "يرى العملاء المرتبطون هذا التدخل في بوابتهم.",
+  "ivAllowClientChat": "السماح بمحادثة العميل",
+  "ivAllowClientChatHint": "يمكن للعميل الرد وإرفاق الملفات.",
+  "ivGroupChatDisabled": "محادثة العميل غير متاحة عند ربط عدة عملاء.",
+  "ivVisibilityTitle": "ظهور العميل والمحادثة",
+  "ivCustomerResolution": "الحل المعروض للعميل",
+  "ivInternalOnlyHint": "محادثة العميل معطلة لهذا التدخل: يمكن إضافة ملاحظات داخلية فقط.",
+  "ivTabDetails": "التفاصيل والاستشارة",
+  "ivTabChat": "المحادثة والملاحظات الداخلية",
+  "ivTabCustomers": "العملاء والمرفقات",
+  "ivNoAttachments": "لا توجد مرفقات بعد.",
+  "ivAttachmentsTitle": "المرفقات",
+  "cfgLinkedProduct": "منتج مستقل مرتبط",
+  "cfgNoLinkedProduct": "لا شيء",
+  "cfgLinkedProductsTitle": "الوحدات المرتبطة بمنتجات مستقلة"
 }

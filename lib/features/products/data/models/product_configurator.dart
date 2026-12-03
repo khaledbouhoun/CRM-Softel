@@ -36,7 +36,10 @@ Map<String, String>? _i18nMap(Object? value) {
 }
 
 List<String> _strings(Object? value) => value is List
-    ? [for (final e in value) if (e != null) e.toString()]
+    ? [
+        for (final e in value)
+          if (e != null) e.toString(),
+      ]
     : const [];
 
 List<String>? _stringsOrNull(Object? value) =>
@@ -55,6 +58,8 @@ class ProductModule {
     this.exclusiveGroup,
     this.inheritPlanVariant = false,
     this.sortOrder = 0,
+    this.linkedProductId,
+    this.linkedProductName,
   });
 
   final int? id;
@@ -74,6 +79,27 @@ class ProductModule {
   final bool inheritPlanVariant;
   final int sortOrder;
 
+  /// Standalone product this module stands for (e.g. Paye inside GestCom):
+  /// the product is still sold alone, the plan rules govern it as an add-on.
+  final int? linkedProductId;
+  final String? linkedProductName;
+
+  ProductModule withLinkedProduct(int? productId, {String? name}) =>
+      ProductModule(
+        id: id,
+        code: code,
+        name: this.name,
+        nameI18n: nameI18n,
+        isAddon: isAddon,
+        supportedLevels: supportedLevels,
+        supportedVariants: supportedVariants,
+        exclusiveGroup: exclusiveGroup,
+        inheritPlanVariant: inheritPlanVariant,
+        sortOrder: sortOrder,
+        linkedProductId: productId,
+        linkedProductName: productId == null ? null : name,
+      );
+
   String label([String? locale]) => _localized(nameI18n, name, locale);
 
   factory ProductModule.fromJson(JsonMap json) => ProductModule(
@@ -87,6 +113,10 @@ class ProductModule {
     exclusiveGroup: asStringOrNull(json['exclusive_group']),
     inheritPlanVariant: asBool(json['inherit_plan_variant']),
     sortOrder: asInt(json['sort_order']),
+    linkedProductId: asIntOrNull(json['linked_product_id']),
+    linkedProductName: asStringOrNull(
+      asMapOrNull(json['linked_product'])?['name'],
+    ),
   );
 
   JsonMap toJson() => {
@@ -99,6 +129,7 @@ class ProductModule {
     'exclusive_group': exclusiveGroup,
     'inherit_plan_variant': inheritPlanVariant,
     'sort_order': sortOrder,
+    'linked_product_id': linkedProductId,
   };
 }
 
@@ -203,7 +234,8 @@ class ProductPlan {
     variantMode: variantMode ?? this.variantMode,
     allowedVariants: allowedVariants ?? this.allowedVariants,
     allowAddons: allowAddons ?? this.allowAddons,
-    enforceExclusiveGroups: enforceExclusiveGroups ?? this.enforceExclusiveGroups,
+    enforceExclusiveGroups:
+        enforceExclusiveGroups ?? this.enforceExclusiveGroups,
     isActive: isActive ?? this.isActive,
     sortOrder: sortOrder,
     rules: rules ?? this.rules,
@@ -323,8 +355,7 @@ class ModuleSelection {
   final String? name;
   final Map<String, String>? nameI18n;
 
-  String label([String? locale]) =>
-      _localized(nameI18n, name ?? code, locale);
+  String label([String? locale]) => _localized(nameI18n, name ?? code, locale);
 
   ModuleSelection copyWith({String? level, List<String>? variants}) =>
       ModuleSelection(
@@ -430,7 +461,8 @@ class ProductConfiguration {
       _sameSel(other.addons, addons);
 
   @override
-  int get hashCode => Object.hash(plan, variants.join(','), modules.length, addons.length);
+  int get hashCode =>
+      Object.hash(plan, variants.join(','), modules.length, addons.length);
 }
 
 bool _sameSel(List<ModuleSelection> a, List<ModuleSelection> b) =>

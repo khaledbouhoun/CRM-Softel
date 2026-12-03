@@ -35,7 +35,7 @@ void main() {
       productConfigurations: {9: standardA},
     ).toJson();
     expect((json['product_configurations'] as List).single['product_id'], 9);
-    expect(const ConvertPayload().toJson(), {'product_ids': <int>[]});
+    expect(const ConvertPayload().toJson(), {'product_ids': <int>[], 'workstations_count': 1, 'dossiers_count': 1});
   });
 
   test('configurator round-trips through toJson for the admin editor', () {

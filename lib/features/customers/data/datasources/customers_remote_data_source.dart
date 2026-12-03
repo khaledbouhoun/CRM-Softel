@@ -4,6 +4,7 @@ import '../../../../core/network/api_response.dart';
 import '../../../../core/utils/json_utils.dart';
 import '../../../prospects/data/models/prospect.dart';
 import '../models/customer_models.dart';
+import '../models/customer_timeline.dart';
 
 class CustomersRemoteDataSource {
   const CustomersRemoteDataSource(this._api);
@@ -47,6 +48,28 @@ class CustomersRemoteDataSource {
     );
     return Prospect.fromJson(ApiResponse.object(body));
   }
+
+  Future<QuotaChangeResult> addQuota(int customerId, {required QuotaKind kind, required int quantity, String? note}) async {
+    final text = note?.trim();
+    final body = await _api.post(
+      ApiEndpoints.customerQuotas(customerId),
+      data: {
+        'kind': kind.apiValue,
+        'quantity': quantity,
+        if (text != null && text.isNotEmpty) 'note': text,
+      },
+    );
+    return QuotaChangeResult.fromJson(ApiResponse.object(body));
+  }
+
+  Future<Paginated<TimelineItem>> getTimeline(int customerId, {String? category, int page = 1, int perPage = 200}) async =>
+      ApiResponse.paginated(
+        await _api.get(
+          ApiEndpoints.customerTimeline(customerId),
+          query: {'category': ?category, 'page': page, 'per_page': perPage},
+        ),
+        TimelineItem.fromJson,
+      );
 
   Future<List<Trial>> getTrials(int prospectId) async => ApiResponse.list(
     await _api.get(ApiEndpoints.prospectTrials(prospectId)),

@@ -184,6 +184,9 @@ class QuoteController extends GetxController {
   final BillingDetailController _detail;
   final RenewalRequest renewal;
 
+  /// The customer's billing (its actual Postes / Dossiers give the quote context).
+  CustomerBilling? get billing => _detail.billing.value;
+
   final formKey = GlobalKey<FormState>();
   final amount = TextEditingController();
   final isSubmitting = false.obs;

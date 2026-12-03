@@ -47,8 +47,8 @@ void main() {
       expect(b.pendingRenewals.map((r) => r.id), [3, 5]);
       final quoted = b.renewalRequests.first;
       expect(quoted.isQuoted, isTrue);
-      expect(quoted.workstationsCount, 4);
-      expect(quoted.dossiersCount, 2);
+      expect(b.workstationsCount, 5);
+      expect(b.dossiersCount, 3);
       expect(quoted.notes, 'Two sites');
       expect(quoted.amountDzd, 72000);
       final waiting = b.renewalRequests.last;

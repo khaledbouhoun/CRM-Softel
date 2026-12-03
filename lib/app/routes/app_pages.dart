@@ -11,6 +11,7 @@ import '../../features/billing/presentation/pages/billing_customer_page.dart';
 import '../../features/billing/presentation/pages/billing_page.dart';
 import '../../features/customers/presentation/bindings/customers_binding.dart';
 import '../../features/customers/presentation/pages/customer_profile_page.dart';
+import '../../features/customers/presentation/pages/customer_timeline_page.dart';
 import '../../features/customers/presentation/pages/customers_page.dart';
 import '../../features/dashboard/presentation/bindings/dashboard_binding.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
@@ -128,6 +129,13 @@ abstract final class AppPages {
       binding: CustomersBinding(),
       transition: _transition,
       transitionDuration: _duration,
+      curve: _curve,
+    ),
+    GetPage(
+      name: Routes.customerTimelineDetails,
+      page: () => const CustomerTimelinePage(),
+      transition: Transition.rightToLeftWithFade,
+      transitionDuration: _detailDuration,
       curve: _curve,
     ),
     GetPage(

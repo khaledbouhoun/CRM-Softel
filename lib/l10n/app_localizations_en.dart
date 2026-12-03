@@ -4171,4 +4171,198 @@ class AppLocalizationsEn extends AppLocalizations {
   String analyticsExpiringCount(int count) {
     return '$count maintenance plan(s) to renew soon';
   }
+
+  @override
+  String get chPostes => 'Postes (PCs)';
+
+  @override
+  String get chDossiers => 'Dossiers';
+
+  @override
+  String get chPosteOne => 'Poste (PC)';
+
+  @override
+  String get chDossierOne => 'Dossier';
+
+  @override
+  String get chAddQuota => 'Add Poste / Dossier';
+
+  @override
+  String get chAddQuotaTitle => 'Add Postes / Dossiers';
+
+  @override
+  String get chQuotaKind => 'What to add';
+
+  @override
+  String get chQuotaQuantity => 'Quantity to add';
+
+  @override
+  String get chQuotaNote => 'Note (recommended)';
+
+  @override
+  String chQuotaPreview(Object before, Object after) {
+    return 'Current: $before → after: $after';
+  }
+
+  @override
+  String get chQuotaAdded => 'Postes / Dossiers updated.';
+
+  @override
+  String get chQuantityInvalid => 'Enter a whole number of at least 1.';
+
+  @override
+  String get chConvertQuotasHint =>
+      'Postes and dossiers bought by the customer. More can be added later from the customer profile.';
+
+  @override
+  String get chQuotaManagedHint =>
+      'Customer\'s actual Postes / Dossiers (managed on the customer profile).';
+
+  @override
+  String get chTimeline => 'Timeline';
+
+  @override
+  String get chEventTimeline => 'Event Timeline';
+
+  @override
+  String chTimelineTitle(Object name) {
+    return 'Event timeline · $name';
+  }
+
+  @override
+  String get chTimelineEmpty => 'No events recorded for this filter yet.';
+
+  @override
+  String get chFilterAll => 'All';
+
+  @override
+  String get chFilterQuotas => 'Postes & Dossiers';
+
+  @override
+  String get chFilterBilling => 'Billing';
+
+  @override
+  String get chFilterInterventions => 'Interventions';
+
+  @override
+  String get chFilterAppointments => 'Training & Appointments';
+
+  @override
+  String get chFilterProducts => 'Products & Options';
+
+  @override
+  String get chFilterSales => 'Sales & Activities';
+
+  @override
+  String chQuotaChange(
+    Object before,
+    Object after,
+    Object label,
+    Object added,
+  ) {
+    return '$before → $after $label (+$added)';
+  }
+
+  @override
+  String chBy(Object name) {
+    return 'by $name';
+  }
+
+  @override
+  String get ivConsultationTitle => 'Consultation & Details';
+
+  @override
+  String get ivConsultationHint =>
+      'Optional. Tag recurring topics (counted in statistics) and write a detailed note.';
+
+  @override
+  String get ivDetailsLabel => 'Topics / details';
+
+  @override
+  String get ivDetailsSearch => 'Search a topic…';
+
+  @override
+  String ivAddToList(Object query) {
+    return '+ Add \"$query\" to list';
+  }
+
+  @override
+  String get ivConsultationNote => 'Consultation / resolution note';
+
+  @override
+  String get ivConsultationSaved => 'Consultation saved.';
+
+  @override
+  String get ivConsultationOptional => 'Consultation (optional)';
+
+  @override
+  String get analyticsDetailsBreakdown => 'Consultation details breakdown';
+
+  @override
+  String get analyticsAllTypes => 'All types';
+
+  @override
+  String get wfCfgInterventionDetails => 'Consultation details';
+
+  @override
+  String get wfCfgInterventionDetailsHint =>
+      'Reusable topics tagged on interventions and counted in analytics. Deactivate them instead of deleting.';
+
+  @override
+  String get wfGlobalAllTypes => 'All types (global)';
+
+  @override
+  String get wfTypeDefinition => 'Definition';
+
+  @override
+  String get ivVisibleToClient => 'Visible to client';
+
+  @override
+  String get ivVisibleToClientHint =>
+      'Linked customers see this intervention in their portal.';
+
+  @override
+  String get ivAllowClientChat => 'Allow client chat';
+
+  @override
+  String get ivAllowClientChatHint =>
+      'The customer can reply and attach files.';
+
+  @override
+  String get ivGroupChatDisabled =>
+      'Client chat is unavailable when several customers are linked.';
+
+  @override
+  String get ivVisibilityTitle => 'Client visibility & chat';
+
+  @override
+  String get ivCustomerResolution => 'Resolution shown to the client';
+
+  @override
+  String get ivInternalOnlyHint =>
+      'Client chat is off for this intervention: only internal notes can be added.';
+
+  @override
+  String get ivTabDetails => 'Details & Consultation';
+
+  @override
+  String get ivTabChat => 'Chat & Internal Notes';
+
+  @override
+  String get ivTabCustomers => 'Customers & Attachments';
+
+  @override
+  String get ivNoAttachments => 'No attachments yet.';
+
+  @override
+  String get ivAttachmentsTitle => 'Attachments';
+
+  @override
+  String get cfgLinkedProduct => 'Linked standalone product';
+
+  @override
+  String get cfgNoLinkedProduct => 'None';
+
+  @override
+  String get cfgLinkedProductsTitle => 'Modules linked to standalone products';
 }

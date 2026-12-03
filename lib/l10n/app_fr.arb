@@ -1914,7 +1914,9 @@
   "customerMaintenanceActiveUntil": "Maintenance active jusqu'au {date}",
   "@customerMaintenanceActiveUntil": {
     "placeholders": {
-      "date": {"type": "String"}
+      "date": {
+        "type": "String"
+      }
     }
   },
   "customerMaintenanceExpired": "Maintenance expirée",
@@ -1924,8 +1926,12 @@
   "customerSubscriptionPeriod": "Du {start} au {end}",
   "@customerSubscriptionPeriod": {
     "placeholders": {
-      "start": {"type": "String"},
-      "end": {"type": "String"}
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
     }
   },
   "customerNoSubscriptions": "Aucun abonnement",
@@ -2058,5 +2064,109 @@
         "type": "int"
       }
     }
-  }
+  },
+  "chPostes": "Postes (PC)",
+  "chDossiers": "Dossiers",
+  "chPosteOne": "Poste (PC)",
+  "chDossierOne": "Dossier",
+  "chAddQuota": "Ajouter Poste / Dossier",
+  "chAddQuotaTitle": "Ajouter des Postes / Dossiers",
+  "chQuotaKind": "Élément à ajouter",
+  "chQuotaQuantity": "Quantité à ajouter",
+  "chQuotaNote": "Note (recommandée)",
+  "chQuotaPreview": "Actuel : {before} → après : {after}",
+  "@chQuotaPreview": {
+    "placeholders": {
+      "before": {
+        "type": "Object"
+      },
+      "after": {
+        "type": "Object"
+      }
+    }
+  },
+  "chQuotaAdded": "Postes / Dossiers mis à jour.",
+  "chQuantityInvalid": "Saisissez un nombre entier supérieur ou égal à 1.",
+  "chConvertQuotasHint": "Postes et dossiers achetés par le client. Vous pourrez en ajouter depuis la fiche client.",
+  "chQuotaManagedHint": "Postes / Dossiers réels du client (gérés depuis la fiche client).",
+  "chTimeline": "Historique",
+  "chEventTimeline": "Historique des événements",
+  "chTimelineTitle": "Historique des événements · {name}",
+  "@chTimelineTitle": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "chTimelineEmpty": "Aucun événement enregistré pour ce filtre.",
+  "chFilterAll": "Tout",
+  "chFilterQuotas": "Postes & Dossiers",
+  "chFilterBilling": "Facturation",
+  "chFilterInterventions": "Interventions",
+  "chFilterAppointments": "Formations & Rendez-vous",
+  "chFilterProducts": "Produits & Options",
+  "chFilterSales": "Ventes & Activités",
+  "chQuotaChange": "{before} → {after} {label} (+{added})",
+  "@chQuotaChange": {
+    "placeholders": {
+      "before": {
+        "type": "Object"
+      },
+      "after": {
+        "type": "Object"
+      },
+      "label": {
+        "type": "Object"
+      },
+      "added": {
+        "type": "Object"
+      }
+    }
+  },
+  "chBy": "par {name}",
+  "@chBy": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "ivConsultationTitle": "Consultation & Détails",
+  "ivConsultationHint": "Facultatif. Indiquez les sujets récurrents (comptés dans les statistiques) et rédigez une note détaillée.",
+  "ivDetailsLabel": "Sujets / détails",
+  "ivDetailsSearch": "Rechercher un sujet…",
+  "ivAddToList": "+ Ajouter « {query} » à la liste",
+  "@ivAddToList": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "ivConsultationNote": "Note de consultation / résolution",
+  "ivConsultationSaved": "Consultation enregistrée.",
+  "ivConsultationOptional": "Consultation (facultatif)",
+  "analyticsDetailsBreakdown": "Répartition des détails de consultation",
+  "analyticsAllTypes": "Tous les types",
+  "wfCfgInterventionDetails": "Détails de consultation",
+  "wfCfgInterventionDetailsHint": "Sujets réutilisables associés aux interventions et comptés dans les statistiques. Désactivez-les au lieu de les supprimer.",
+  "wfGlobalAllTypes": "Tous les types (global)",
+  "wfTypeDefinition": "Définition",
+  "ivVisibleToClient": "Visible par le client",
+  "ivVisibleToClientHint": "Les clients liés voient cette intervention dans leur portail.",
+  "ivAllowClientChat": "Autoriser le chat client",
+  "ivAllowClientChatHint": "Le client peut répondre et joindre des fichiers.",
+  "ivGroupChatDisabled": "Le chat client est indisponible lorsque plusieurs clients sont liés.",
+  "ivVisibilityTitle": "Visibilité client & chat",
+  "ivCustomerResolution": "Résolution affichée au client",
+  "ivInternalOnlyHint": "Le chat client est désactivé pour cette intervention : seules des notes internes peuvent être ajoutées.",
+  "ivTabDetails": "Détails & Consultation",
+  "ivTabChat": "Chat & Notes internes",
+  "ivTabCustomers": "Clients & Pièces jointes",
+  "ivNoAttachments": "Aucune pièce jointe pour le moment.",
+  "ivAttachmentsTitle": "Pièces jointes",
+  "cfgLinkedProduct": "Produit autonome lié",
+  "cfgNoLinkedProduct": "Aucun",
+  "cfgLinkedProductsTitle": "Modules liés à des produits autonomes"
 }

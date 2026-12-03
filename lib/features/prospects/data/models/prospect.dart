@@ -45,6 +45,8 @@ class Prospect {
     this.convertedAt,
     this.convertedBy,
     this.conversionNote,
+    this.workstationsCount = 0,
+    this.dossiersCount = 0,
     this.maintenanceStatus,
     this.maintenanceExpiresAt,
     this.portalAccountsCount,
@@ -105,6 +107,10 @@ class Prospect {
   final DateTime? convertedAt;
   final String? convertedBy;
   final String? conversionNote;
+
+  /// Client quotas managed by staff: Postes (PCs) and Dossiers (databases).
+  final int workstationsCount;
+  final int dossiersCount;
 
   /// Customer list only: maintenance plan state (`active`, `expiring_soon`,
   /// `expired`, `none`), its end date and the number of portal logins.
@@ -182,6 +188,8 @@ class Prospect {
       convertedAt: asDateTimeOrNull(json['converted_at']),
       convertedBy: asStringOrNull(json['converted_by']),
       conversionNote: asStringOrNull(json['conversion_note']),
+      workstationsCount: asInt(json['workstations_count']),
+      dossiersCount: asInt(json['dossiers_count']),
       maintenanceStatus: asStringOrNull(asMapOrNull(json['maintenance'])?['status']),
       maintenanceExpiresAt: asDateTimeOrNull(asMapOrNull(json['maintenance'])?['expires_at']),
       portalAccountsCount: asIntOrNull(json['portal_accounts_count']),
@@ -227,6 +235,8 @@ class Prospect {
     'converted_at': convertedAt == null ? null : toApiDateTime(convertedAt!),
     'converted_by': convertedBy,
     'conversion_note': conversionNote,
+    'workstations_count': workstationsCount,
+    'dossiers_count': dossiersCount,
   };
 
   @override

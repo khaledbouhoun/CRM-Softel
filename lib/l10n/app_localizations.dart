@@ -7659,6 +7659,348 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count} maintenance(s) à renouveler prochainement'**
   String analyticsExpiringCount(int count);
+
+  /// No description provided for @chPostes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes (PC)'**
+  String get chPostes;
+
+  /// No description provided for @chDossiers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossiers'**
+  String get chDossiers;
+
+  /// No description provided for @chPosteOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poste (PC)'**
+  String get chPosteOne;
+
+  /// No description provided for @chDossierOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier'**
+  String get chDossierOne;
+
+  /// No description provided for @chAddQuota.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter Poste / Dossier'**
+  String get chAddQuota;
+
+  /// No description provided for @chAddQuotaTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter des Postes / Dossiers'**
+  String get chAddQuotaTitle;
+
+  /// No description provided for @chQuotaKind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément à ajouter'**
+  String get chQuotaKind;
+
+  /// No description provided for @chQuotaQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité à ajouter'**
+  String get chQuotaQuantity;
+
+  /// No description provided for @chQuotaNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note (recommandée)'**
+  String get chQuotaNote;
+
+  /// No description provided for @chQuotaPreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actuel : {before} → après : {after}'**
+  String chQuotaPreview(Object before, Object after);
+
+  /// No description provided for @chQuotaAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes / Dossiers mis à jour.'**
+  String get chQuotaAdded;
+
+  /// No description provided for @chQuantityInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez un nombre entier supérieur ou égal à 1.'**
+  String get chQuantityInvalid;
+
+  /// No description provided for @chConvertQuotasHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes et dossiers achetés par le client. Vous pourrez en ajouter depuis la fiche client.'**
+  String get chConvertQuotasHint;
+
+  /// No description provided for @chQuotaManagedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes / Dossiers réels du client (gérés depuis la fiche client).'**
+  String get chQuotaManagedHint;
+
+  /// No description provided for @chTimeline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get chTimeline;
+
+  /// No description provided for @chEventTimeline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des événements'**
+  String get chEventTimeline;
+
+  /// No description provided for @chTimelineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des événements · {name}'**
+  String chTimelineTitle(Object name);
+
+  /// No description provided for @chTimelineEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun événement enregistré pour ce filtre.'**
+  String get chTimelineEmpty;
+
+  /// No description provided for @chFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get chFilterAll;
+
+  /// No description provided for @chFilterQuotas.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes & Dossiers'**
+  String get chFilterQuotas;
+
+  /// No description provided for @chFilterBilling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facturation'**
+  String get chFilterBilling;
+
+  /// No description provided for @chFilterInterventions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interventions'**
+  String get chFilterInterventions;
+
+  /// No description provided for @chFilterAppointments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formations & Rendez-vous'**
+  String get chFilterAppointments;
+
+  /// No description provided for @chFilterProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits & Options'**
+  String get chFilterProducts;
+
+  /// No description provided for @chFilterSales.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ventes & Activités'**
+  String get chFilterSales;
+
+  /// No description provided for @chQuotaChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'{before} → {after} {label} (+{added})'**
+  String chQuotaChange(Object before, Object after, Object label, Object added);
+
+  /// No description provided for @chBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'par {name}'**
+  String chBy(Object name);
+
+  /// No description provided for @ivConsultationTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultation & Détails'**
+  String get ivConsultationTitle;
+
+  /// No description provided for @ivConsultationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif. Indiquez les sujets récurrents (comptés dans les statistiques) et rédigez une note détaillée.'**
+  String get ivConsultationHint;
+
+  /// No description provided for @ivDetailsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujets / détails'**
+  String get ivDetailsLabel;
+
+  /// No description provided for @ivDetailsSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un sujet…'**
+  String get ivDetailsSearch;
+
+  /// No description provided for @ivAddToList.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ Ajouter « {query} » à la liste'**
+  String ivAddToList(Object query);
+
+  /// No description provided for @ivConsultationNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note de consultation / résolution'**
+  String get ivConsultationNote;
+
+  /// No description provided for @ivConsultationSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultation enregistrée.'**
+  String get ivConsultationSaved;
+
+  /// No description provided for @ivConsultationOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultation (facultatif)'**
+  String get ivConsultationOptional;
+
+  /// No description provided for @analyticsDetailsBreakdown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répartition des détails de consultation'**
+  String get analyticsDetailsBreakdown;
+
+  /// No description provided for @analyticsAllTypes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les types'**
+  String get analyticsAllTypes;
+
+  /// No description provided for @wfCfgInterventionDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails de consultation'**
+  String get wfCfgInterventionDetails;
+
+  /// No description provided for @wfCfgInterventionDetailsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujets réutilisables associés aux interventions et comptés dans les statistiques. Désactivez-les au lieu de les supprimer.'**
+  String get wfCfgInterventionDetailsHint;
+
+  /// No description provided for @wfGlobalAllTypes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les types (global)'**
+  String get wfGlobalAllTypes;
+
+  /// No description provided for @wfTypeDefinition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définition'**
+  String get wfTypeDefinition;
+
+  /// No description provided for @ivVisibleToClient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visible par le client'**
+  String get ivVisibleToClient;
+
+  /// No description provided for @ivVisibleToClientHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les clients liés voient cette intervention dans leur portail.'**
+  String get ivVisibleToClientHint;
+
+  /// No description provided for @ivAllowClientChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser le chat client'**
+  String get ivAllowClientChat;
+
+  /// No description provided for @ivAllowClientChatHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client peut répondre et joindre des fichiers.'**
+  String get ivAllowClientChatHint;
+
+  /// No description provided for @ivGroupChatDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le chat client est indisponible lorsque plusieurs clients sont liés.'**
+  String get ivGroupChatDisabled;
+
+  /// No description provided for @ivVisibilityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visibilité client & chat'**
+  String get ivVisibilityTitle;
+
+  /// No description provided for @ivCustomerResolution.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résolution affichée au client'**
+  String get ivCustomerResolution;
+
+  /// No description provided for @ivInternalOnlyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le chat client est désactivé pour cette intervention : seules des notes internes peuvent être ajoutées.'**
+  String get ivInternalOnlyHint;
+
+  /// No description provided for @ivTabDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails & Consultation'**
+  String get ivTabDetails;
+
+  /// No description provided for @ivTabChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chat & Notes internes'**
+  String get ivTabChat;
+
+  /// No description provided for @ivTabCustomers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clients & Pièces jointes'**
+  String get ivTabCustomers;
+
+  /// No description provided for @ivNoAttachments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune pièce jointe pour le moment.'**
+  String get ivNoAttachments;
+
+  /// No description provided for @ivAttachmentsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièces jointes'**
+  String get ivAttachmentsTitle;
+
+  /// No description provided for @cfgLinkedProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit autonome lié'**
+  String get cfgLinkedProduct;
+
+  /// No description provided for @cfgNoLinkedProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun'**
+  String get cfgNoLinkedProduct;
+
+  /// No description provided for @cfgLinkedProductsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modules liés à des produits autonomes'**
+  String get cfgLinkedProductsTitle;
 }
 
 class _AppLocalizationsDelegate

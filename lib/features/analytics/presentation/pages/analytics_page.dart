@@ -6,6 +6,7 @@ import 'package:hugeicons/hugeicons.dart';
 import '../../../../app/l10n/l10n.dart';
 import '../../../../app/routes/app_routes.dart';
 import '../../../../app/shell/app_shell.dart';
+import '../../../../app/services/workflow_lookup_service.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/animated_entrance.dart';
@@ -73,7 +74,7 @@ class AnalyticsPage extends GetView<AnalyticsController> {
                   children: [
                     _SalesTab(data!.sales),
                     _RevenueTab(data.revenue),
-                    _SupportTab(data.support),
+                    _SupportTab(data.support, controller: controller),
                     _TeamTab(data.team),
                   ],
                 ),
@@ -523,9 +524,10 @@ class _ExpiringCard extends StatelessWidget {
 }
 
 class _SupportTab extends StatelessWidget {
-  const _SupportTab(this.s);
+  const _SupportTab(this.s, {required this.controller});
 
   final SupportAnalytics s;
+  final AnalyticsController controller;
 
   String _status(DemoConversionItem d) => d.isConverted ? tr.analyticsDemoConverted : tr.analyticsDemoNotConverted;
 
@@ -601,7 +603,91 @@ class _SupportTab extends StatelessWidget {
                   ),
           ),
         ]),
+        const SizedBox(height: 16),
+        _DetailsBreakdownCard(items: s.byDetail, controller: controller),
       ],
+    );
+  }
+}
+
+/// "Consultation details breakdown": how many interventions used each
+/// reusable topic in the period, optionally for one intervention type.
+class _DetailsBreakdownCard extends StatelessWidget {
+  const _DetailsBreakdownCard({required this.items, required this.controller});
+
+  final List<DetailCount> items;
+  final AnalyticsController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final types = Get.isRegistered<WorkflowLookupService>()
+        ? Get.find<WorkflowLookupService>().interventionTypes.where((t) => t.isActive).toList()
+        : const [];
+    final max = items.fold<int>(0, (m, d) => d.count > m ? d.count : m);
+    final color = context.colors.primary;
+    return SectionCard(
+      key: const ValueKey('analytics-details-breakdown'),
+      title: tr.analyticsDetailsBreakdown,
+      icon: HugeIcons.strokeRoundedRanking,
+      actions: [
+        SizedBox(
+          width: 240,
+          child: Obx(
+            () => DropdownButtonFormField<int?>(
+              initialValue: controller.detailTypeId.value,
+              isExpanded: true,
+              isDense: true,
+              decoration: const InputDecoration(isDense: true),
+              items: [
+                DropdownMenuItem<int?>(value: null, child: Text(tr.analyticsAllTypes)),
+                for (final t in types) DropdownMenuItem<int?>(value: t.id, child: Text(t.name, overflow: TextOverflow.ellipsis)),
+              ],
+              onChanged: controller.setDetailType,
+            ),
+          ),
+        ),
+      ],
+      child: items.isEmpty
+          ? const _NoData()
+          : Column(
+              children: [
+                for (var i = 0; i < items.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 28,
+                          child: Text('${i + 1}', style: context.text.labelMedium?.copyWith(color: context.colors.onSurfaceVariant)),
+                        ),
+                        Expanded(flex: 4, child: Text(items[i].name, overflow: TextOverflow.ellipsis)),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          flex: 6,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(6),
+                            child: LinearProgressIndicator(
+                              value: max == 0 ? 0 : items[i].count / max,
+                              minHeight: 10,
+                              color: color,
+                              backgroundColor: color.withValues(alpha: 0.1),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        SizedBox(
+                          width: 48,
+                          child: Text(
+                            Formatters.number(items[i].count),
+                            textAlign: TextAlign.end,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
     );
   }
 }

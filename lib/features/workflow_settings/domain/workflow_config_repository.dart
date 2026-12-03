@@ -6,6 +6,7 @@ abstract final class ConfigEntities {
   static const appointmentTypes = 'appointment-types';
   static const holidays = 'holidays';
   static const interventionTypes = 'intervention-types';
+  static const interventionDetails = 'intervention-details';
   static const interventionStatuses = 'intervention-statuses';
   static const interventionTransitions = 'intervention-transitions';
   static const interventionPriorities = 'intervention-priorities';

@@ -1,6 +1,7 @@
 import '../../../core/network/api_response.dart';
 import '../../prospects/data/models/prospect.dart';
 import '../data/models/customer_models.dart';
+import '../data/models/customer_timeline.dart';
 
 /// Customers are converted prospects (same record and id). Conversion is an
 /// explicit, audited business transition: the prospect, its activities and
@@ -21,6 +22,13 @@ abstract interface class CustomersRepository {
 
   /// `409 ALREADY_CUSTOMER` when the prospect was converted before.
   Future<Prospect> convertProspect(int prospectId, ConvertPayload payload);
+
+  /// Staff add Postes (PCs) or Dossiers; written to the client history.
+  /// `422 NOT_CUSTOMER` for a prospect.
+  Future<QuotaChangeResult> addQuota(int customerId, {required QuotaKind kind, required int quantity, String? note});
+
+  /// Unified client history, newest first. [category] is a server category.
+  Future<Paginated<TimelineItem>> getTimeline(int customerId, {String? category, int page = 1, int perPage = 200});
 
   Future<List<Trial>> getTrials(int prospectId);
 

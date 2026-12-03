@@ -9,7 +9,7 @@ class _FakeRepository implements AnalyticsRepository {
   Object? failure;
 
   @override
-  Future<AnalyticsData> getAnalytics({String range = 'month'}) async {
+  Future<AnalyticsData> getAnalytics({String range = 'month', int? interventionTypeId}) async {
     requested.add(range);
     if (failure != null) throw failure!;
     return AnalyticsData(range: range);

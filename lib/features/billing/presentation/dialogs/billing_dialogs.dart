@@ -109,9 +109,18 @@ class _QuoteDialog extends StatelessWidget {
               Text(tr.blQuoteHint),
               const SizedBox(height: 12),
               Text(
-                '${r.years} ${tr.blRenewalYears} · ${r.workstationsCount} ${tr.blWorkstations} · ${r.dossiersCount} ${tr.blDossiers}',
+                '${r.years} ${tr.blRenewalYears}',
                 style: const TextStyle(fontWeight: FontWeight.w600),
               ),
+              if (c.billing != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  '${c.billing!.workstationsCount} ${tr.chPostes} · ${c.billing!.dossiersCount} ${tr.chDossiers}',
+                  key: const ValueKey('quote-customer-quotas'),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                Text(tr.chQuotaManagedHint, style: Theme.of(context).textTheme.bodySmall),
+              ],
               if ((r.notes ?? '').isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Text('${tr.blNotesLabel}: ${r.notes}'),
