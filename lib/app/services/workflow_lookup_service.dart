@@ -29,6 +29,9 @@ class WorkflowLookupService extends GetxService {
 
   final appointmentTypes = <AppointmentType>[].obs;
   final interventionTypes = <InterventionType>[].obs;
+
+  /// Reusable consultation details (autocomplete of interventions).
+  final interventionDetails = <InterventionDetail>[].obs;
   final interventionStatuses = <InterventionStatus>[].obs;
   final interventionPriorities = <InterventionPriority>[].obs;
   final scheduling = Rxn<SchedulingSettings>();
@@ -121,6 +124,12 @@ class WorkflowLookupService extends GetxService {
         final rows = await _config.getRows(ConfigEntities.interventionTypes);
         interventionTypes.assignAll(
           rows.map((r) => InterventionType.fromJson(r.data)),
+        );
+      }),
+      part(() async {
+        final rows = await _config.getRows(ConfigEntities.interventionDetails);
+        interventionDetails.assignAll(
+          rows.map((r) => InterventionDetail.fromJson(r.data)),
         );
       }),
       part(() async {

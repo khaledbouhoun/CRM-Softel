@@ -79,11 +79,15 @@ class InterventionType {
     this.color,
     this.sortOrder = 0,
     this.isActive = true,
+    this.description,
   });
 
   final int id;
   final String code;
   final String name;
+
+  /// Official team definition ("Contenu d'intervention"), shown as helper text.
+  final String? description;
 
   /// `customer`, `employee` or `both`: who may create this type.
   final String source;
@@ -107,6 +111,39 @@ class InterventionType {
     color: asStringOrNull(json['color']),
     sortOrder: asInt(json['sort_order']),
     isActive: asBool(json['is_active'], fallback: true),
+    description: asStringOrNull(json['description']),
+  );
+}
+
+/// Reusable consultation topic tagged on interventions (`intervention_details`),
+/// counted in the support analytics. [interventionTypeId] null = global.
+class InterventionDetail {
+  const InterventionDetail({
+    required this.id,
+    required this.name,
+    this.interventionTypeId,
+    this.isActive = true,
+    this.sortOrder = 0,
+  });
+
+  final int id;
+  final String name;
+  final int? interventionTypeId;
+  final bool isActive;
+  final int sortOrder;
+
+  @override
+  bool operator ==(Object other) => other is InterventionDetail && other.id == id;
+
+  @override
+  int get hashCode => id.hashCode;
+
+  factory InterventionDetail.fromJson(JsonMap json) => InterventionDetail(
+    id: asInt(json['id']),
+    name: asString(json['name']),
+    interventionTypeId: asIntOrNull(json['intervention_type_id']),
+    isActive: asBool(json['is_active'], fallback: true),
+    sortOrder: asInt(json['sort_order']),
   );
 }
 

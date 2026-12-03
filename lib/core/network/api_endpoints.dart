@@ -38,6 +38,7 @@ class ApiEndpoints {
   // Products
   static const products = '/products';
   static String product(int id) => '/products/$id';
+  static String productConfigurator(int id) => '/products/$id/configurator';
   static const uploadProductDemo = '/products/upload-demo';
   static const uploadProductImage = '/products/upload-image';
 
@@ -69,6 +70,8 @@ class ApiEndpoints {
   static const customers = '/customers';
   static String customer(int id) => '/customers/$id';
   static String prospectConvert(int id) => '/prospects/$id/convert';
+  static String customerQuotas(int id) => '/customers/$id/quotas';
+  static String customerTimeline(int id) => '/customers/$id/timeline';
   static String prospectTrials(int id) => '/prospects/$id/trials';
   static String trialRevoke(int id) => '/trials/$id/revoke';
 
@@ -85,6 +88,7 @@ class ApiEndpoints {
 
   // Interventions (after-sales)
   static const interventions = '/interventions';
+  static const interventionDetails = '/intervention-details';
   static String intervention(int id) => '/interventions/$id';
   static String interventionAction(int id, String action) =>
       '/interventions/$id/$action';
@@ -100,6 +104,11 @@ class ApiEndpoints {
       '/product-releases/$id/installer';
   static String productReleaseDownload(int id) =>
       '/product-releases/$id/download';
+
+  // Website news / announcements (staff management)
+  static const news = '/news';
+  static String newsPost(int id) => '/news/$id';
+  static String newsPostImage(int id) => '/news/$id/image';
 
   // Billing (cash only): subscriptions, renewals, invoices, scanned receipts
   static const billingSubscriptions = '/billing/subscriptions';

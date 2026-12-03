@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import '../../../core/network/api_response.dart';
 import '../../../core/utils/file_access.dart';
+import '../../workflow_settings/data/models/config_models.dart';
 import '../data/models/intervention.dart';
 
 /// After-sales triage. Internal notes and customer-visible replies share the
@@ -22,6 +23,30 @@ abstract interface class InterventionsRepository {
     DateTime? scheduledAt,
     bool clearSchedule = false,
     String? title,
+    bool? isPublished,
+    bool? allowCustomerChat,
+    String? customerResolution,
+  });
+
+  /// Saves the optional consultation note and/or replaces the tagged
+  /// reusable details. A null argument leaves that part untouched.
+  Future<Intervention> saveConsultation(
+    int id, {
+    String? note,
+    List<int>? detailIds,
+  });
+
+  /// Active reusable details: the given type's first, then global ones.
+  Future<List<InterventionDetail>> searchDetails({
+    String search = '',
+    int? interventionTypeId,
+  });
+
+  /// "+ Add to list": returns the existing detail when the name already
+  /// exists (case-insensitive), otherwise creates it.
+  Future<InterventionDetail> createDetail(
+    String name, {
+    int? interventionTypeId,
   });
 
   /// Statuses reachable from the current one (configured transitions only).
@@ -32,6 +57,10 @@ abstract interface class InterventionsRepository {
     int id,
     int statusId, {
     String? customerMessage,
+
+    /// Optional consultation data saved with the change (e.g. on closing).
+    String? consultationNote,
+    List<int>? detailIds,
   });
 
   /// [customerVisible] false = internal staff note; true = reply the customer

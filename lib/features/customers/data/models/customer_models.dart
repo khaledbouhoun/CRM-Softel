@@ -1,3 +1,5 @@
+import '../../../products/data/models/product_configurator.dart';
+import '../../../products/domain/product_config_rules.dart';
 import '../../../../app/l10n/l10n.dart';
 import '../../../../core/models/named_ref.dart';
 import '../../../../core/utils/json_utils.dart';
@@ -242,19 +244,37 @@ class ConvertPayload {
     this.productIds = const [],
     this.note,
     this.wonStageId,
+    this.productConfigurations = const {},
+    this.workstationsCount = 1,
+    this.dossiersCount = 1,
   });
+
+  /// Initial client quotas: Postes (PCs) and Dossiers (databases), both >= 1.
+  final int workstationsCount;
+  final int dossiersCount;
 
   /// Products the customer purchased (links them with a purchase date).
   final List<int> productIds;
   final String? note;
   final int? wonStageId;
 
+  /// Licence chosen for each purchased configurable product (plan, variant,
+  /// modules, add-ons). Required by the server for products sold through plans.
+  final Map<int, ProductConfiguration> productConfigurations;
+
   JsonMap toJson() {
     final text = note?.trim();
     return {
       'product_ids': productIds,
+      if (productConfigurations.isNotEmpty)
+        'product_configurations': ProductConfigRules.payload(
+          productConfigurations,
+          productIds,
+        ),
       if (text != null && text.isNotEmpty) 'note': text,
       'won_stage_id': ?wonStageId,
+      'workstations_count': workstationsCount,
+      'dossiers_count': dossiersCount,
     };
   }
 }

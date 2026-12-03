@@ -15,6 +15,9 @@ enum ConfigFieldKind {
   /// Product picker (id).
   product,
 
+  /// Intervention type picker (id); empty = global.
+  interventionType,
+
   /// Calendar date (`YYYY-MM-DD`).
   date,
   url,
@@ -199,6 +202,14 @@ abstract final class ConfigSchemas {
         maxLength: 40,
       ),
       ConfigField(
+        'description',
+        () => tr.wfTypeDefinition,
+        ConfigFieldKind.multiline,
+        inTable: false,
+        nullable: true,
+        maxLength: 2000,
+      ),
+      ConfigField(
         'source',
         () => tr.wfSource,
         ConfigFieldKind.choice,
@@ -215,6 +226,34 @@ abstract final class ConfigSchemas {
         () => tr.color,
         ConfigFieldKind.color,
         initial: '#3B82F6',
+      ),
+      ConfigField(
+        'sort_order',
+        () => tr.wfSortOrder,
+        ConfigFieldKind.integer,
+        inTable: false,
+        initial: '0',
+      ),
+    ],
+  );
+
+  static final interventionDetails = ConfigSchema(
+    entity: ConfigEntities.interventionDetails,
+    title: () => tr.wfCfgInterventionDetails,
+    hint: () => tr.wfCfgInterventionDetailsHint,
+    fields: [
+      ConfigField(
+        'name',
+        () => tr.fieldNameRequired,
+        ConfigFieldKind.text,
+        required: true,
+        maxLength: 150,
+      ),
+      ConfigField(
+        'intervention_type_id',
+        () => tr.wfInterventionType,
+        ConfigFieldKind.interventionType,
+        nullable: true,
       ),
       ConfigField(
         'sort_order',
@@ -469,6 +508,7 @@ abstract final class ConfigSchemas {
     appointmentTypes,
     holidays,
     interventionTypes,
+    interventionDetails,
     interventionStatuses,
     interventionTransitions,
     interventionPriorities,

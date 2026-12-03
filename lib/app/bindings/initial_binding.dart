@@ -35,6 +35,9 @@ import '../../features/interventions/domain/interventions_repository.dart';
 import '../../features/billing/data/datasources/billing_remote_data_source.dart';
 import '../../features/billing/data/repositories/billing_repository_impl.dart';
 import '../../features/billing/domain/billing_repository.dart';
+import '../../features/news/data/datasources/news_remote_data_source.dart';
+import '../../features/news/data/repositories/news_repository_impl.dart';
+import '../../features/news/domain/news_repository.dart';
 import '../../features/releases/data/datasources/releases_remote_data_source.dart';
 import '../../features/releases/data/repositories/releases_repository_impl.dart';
 import '../../features/releases/domain/releases_repository.dart';
@@ -126,6 +129,10 @@ class InitialBinding extends Bindings {
     );
     Get.put<ReleasesRepository>(
       ReleasesRepositoryImpl(ReleasesRemoteDataSource(api)),
+      permanent: true,
+    );
+    Get.put<NewsRepository>(
+      NewsRepositoryImpl(NewsRemoteDataSource(api)),
       permanent: true,
     );
     Get.put<BillingRepository>(

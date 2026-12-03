@@ -3120,6 +3120,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prPackHint => 'One product per pack.';
 
   @override
+  String get cfgConfigure => 'Configure';
+
+  @override
+  String get cfgTitle => 'Product configuration';
+
+  @override
+  String get cfgPlan => 'Plan';
+
+  @override
+  String get cfgVariant => 'Variant';
+
+  @override
+  String get cfgModules => 'Modules';
+
+  @override
+  String get cfgAddons => 'Add-ons';
+
+  @override
+  String get cfgIncluded => 'Included';
+
+  @override
+  String get cfgLevel => 'Level';
+
+  @override
+  String get cfgAllVariants => 'All variants included';
+
+  @override
+  String get cfgInheritsVariant => 'Same variant as the plan';
+
+  @override
+  String get cfgExclusiveGroup => 'One of the group only';
+
+  @override
+  String get cfgNotConfigured => 'Not configured';
+
+  @override
+  String get cfgChoosePlan => 'Choose a plan.';
+
+  @override
+  String get cfgChooseVariant => 'Choose a variant.';
+
+  @override
+  String get cfgApply => 'Apply';
+
+  @override
+  String cfgNeedsConfig(Object name) {
+    return 'Configure “$name”: choose its plan and options.';
+  }
+
+  @override
+  String cfgExclusiveError(Object name) {
+    return 'Only one item of the “$name” group can be chosen.';
+  }
+
+  @override
+  String get cfgCatalogTitle => 'Plans & modules';
+
+  @override
+  String get cfgCatalogEmpty => 'This product has no plans: it is sold as is.';
+
+  @override
   String get navReleases => 'Product releases';
 
   @override
@@ -3206,6 +3267,166 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rlAllProducts => 'All products';
+
+  @override
+  String get navNews => 'News';
+
+  @override
+  String get newsSubtitle => 'Announcements and news published on the website.';
+
+  @override
+  String get newsNew => 'New post';
+
+  @override
+  String get newsEdit => 'Edit post';
+
+  @override
+  String get newsFieldTitle => 'Title';
+
+  @override
+  String get newsFieldContent => 'Content';
+
+  @override
+  String get newsContentHint => 'Markdown is supported: bold, lists, links.';
+
+  @override
+  String get newsTitleRequired => 'The title is required.';
+
+  @override
+  String get newsContentRequired => 'The content is required.';
+
+  @override
+  String get newsBadgeSection => 'Badge';
+
+  @override
+  String get newsBadgeText => 'Badge text';
+
+  @override
+  String get newsBadgeColor => 'Colour';
+
+  @override
+  String get newsColorNone => 'None';
+
+  @override
+  String get newsColorPrimary => 'Primary';
+
+  @override
+  String get newsColorSuccess => 'Success';
+
+  @override
+  String get newsColorWarning => 'Warning';
+
+  @override
+  String get newsColorDanger => 'Critical';
+
+  @override
+  String get newsColorInfo => 'Info';
+
+  @override
+  String get newsColorNeutral => 'Neutral';
+
+  @override
+  String get newsColorCustom => 'Custom';
+
+  @override
+  String get newsBadgeAlert => 'Important alert';
+
+  @override
+  String get newsBadgeMilestone => 'Achievement';
+
+  @override
+  String get newsBadgeSurvey => 'Survey';
+
+  @override
+  String get newsBadgeUpdate => 'Update';
+
+  @override
+  String get newsImage => 'Image';
+
+  @override
+  String get newsImageHint => 'JPG, PNG, WebP or GIF, 5 MB maximum';
+
+  @override
+  String get newsPickImage => 'Choose an image';
+
+  @override
+  String get newsRemoveImage => 'Remove the image';
+
+  @override
+  String get newsActionSection => 'Call to action';
+
+  @override
+  String get newsActionUrl => 'Link (e.g. Google Form)';
+
+  @override
+  String get newsActionButtonText => 'Button label';
+
+  @override
+  String get newsButtonNeedsUrl => 'Add a link first.';
+
+  @override
+  String get newsEventTime => 'Event date or time';
+
+  @override
+  String get newsEventTimeHint => 'Free text, e.g. Today from 4 pm to 5 pm';
+
+  @override
+  String get newsPinned => 'Pin to top';
+
+  @override
+  String get newsPinnedHint => 'Pinned posts appear before all the others.';
+
+  @override
+  String get newsPublished => 'Published';
+
+  @override
+  String get newsPublishedHint => 'Visible on the website.';
+
+  @override
+  String get newsDraft => 'Draft';
+
+  @override
+  String get newsUploading => 'Uploading the image…';
+
+  @override
+  String get newsNoPosts => 'No news yet';
+
+  @override
+  String get newsNoPostsHint =>
+      'Publish your first announcement for the website.';
+
+  @override
+  String get newsDeleteTitle => 'Delete this post?';
+
+  @override
+  String get newsDeleteBody => 'It will disappear from the website.';
+
+  @override
+  String get newsSaved => 'Post saved.';
+
+  @override
+  String get newsDeleted => 'Post deleted.';
+
+  @override
+  String get newsPublishedToast => 'Published on the website.';
+
+  @override
+  String get newsUnpublishedToast => 'Removed from the website.';
+
+  @override
+  String get newsSearchHint => 'Search news…';
+
+  @override
+  String get newsAllStatuses => 'All statuses';
+
+  @override
+  String get newsDateColumn => 'Published on';
+
+  @override
+  String get newsPin => 'Pin';
+
+  @override
+  String get newsUnpin => 'Unpin';
 
   @override
   String get helpTooltip => 'Help';
@@ -3950,4 +4171,198 @@ class AppLocalizationsEn extends AppLocalizations {
   String analyticsExpiringCount(int count) {
     return '$count maintenance plan(s) to renew soon';
   }
+
+  @override
+  String get chPostes => 'Postes (PCs)';
+
+  @override
+  String get chDossiers => 'Dossiers';
+
+  @override
+  String get chPosteOne => 'Poste (PC)';
+
+  @override
+  String get chDossierOne => 'Dossier';
+
+  @override
+  String get chAddQuota => 'Add Poste / Dossier';
+
+  @override
+  String get chAddQuotaTitle => 'Add Postes / Dossiers';
+
+  @override
+  String get chQuotaKind => 'What to add';
+
+  @override
+  String get chQuotaQuantity => 'Quantity to add';
+
+  @override
+  String get chQuotaNote => 'Note (recommended)';
+
+  @override
+  String chQuotaPreview(Object before, Object after) {
+    return 'Current: $before → after: $after';
+  }
+
+  @override
+  String get chQuotaAdded => 'Postes / Dossiers updated.';
+
+  @override
+  String get chQuantityInvalid => 'Enter a whole number of at least 1.';
+
+  @override
+  String get chConvertQuotasHint =>
+      'Postes and dossiers bought by the customer. More can be added later from the customer profile.';
+
+  @override
+  String get chQuotaManagedHint =>
+      'Customer\'s actual Postes / Dossiers (managed on the customer profile).';
+
+  @override
+  String get chTimeline => 'Timeline';
+
+  @override
+  String get chEventTimeline => 'Event Timeline';
+
+  @override
+  String chTimelineTitle(Object name) {
+    return 'Event timeline · $name';
+  }
+
+  @override
+  String get chTimelineEmpty => 'No events recorded for this filter yet.';
+
+  @override
+  String get chFilterAll => 'All';
+
+  @override
+  String get chFilterQuotas => 'Postes & Dossiers';
+
+  @override
+  String get chFilterBilling => 'Billing';
+
+  @override
+  String get chFilterInterventions => 'Interventions';
+
+  @override
+  String get chFilterAppointments => 'Training & Appointments';
+
+  @override
+  String get chFilterProducts => 'Products & Options';
+
+  @override
+  String get chFilterSales => 'Sales & Activities';
+
+  @override
+  String chQuotaChange(
+    Object before,
+    Object after,
+    Object label,
+    Object added,
+  ) {
+    return '$before → $after $label (+$added)';
+  }
+
+  @override
+  String chBy(Object name) {
+    return 'by $name';
+  }
+
+  @override
+  String get ivConsultationTitle => 'Consultation & Details';
+
+  @override
+  String get ivConsultationHint =>
+      'Optional. Tag recurring topics (counted in statistics) and write a detailed note.';
+
+  @override
+  String get ivDetailsLabel => 'Topics / details';
+
+  @override
+  String get ivDetailsSearch => 'Search a topic…';
+
+  @override
+  String ivAddToList(Object query) {
+    return '+ Add \"$query\" to list';
+  }
+
+  @override
+  String get ivConsultationNote => 'Consultation / resolution note';
+
+  @override
+  String get ivConsultationSaved => 'Consultation saved.';
+
+  @override
+  String get ivConsultationOptional => 'Consultation (optional)';
+
+  @override
+  String get analyticsDetailsBreakdown => 'Consultation details breakdown';
+
+  @override
+  String get analyticsAllTypes => 'All types';
+
+  @override
+  String get wfCfgInterventionDetails => 'Consultation details';
+
+  @override
+  String get wfCfgInterventionDetailsHint =>
+      'Reusable topics tagged on interventions and counted in analytics. Deactivate them instead of deleting.';
+
+  @override
+  String get wfGlobalAllTypes => 'All types (global)';
+
+  @override
+  String get wfTypeDefinition => 'Definition';
+
+  @override
+  String get ivVisibleToClient => 'Visible to client';
+
+  @override
+  String get ivVisibleToClientHint =>
+      'Linked customers see this intervention in their portal.';
+
+  @override
+  String get ivAllowClientChat => 'Allow client chat';
+
+  @override
+  String get ivAllowClientChatHint =>
+      'The customer can reply and attach files.';
+
+  @override
+  String get ivGroupChatDisabled =>
+      'Client chat is unavailable when several customers are linked.';
+
+  @override
+  String get ivVisibilityTitle => 'Client visibility & chat';
+
+  @override
+  String get ivCustomerResolution => 'Resolution shown to the client';
+
+  @override
+  String get ivInternalOnlyHint =>
+      'Client chat is off for this intervention: only internal notes can be added.';
+
+  @override
+  String get ivTabDetails => 'Details & Consultation';
+
+  @override
+  String get ivTabChat => 'Chat & Internal Notes';
+
+  @override
+  String get ivTabCustomers => 'Customers & Attachments';
+
+  @override
+  String get ivNoAttachments => 'No attachments yet.';
+
+  @override
+  String get ivAttachmentsTitle => 'Attachments';
+
+  @override
+  String get cfgLinkedProduct => 'Linked standalone product';
+
+  @override
+  String get cfgNoLinkedProduct => 'None';
+
+  @override
+  String get cfgLinkedProductsTitle => 'Modules linked to standalone products';
 }

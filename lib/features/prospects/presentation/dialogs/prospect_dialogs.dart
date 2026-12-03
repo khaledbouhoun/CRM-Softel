@@ -373,6 +373,8 @@ class _ProspectFormDialog extends StatelessWidget {
       products: c.lookups.products.toList(),
       selectedIds: c.selectedProductIds.toSet(),
       onToggle: c.toggleProduct,
+      configurations: Map.of(c.configurations),
+      onConfigured: c.setConfiguration,
       errorText: c.productsError,
     );
   }
@@ -569,6 +571,8 @@ class _ProspectProductsDialog extends StatelessWidget {
               products: c.lookups.products.toList(),
               selectedIds: c.selectedIds.toSet(),
               onToggle: c.toggle,
+              configurations: Map.of(c.configurations),
+              onConfigured: c.setConfiguration,
             ),
     ),
   );

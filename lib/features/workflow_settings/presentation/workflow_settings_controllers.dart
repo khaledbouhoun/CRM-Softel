@@ -107,6 +107,7 @@ class ConfigFormController extends GetxController {
           choices[f.key] = asStringOrNull(current)?.split('T').first;
         case ConfigFieldKind.status:
         case ConfigFieldKind.product:
+        case ConfigFieldKind.interventionType:
           ids[f.key] = asIntOrNull(current);
       }
     }
@@ -168,6 +169,7 @@ class ConfigFormController extends GetxController {
             : null;
       case ConfigFieldKind.status:
       case ConfigFieldKind.product:
+      case ConfigFieldKind.interventionType:
         return f.required && ids[f.key] == null ? tr.wfFieldRequired : null;
       case ConfigFieldKind.boolean:
       case ConfigFieldKind.color:
@@ -206,6 +208,9 @@ class ConfigFormController extends GetxController {
         case ConfigFieldKind.product:
           final v = ids[f.key];
           if (v != null) payload[f.key] = v;
+        case ConfigFieldKind.interventionType:
+          final v = ids[f.key];
+          if (v != null || isEdit) payload[f.key] = v;
       }
     }
     return payload;

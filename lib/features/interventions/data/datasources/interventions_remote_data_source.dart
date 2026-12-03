@@ -6,6 +6,7 @@ import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/network/api_response.dart';
 import '../../../../core/utils/file_access.dart';
+import '../../../workflow_settings/data/models/config_models.dart';
 import '../models/intervention.dart';
 
 class InterventionsRemoteDataSource {
@@ -37,6 +38,35 @@ class InterventionsRemoteDataSource {
           await _api.patch(ApiEndpoints.intervention(id), data: changes),
         ),
       );
+
+  Future<List<InterventionDetail>> searchDetails({
+    String search = '',
+    int? interventionTypeId,
+  }) async => ApiResponse.list(
+    await _api.get(
+      ApiEndpoints.interventionDetails,
+      query: {
+        if (search.trim().isNotEmpty) 'search': search.trim(),
+        'intervention_type_id': ?interventionTypeId,
+      },
+    ),
+    InterventionDetail.fromJson,
+  );
+
+  Future<InterventionDetail> createDetail(
+    String name, {
+    int? interventionTypeId,
+  }) async => InterventionDetail.fromJson(
+    ApiResponse.object(
+      await _api.post(
+        ApiEndpoints.interventionDetails,
+        data: {
+          'name': name.trim(),
+          'intervention_type_id': ?interventionTypeId,
+        },
+      ),
+    ),
+  );
 
   Future<List<AllowedTransition>> getTransitions(int id) async =>
       ApiResponse.list(

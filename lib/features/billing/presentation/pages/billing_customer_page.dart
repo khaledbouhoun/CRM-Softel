@@ -105,7 +105,12 @@ class _Body extends StatelessWidget {
             onPressed: () => Get.back(),
           ),
           title: b.customerName,
-          subtitle: joinNonEmpty([b.contactPerson, b.phone, b.email]),
+          subtitle: joinNonEmpty([
+            b.contactPerson,
+            b.phone,
+            b.email,
+            '${b.workstationsCount} ${tr.chPostes} · ${b.dossiersCount} ${tr.chDossiers}',
+          ]),
           actions: [
             IconButton(
               tooltip: tr.actionRefresh,
@@ -250,7 +255,7 @@ class _RenewalsCard extends StatelessWidget {
   }
 }
 
-/// One renewal request: the client's order (PCs, dossiers, years, notes) up front so staff can quote straight away.
+/// One renewal request: years and notes up front; the customer's actual Postes / Dossiers are in the page header.
 class _RenewalTile extends StatelessWidget {
   const _RenewalTile({
     required this.request,
@@ -341,16 +346,6 @@ class _RenewalTile extends StatelessWidget {
             spacing: 8,
             runSpacing: 6,
             children: [
-              _RenewalChip(
-                key: const ValueKey('renewal-workstations'),
-                icon: HugeIcons.strokeRoundedComputerDesk01,
-                text: '${r.workstationsCount} ${tr.blWorkstations}',
-              ),
-              _RenewalChip(
-                key: const ValueKey('renewal-dossiers'),
-                icon: HugeIcons.strokeRoundedFolder01,
-                text: '${r.dossiersCount} ${tr.blDossiers}',
-              ),
               _RenewalChip(
                 key: const ValueKey('renewal-years'),
                 icon: HugeIcons.strokeRoundedTime02,

@@ -3106,6 +3106,67 @@ class AppLocalizationsAr extends AppLocalizations {
   String get prPackHint => 'منتج واحد لكل حزمة.';
 
   @override
+  String get cfgConfigure => 'تهيئة';
+
+  @override
+  String get cfgTitle => 'إعداد المنتج';
+
+  @override
+  String get cfgPlan => 'الباقة';
+
+  @override
+  String get cfgVariant => 'النسخة';
+
+  @override
+  String get cfgModules => 'الوحدات';
+
+  @override
+  String get cfgAddons => 'الملحقات';
+
+  @override
+  String get cfgIncluded => 'مشمول';
+
+  @override
+  String get cfgLevel => 'المستوى';
+
+  @override
+  String get cfgAllVariants => 'جميع النسخ مشمولة';
+
+  @override
+  String get cfgInheritsVariant => 'نفس نسخة الباقة';
+
+  @override
+  String get cfgExclusiveGroup => 'واحد فقط من المجموعة';
+
+  @override
+  String get cfgNotConfigured => 'غير مهيأ';
+
+  @override
+  String get cfgChoosePlan => 'اختر باقة.';
+
+  @override
+  String get cfgChooseVariant => 'اختر نسخة.';
+
+  @override
+  String get cfgApply => 'تطبيق';
+
+  @override
+  String cfgNeedsConfig(Object name) {
+    return 'قم بتهيئة «$name»: اختر الباقة والخيارات.';
+  }
+
+  @override
+  String cfgExclusiveError(Object name) {
+    return 'يمكن اختيار عنصر واحد فقط من المجموعة «$name».';
+  }
+
+  @override
+  String get cfgCatalogTitle => 'الباقات والوحدات';
+
+  @override
+  String get cfgCatalogEmpty => 'لا توجد باقات لهذا المنتج: يُباع كما هو.';
+
+  @override
   String get navReleases => 'إصدارات المنتجات';
 
   @override
@@ -3191,6 +3252,165 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rlAllProducts => 'كل المنتجات';
+
+  @override
+  String get navNews => 'الأخبار';
+
+  @override
+  String get newsSubtitle => 'إعلانات وأخبار تُنشر على الموقع الإلكتروني.';
+
+  @override
+  String get newsNew => 'منشور جديد';
+
+  @override
+  String get newsEdit => 'تعديل المنشور';
+
+  @override
+  String get newsFieldTitle => 'العنوان';
+
+  @override
+  String get newsFieldContent => 'المحتوى';
+
+  @override
+  String get newsContentHint => 'يدعم Markdown: نص غامق، قوائم، روابط.';
+
+  @override
+  String get newsTitleRequired => 'العنوان مطلوب.';
+
+  @override
+  String get newsContentRequired => 'المحتوى مطلوب.';
+
+  @override
+  String get newsBadgeSection => 'الشارة';
+
+  @override
+  String get newsBadgeText => 'نص الشارة';
+
+  @override
+  String get newsBadgeColor => 'اللون';
+
+  @override
+  String get newsColorNone => 'بدون';
+
+  @override
+  String get newsColorPrimary => 'أساسي';
+
+  @override
+  String get newsColorSuccess => 'نجاح';
+
+  @override
+  String get newsColorWarning => 'تحذير';
+
+  @override
+  String get newsColorDanger => 'حرج';
+
+  @override
+  String get newsColorInfo => 'معلومة';
+
+  @override
+  String get newsColorNeutral => 'محايد';
+
+  @override
+  String get newsColorCustom => 'مخصص';
+
+  @override
+  String get newsBadgeAlert => 'تنبيه هام';
+
+  @override
+  String get newsBadgeMilestone => 'إنجاز';
+
+  @override
+  String get newsBadgeSurvey => 'استبيان';
+
+  @override
+  String get newsBadgeUpdate => 'تحديث';
+
+  @override
+  String get newsImage => 'الصورة';
+
+  @override
+  String get newsImageHint => 'JPG أو PNG أو WebP أو GIF، بحد أقصى 5 ميغابايت';
+
+  @override
+  String get newsPickImage => 'اختيار صورة';
+
+  @override
+  String get newsRemoveImage => 'إزالة الصورة';
+
+  @override
+  String get newsActionSection => 'زر الإجراء';
+
+  @override
+  String get newsActionUrl => 'الرابط (مثل Google Form)';
+
+  @override
+  String get newsActionButtonText => 'نص الزر';
+
+  @override
+  String get newsButtonNeedsUrl => 'أضف رابطًا أولاً.';
+
+  @override
+  String get newsEventTime => 'موعد الحدث';
+
+  @override
+  String get newsEventTimeHint => 'نص حر، مثل: اليوم من 16:00 إلى 17:00';
+
+  @override
+  String get newsPinned => 'تثبيت في الأعلى';
+
+  @override
+  String get newsPinnedHint => 'تظهر المنشورات المثبتة قبل بقية المنشورات.';
+
+  @override
+  String get newsPublished => 'منشور';
+
+  @override
+  String get newsPublishedHint => 'ظاهر على الموقع الإلكتروني.';
+
+  @override
+  String get newsDraft => 'مسودة';
+
+  @override
+  String get newsUploading => 'جارٍ رفع الصورة…';
+
+  @override
+  String get newsNoPosts => 'لا توجد أخبار بعد';
+
+  @override
+  String get newsNoPostsHint => 'انشر أول إعلان لموقعك الإلكتروني.';
+
+  @override
+  String get newsDeleteTitle => 'حذف هذا المنشور؟';
+
+  @override
+  String get newsDeleteBody => 'سيختفي من الموقع الإلكتروني.';
+
+  @override
+  String get newsSaved => 'تم حفظ المنشور.';
+
+  @override
+  String get newsDeleted => 'تم حذف المنشور.';
+
+  @override
+  String get newsPublishedToast => 'تم النشر على الموقع الإلكتروني.';
+
+  @override
+  String get newsUnpublishedToast => 'تم سحب المنشور من الموقع الإلكتروني.';
+
+  @override
+  String get newsSearchHint => 'ابحث في الأخبار…';
+
+  @override
+  String get newsAllStatuses => 'كل الحالات';
+
+  @override
+  String get newsDateColumn => 'تاريخ النشر';
+
+  @override
+  String get newsPin => 'تثبيت';
+
+  @override
+  String get newsUnpin => 'إلغاء التثبيت';
 
   @override
   String get helpTooltip => 'مساعدة';
@@ -3932,4 +4152,197 @@ class AppLocalizationsAr extends AppLocalizations {
   String analyticsExpiringCount(int count) {
     return '$count صيانة تحتاج إلى تجديد قريبًا';
   }
+
+  @override
+  String get chPostes => 'الأجهزة (Postes)';
+
+  @override
+  String get chDossiers => 'الملفات (Dossiers)';
+
+  @override
+  String get chPosteOne => 'جهاز (Poste)';
+
+  @override
+  String get chDossierOne => 'ملف (Dossier)';
+
+  @override
+  String get chAddQuota => 'إضافة جهاز / ملف';
+
+  @override
+  String get chAddQuotaTitle => 'إضافة أجهزة / ملفات';
+
+  @override
+  String get chQuotaKind => 'ما الذي تريد إضافته';
+
+  @override
+  String get chQuotaQuantity => 'الكمية المضافة';
+
+  @override
+  String get chQuotaNote => 'ملاحظة (مستحسنة)';
+
+  @override
+  String chQuotaPreview(Object before, Object after) {
+    return 'الحالي: $before ← بعد الإضافة: $after';
+  }
+
+  @override
+  String get chQuotaAdded => 'تم تحديث الأجهزة / الملفات.';
+
+  @override
+  String get chQuantityInvalid => 'أدخل عددًا صحيحًا لا يقل عن 1.';
+
+  @override
+  String get chConvertQuotasHint =>
+      'الأجهزة والملفات التي اشتراها العميل. يمكن إضافة المزيد لاحقًا من ملف العميل.';
+
+  @override
+  String get chQuotaManagedHint =>
+      'الأجهزة / الملفات الفعلية للعميل (تُدار من ملف العميل).';
+
+  @override
+  String get chTimeline => 'السجل';
+
+  @override
+  String get chEventTimeline => 'سجل الأحداث';
+
+  @override
+  String chTimelineTitle(Object name) {
+    return 'سجل الأحداث · $name';
+  }
+
+  @override
+  String get chTimelineEmpty => 'لا توجد أحداث مسجلة لهذا التصفية بعد.';
+
+  @override
+  String get chFilterAll => 'الكل';
+
+  @override
+  String get chFilterQuotas => 'الأجهزة والملفات';
+
+  @override
+  String get chFilterBilling => 'الفوترة';
+
+  @override
+  String get chFilterInterventions => 'التدخلات';
+
+  @override
+  String get chFilterAppointments => 'التكوين والمواعيد';
+
+  @override
+  String get chFilterProducts => 'المنتجات والخيارات';
+
+  @override
+  String get chFilterSales => 'المبيعات والأنشطة';
+
+  @override
+  String chQuotaChange(
+    Object before,
+    Object after,
+    Object label,
+    Object added,
+  ) {
+    return '$before ← $after $label (إضافة $added+)';
+  }
+
+  @override
+  String chBy(Object name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String get ivConsultationTitle => 'الاستشارة والتفاصيل';
+
+  @override
+  String get ivConsultationHint =>
+      'اختياري. حدّد المواضيع المتكررة (تُحتسب في الإحصائيات) واكتب ملاحظة مفصلة.';
+
+  @override
+  String get ivDetailsLabel => 'المواضيع / التفاصيل';
+
+  @override
+  String get ivDetailsSearch => 'ابحث عن موضوع…';
+
+  @override
+  String ivAddToList(Object query) {
+    return '+ إضافة \"$query\" إلى القائمة';
+  }
+
+  @override
+  String get ivConsultationNote => 'ملاحظة الاستشارة / الحل';
+
+  @override
+  String get ivConsultationSaved => 'تم حفظ الاستشارة.';
+
+  @override
+  String get ivConsultationOptional => 'الاستشارة (اختياري)';
+
+  @override
+  String get analyticsDetailsBreakdown => 'توزيع تفاصيل الاستشارة';
+
+  @override
+  String get analyticsAllTypes => 'كل الأنواع';
+
+  @override
+  String get wfCfgInterventionDetails => 'تفاصيل الاستشارة';
+
+  @override
+  String get wfCfgInterventionDetailsHint =>
+      'مواضيع قابلة لإعادة الاستخدام تُربط بالتدخلات وتُحتسب في الإحصائيات. عطّلها بدل حذفها.';
+
+  @override
+  String get wfGlobalAllTypes => 'كل الأنواع (عام)';
+
+  @override
+  String get wfTypeDefinition => 'التعريف';
+
+  @override
+  String get ivVisibleToClient => 'مرئي للعميل';
+
+  @override
+  String get ivVisibleToClientHint =>
+      'يرى العملاء المرتبطون هذا التدخل في بوابتهم.';
+
+  @override
+  String get ivAllowClientChat => 'السماح بمحادثة العميل';
+
+  @override
+  String get ivAllowClientChatHint => 'يمكن للعميل الرد وإرفاق الملفات.';
+
+  @override
+  String get ivGroupChatDisabled =>
+      'محادثة العميل غير متاحة عند ربط عدة عملاء.';
+
+  @override
+  String get ivVisibilityTitle => 'ظهور العميل والمحادثة';
+
+  @override
+  String get ivCustomerResolution => 'الحل المعروض للعميل';
+
+  @override
+  String get ivInternalOnlyHint =>
+      'محادثة العميل معطلة لهذا التدخل: يمكن إضافة ملاحظات داخلية فقط.';
+
+  @override
+  String get ivTabDetails => 'التفاصيل والاستشارة';
+
+  @override
+  String get ivTabChat => 'المحادثة والملاحظات الداخلية';
+
+  @override
+  String get ivTabCustomers => 'العملاء والمرفقات';
+
+  @override
+  String get ivNoAttachments => 'لا توجد مرفقات بعد.';
+
+  @override
+  String get ivAttachmentsTitle => 'المرفقات';
+
+  @override
+  String get cfgLinkedProduct => 'منتج مستقل مرتبط';
+
+  @override
+  String get cfgNoLinkedProduct => 'لا شيء';
+
+  @override
+  String get cfgLinkedProductsTitle => 'الوحدات المرتبطة بمنتجات مستقلة';
 }

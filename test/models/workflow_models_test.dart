@@ -319,17 +319,21 @@ void main() {
     );
 
     test('ConvertPayload only carries what was chosen', () {
-      expect(const ConvertPayload().toJson(), {'product_ids': <int>[]});
+      expect(const ConvertPayload().toJson(), {'product_ids': <int>[], 'workstations_count': 1, 'dossiers_count': 1});
       expect(
         const ConvertPayload(
           productIds: [1, 2],
           note: ' ok ',
           wonStageId: 5,
+          workstationsCount: 3,
+          dossiersCount: 2,
         ).toJson(),
         {
           'product_ids': [1, 2],
           'note': 'ok',
           'won_stage_id': 5,
+          'workstations_count': 3,
+          'dossiers_count': 2,
         },
       );
     });

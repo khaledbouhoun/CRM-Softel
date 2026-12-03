@@ -10,11 +10,17 @@ import 'package:softel_crm/features/prospects/data/models/prospect.dart';
 import 'package:softel_crm/features/scheduling/data/models/appointment.dart';
 import 'package:softel_crm/features/scheduling/data/models/calendar_item.dart';
 
+import 'package:softel_crm/app/services/lookup_service.dart';
+import 'package:softel_crm/features/customers/presentation/controllers/customers_controllers.dart';
+import 'package:softel_crm/features/products/data/models/product.dart';
+
 import '../helpers/fixtures.dart';
+import '../helpers/gestcom_fixture.dart';
 import '../helpers/test_env.dart';
 import '../helpers/workflow_fixtures.dart';
 
 import 'package:hugeicons/hugeicons.dart';
+
 void main() {
   setUp(() {
     Get.testMode = true;
@@ -69,7 +75,12 @@ void main() {
       expect(find.text('Formation GestCom'), findsOneWidget);
       expect(find.textContaining('SARL Exemple'), findsOneWidget);
       expect(find.text('Confirmed'), findsOneWidget);
-      expect(find.byWidgetPredicate((w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedCalendar03), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedCalendar03,
+        ),
+        findsOneWidget,
+      );
       expect(
         Directionality.of(tester.element(find.byType(CalendarEventCard))),
         TextDirection.ltr,
@@ -89,7 +100,15 @@ void main() {
         final card = tester.getRect(find.byType(CalendarEventCard));
         // In RTL the kind icon sits on the right half of the card.
         expect(
-          tester.getCenter(find.byWidgetPredicate((w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedCalendar03)).dx,
+          tester
+              .getCenter(
+                find.byWidgetPredicate(
+                  (w) =>
+                      w is HugeIcon &&
+                      w.icon == HugeIcons.strokeRoundedCalendar03,
+                ),
+              )
+              .dx,
           greaterThan(card.center.dx),
         );
       },
@@ -103,7 +122,15 @@ void main() {
       );
       final card = tester.getRect(find.byType(CalendarEventCard));
       expect(
-        tester.getCenter(find.byWidgetPredicate((w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedCalendar03)).dx,
+        tester
+            .getCenter(
+              find.byWidgetPredicate(
+                (w) =>
+                    w is HugeIcon &&
+                    w.icon == HugeIcons.strokeRoundedCalendar03,
+              ),
+            )
+            .dx,
         lessThan(card.center.dx),
       );
     });
@@ -124,8 +151,20 @@ void main() {
           ),
         );
         // Scheduled: kind icon. Completed: check mark + "Completed" badge.
-        expect(find.byWidgetPredicate((w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedCheckmarkCircle02), findsOneWidget);
-        expect(find.byWidgetPredicate((w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedCalendar03), findsOneWidget);
+        expect(
+          find.byWidgetPredicate(
+            (w) =>
+                w is HugeIcon &&
+                w.icon == HugeIcons.strokeRoundedCheckmarkCircle02,
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate(
+            (w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedCalendar03,
+          ),
+          findsOneWidget,
+        );
         expect(find.text('Completed'), findsOneWidget);
         expect(find.text('Confirmed'), findsOneWidget);
       },
@@ -143,7 +182,14 @@ void main() {
           CalendarEventCard(item: activity, compact: true),
         ),
       );
-      expect(find.byWidgetPredicate((w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedCheckmarkCircle02), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is HugeIcon &&
+              w.icon == HugeIcons.strokeRoundedCheckmarkCircle02,
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('flags conflicts with a visible explanation', (tester) async {
@@ -162,7 +208,12 @@ void main() {
       await tester.pumpWidget(
         host(AppLocales.english, CalendarEventCard(item: clash)),
       );
-      expect(find.byWidgetPredicate((w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedAlert02), findsWidgets);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is HugeIcon && w.icon == HugeIcons.strokeRoundedAlert02,
+        ),
+        findsWidgets,
+      );
       expect(find.textContaining('Employee already busy'), findsOneWidget);
     });
 
@@ -309,7 +360,7 @@ void main() {
       Get.put(env.customers);
     });
 
-    Future<Prospect?> open(WidgetTester tester) async {
+    Future<Prospect?> open(WidgetTester tester, {Prospect? prospect}) async {
       tester.view.physicalSize = const Size(1400, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -321,7 +372,7 @@ void main() {
             body: Builder(
               builder: (_) => TextButton(
                 onPressed: () async => result = await showConvertProspectDialog(
-                  Prospect.fromJson(prospectJson()),
+                  prospect ?? Prospect.fromJson(prospectJson()),
                 ),
                 child: const Text('open'),
               ),
@@ -352,6 +403,47 @@ void main() {
       await tester.pumpAndSettle();
       final sent = base.adapter.lastTo('POST', '/prospects/42/convert').json;
       expect(sent['product_ids'], [1]);
+    });
+
+    testWidgets('a linked configurable product keeps its Configure action', (
+      tester,
+    ) async {
+      // The catalog holds GestCom with its plans; the prospect only carries a
+      // lightweight copy (no configurator), as the prospect API returns it.
+      Get.find<LookupService>().products.assignAll([gestcomProduct(id: 9)]);
+      final light = Prospect.fromJson(
+        prospectJson()
+          ..['products'] = [
+            {'id': 9, 'name': 'GestCom', 'is_active': true},
+          ],
+      );
+      expect(light.products.single.isConfigurable, isFalse);
+      await open(tester, prospect: light);
+      expect(find.byKey(const ValueKey('convert-cfg-9')), findsOneWidget);
+      expect(find.text(tr.cfgNotConfigured), findsOneWidget);
+      expect(find.text(tr.cfgConfigure), findsOneWidget);
+      // Submitting without a configuration is stopped before the server.
+      await tester.tap(find.text(tr.actionConfirm).last);
+      await tester.pumpAndSettle();
+      expect(find.text(tr.cfgNeedsConfig('GestCom')), findsOneWidget);
+      expect(base.adapter.requestsTo('POST', '/prospects/42/convert'), isEmpty);
+    });
+
+    test('catalog copies override the prospect copies', () {
+      final light = Product.fromJson({
+        'id': 9,
+        'name': 'GestCom',
+        'is_active': false,
+      });
+      final merged = ConvertProspectController.mergeProducts(
+        [
+          gestcomProduct(id: 9),
+          Product.fromJson({'id': 3, 'name': 'Old', 'is_active': false}),
+        ],
+        [light],
+      );
+      expect(merged.map((p) => p.id), [9]);
+      expect(merged.single.isConfigurable, isTrue);
     });
 
     testWidgets('ALREADY_CUSTOMER shows the message and disables the action', (

@@ -1,3 +1,4 @@
+import '../../../products/data/models/product_configurator.dart';
 import '../../../../core/network/api_response.dart';
 import '../../domain/prospects_repository.dart';
 import '../datasources/prospects_remote_data_source.dart';
@@ -27,8 +28,15 @@ class ProspectsRepositoryImpl implements ProspectsRepository {
       _remote.update(id, payload);
 
   @override
-  Future<Prospect> updateProducts(int id, List<int> productIds) =>
-      _remote.syncProducts(id, productIds.toSet().toList()..sort());
+  Future<Prospect> updateProducts(
+    int id,
+    List<int> productIds, {
+    Map<int, ProductConfiguration> configurations = const {},
+  }) => _remote.syncProducts(
+    id,
+    productIds.toSet().toList()..sort(),
+    configurations: configurations,
+  );
 
   @override
   Future<Prospect> changeStage(int id, StageTransitionRequest request) =>

@@ -5608,6 +5608,120 @@ abstract class AppLocalizations {
   /// **'Un seul produit par pack.'**
   String get prPackHint;
 
+  /// No description provided for @cfgConfigure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurer'**
+  String get cfgConfigure;
+
+  /// No description provided for @cfgTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configuration du produit'**
+  String get cfgTitle;
+
+  /// No description provided for @cfgPlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formule'**
+  String get cfgPlan;
+
+  /// No description provided for @cfgVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variante'**
+  String get cfgVariant;
+
+  /// No description provided for @cfgModules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modules'**
+  String get cfgModules;
+
+  /// No description provided for @cfgAddons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Extensions'**
+  String get cfgAddons;
+
+  /// No description provided for @cfgIncluded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inclus'**
+  String get cfgIncluded;
+
+  /// No description provided for @cfgLevel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Niveau'**
+  String get cfgLevel;
+
+  /// No description provided for @cfgAllVariants.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les variantes incluses'**
+  String get cfgAllVariants;
+
+  /// No description provided for @cfgInheritsVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variante de la formule'**
+  String get cfgInheritsVariant;
+
+  /// No description provided for @cfgExclusiveGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un seul du groupe'**
+  String get cfgExclusiveGroup;
+
+  /// No description provided for @cfgNotConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non configuré'**
+  String get cfgNotConfigured;
+
+  /// No description provided for @cfgChoosePlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une formule.'**
+  String get cfgChoosePlan;
+
+  /// No description provided for @cfgChooseVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une variante.'**
+  String get cfgChooseVariant;
+
+  /// No description provided for @cfgApply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appliquer'**
+  String get cfgApply;
+
+  /// No description provided for @cfgNeedsConfig.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configurez « {name} » : choisissez sa formule et ses options.'**
+  String cfgNeedsConfig(Object name);
+
+  /// No description provided for @cfgExclusiveError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un seul élément du groupe « {name} » peut être choisi.'**
+  String cfgExclusiveError(Object name);
+
+  /// No description provided for @cfgCatalogTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formules et modules'**
+  String get cfgCatalogTitle;
+
+  /// No description provided for @cfgCatalogEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce produit n’a pas de formules : il est vendu tel quel.'**
+  String get cfgCatalogEmpty;
+
   /// No description provided for @navReleases.
   ///
   /// In fr, this message translates to:
@@ -5781,6 +5895,324 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Tous les produits'**
   String get rlAllProducts;
+
+  /// No description provided for @navNews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualités'**
+  String get navNews;
+
+  /// No description provided for @newsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annonces et actualités publiées sur le site web.'**
+  String get newsSubtitle;
+
+  /// No description provided for @newsNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle actualité'**
+  String get newsNew;
+
+  /// No description provided for @newsEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'actualité'**
+  String get newsEdit;
+
+  /// No description provided for @newsFieldTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre'**
+  String get newsFieldTitle;
+
+  /// No description provided for @newsFieldContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu'**
+  String get newsFieldContent;
+
+  /// No description provided for @newsContentHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Markdown pris en charge : gras, listes, liens.'**
+  String get newsContentHint;
+
+  /// No description provided for @newsTitleRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le titre est obligatoire.'**
+  String get newsTitleRequired;
+
+  /// No description provided for @newsContentRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contenu est obligatoire.'**
+  String get newsContentRequired;
+
+  /// No description provided for @newsBadgeSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étiquette'**
+  String get newsBadgeSection;
+
+  /// No description provided for @newsBadgeText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte de l\'étiquette'**
+  String get newsBadgeText;
+
+  /// No description provided for @newsBadgeColor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur'**
+  String get newsBadgeColor;
+
+  /// No description provided for @newsColorNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune'**
+  String get newsColorNone;
+
+  /// No description provided for @newsColorPrimary.
+  ///
+  /// In fr, this message translates to:
+  /// **'Principal'**
+  String get newsColorPrimary;
+
+  /// No description provided for @newsColorSuccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Succès'**
+  String get newsColorSuccess;
+
+  /// No description provided for @newsColorWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avertissement'**
+  String get newsColorWarning;
+
+  /// No description provided for @newsColorDanger.
+  ///
+  /// In fr, this message translates to:
+  /// **'Critique'**
+  String get newsColorDanger;
+
+  /// No description provided for @newsColorInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Information'**
+  String get newsColorInfo;
+
+  /// No description provided for @newsColorNeutral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Neutre'**
+  String get newsColorNeutral;
+
+  /// No description provided for @newsColorCustom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personnalisée'**
+  String get newsColorCustom;
+
+  /// No description provided for @newsBadgeAlert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alerte importante'**
+  String get newsBadgeAlert;
+
+  /// No description provided for @newsBadgeMilestone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réussite'**
+  String get newsBadgeMilestone;
+
+  /// No description provided for @newsBadgeSurvey.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sondage'**
+  String get newsBadgeSurvey;
+
+  /// No description provided for @newsBadgeUpdate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour'**
+  String get newsBadgeUpdate;
+
+  /// No description provided for @newsImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image'**
+  String get newsImage;
+
+  /// No description provided for @newsImageHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'JPG, PNG, WebP ou GIF, 5 Mo maximum'**
+  String get newsImageHint;
+
+  /// No description provided for @newsPickImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une image'**
+  String get newsPickImage;
+
+  /// No description provided for @newsRemoveImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer l\'image'**
+  String get newsRemoveImage;
+
+  /// No description provided for @newsActionSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bouton d\'action'**
+  String get newsActionSection;
+
+  /// No description provided for @newsActionUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien (ex. Google Form)'**
+  String get newsActionUrl;
+
+  /// No description provided for @newsActionButtonText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte du bouton'**
+  String get newsActionButtonText;
+
+  /// No description provided for @newsButtonNeedsUrl.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez d\'abord un lien.'**
+  String get newsButtonNeedsUrl;
+
+  /// No description provided for @newsEventTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date ou horaire de l\'événement'**
+  String get newsEventTime;
+
+  /// No description provided for @newsEventTimeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Texte libre, ex. Aujourd\'hui de 16h à 17h'**
+  String get newsEventTimeHint;
+
+  /// No description provided for @newsPinned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épingler en haut'**
+  String get newsPinned;
+
+  /// No description provided for @newsPinnedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les actualités épinglées s\'affichent avant les autres.'**
+  String get newsPinnedHint;
+
+  /// No description provided for @newsPublished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publié'**
+  String get newsPublished;
+
+  /// No description provided for @newsPublishedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visible sur le site web.'**
+  String get newsPublishedHint;
+
+  /// No description provided for @newsDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get newsDraft;
+
+  /// No description provided for @newsUploading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoi de l\'image…'**
+  String get newsUploading;
+
+  /// No description provided for @newsNoPosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune actualité'**
+  String get newsNoPosts;
+
+  /// No description provided for @newsNoPostsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiez votre première annonce pour le site web.'**
+  String get newsNoPostsHint;
+
+  /// No description provided for @newsDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette actualité ?'**
+  String get newsDeleteTitle;
+
+  /// No description provided for @newsDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle disparaîtra du site web.'**
+  String get newsDeleteBody;
+
+  /// No description provided for @newsSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualité enregistrée.'**
+  String get newsSaved;
+
+  /// No description provided for @newsDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualité supprimée.'**
+  String get newsDeleted;
+
+  /// No description provided for @newsPublishedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publiée sur le site web.'**
+  String get newsPublishedToast;
+
+  /// No description provided for @newsUnpublishedToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirée du site web.'**
+  String get newsUnpublishedToast;
+
+  /// No description provided for @newsSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une actualité…'**
+  String get newsSearchHint;
+
+  /// No description provided for @newsAllStatuses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les statuts'**
+  String get newsAllStatuses;
+
+  /// No description provided for @newsDateColumn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication'**
+  String get newsDateColumn;
+
+  /// No description provided for @newsPin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Épingler'**
+  String get newsPin;
+
+  /// No description provided for @newsUnpin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désépingler'**
+  String get newsUnpin;
 
   /// No description provided for @helpTooltip.
   ///
@@ -7227,6 +7659,348 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count} maintenance(s) à renouveler prochainement'**
   String analyticsExpiringCount(int count);
+
+  /// No description provided for @chPostes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes (PC)'**
+  String get chPostes;
+
+  /// No description provided for @chDossiers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossiers'**
+  String get chDossiers;
+
+  /// No description provided for @chPosteOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poste (PC)'**
+  String get chPosteOne;
+
+  /// No description provided for @chDossierOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dossier'**
+  String get chDossierOne;
+
+  /// No description provided for @chAddQuota.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter Poste / Dossier'**
+  String get chAddQuota;
+
+  /// No description provided for @chAddQuotaTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter des Postes / Dossiers'**
+  String get chAddQuotaTitle;
+
+  /// No description provided for @chQuotaKind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Élément à ajouter'**
+  String get chQuotaKind;
+
+  /// No description provided for @chQuotaQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité à ajouter'**
+  String get chQuotaQuantity;
+
+  /// No description provided for @chQuotaNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note (recommandée)'**
+  String get chQuotaNote;
+
+  /// No description provided for @chQuotaPreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actuel : {before} → après : {after}'**
+  String chQuotaPreview(Object before, Object after);
+
+  /// No description provided for @chQuotaAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes / Dossiers mis à jour.'**
+  String get chQuotaAdded;
+
+  /// No description provided for @chQuantityInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez un nombre entier supérieur ou égal à 1.'**
+  String get chQuantityInvalid;
+
+  /// No description provided for @chConvertQuotasHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes et dossiers achetés par le client. Vous pourrez en ajouter depuis la fiche client.'**
+  String get chConvertQuotasHint;
+
+  /// No description provided for @chQuotaManagedHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes / Dossiers réels du client (gérés depuis la fiche client).'**
+  String get chQuotaManagedHint;
+
+  /// No description provided for @chTimeline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get chTimeline;
+
+  /// No description provided for @chEventTimeline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des événements'**
+  String get chEventTimeline;
+
+  /// No description provided for @chTimelineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des événements · {name}'**
+  String chTimelineTitle(Object name);
+
+  /// No description provided for @chTimelineEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun événement enregistré pour ce filtre.'**
+  String get chTimelineEmpty;
+
+  /// No description provided for @chFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get chFilterAll;
+
+  /// No description provided for @chFilterQuotas.
+  ///
+  /// In fr, this message translates to:
+  /// **'Postes & Dossiers'**
+  String get chFilterQuotas;
+
+  /// No description provided for @chFilterBilling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facturation'**
+  String get chFilterBilling;
+
+  /// No description provided for @chFilterInterventions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interventions'**
+  String get chFilterInterventions;
+
+  /// No description provided for @chFilterAppointments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formations & Rendez-vous'**
+  String get chFilterAppointments;
+
+  /// No description provided for @chFilterProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits & Options'**
+  String get chFilterProducts;
+
+  /// No description provided for @chFilterSales.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ventes & Activités'**
+  String get chFilterSales;
+
+  /// No description provided for @chQuotaChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'{before} → {after} {label} (+{added})'**
+  String chQuotaChange(Object before, Object after, Object label, Object added);
+
+  /// No description provided for @chBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'par {name}'**
+  String chBy(Object name);
+
+  /// No description provided for @ivConsultationTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultation & Détails'**
+  String get ivConsultationTitle;
+
+  /// No description provided for @ivConsultationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif. Indiquez les sujets récurrents (comptés dans les statistiques) et rédigez une note détaillée.'**
+  String get ivConsultationHint;
+
+  /// No description provided for @ivDetailsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujets / détails'**
+  String get ivDetailsLabel;
+
+  /// No description provided for @ivDetailsSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un sujet…'**
+  String get ivDetailsSearch;
+
+  /// No description provided for @ivAddToList.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ Ajouter « {query} » à la liste'**
+  String ivAddToList(Object query);
+
+  /// No description provided for @ivConsultationNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note de consultation / résolution'**
+  String get ivConsultationNote;
+
+  /// No description provided for @ivConsultationSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultation enregistrée.'**
+  String get ivConsultationSaved;
+
+  /// No description provided for @ivConsultationOptional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consultation (facultatif)'**
+  String get ivConsultationOptional;
+
+  /// No description provided for @analyticsDetailsBreakdown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répartition des détails de consultation'**
+  String get analyticsDetailsBreakdown;
+
+  /// No description provided for @analyticsAllTypes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les types'**
+  String get analyticsAllTypes;
+
+  /// No description provided for @wfCfgInterventionDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails de consultation'**
+  String get wfCfgInterventionDetails;
+
+  /// No description provided for @wfCfgInterventionDetailsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sujets réutilisables associés aux interventions et comptés dans les statistiques. Désactivez-les au lieu de les supprimer.'**
+  String get wfCfgInterventionDetailsHint;
+
+  /// No description provided for @wfGlobalAllTypes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les types (global)'**
+  String get wfGlobalAllTypes;
+
+  /// No description provided for @wfTypeDefinition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Définition'**
+  String get wfTypeDefinition;
+
+  /// No description provided for @ivVisibleToClient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visible par le client'**
+  String get ivVisibleToClient;
+
+  /// No description provided for @ivVisibleToClientHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les clients liés voient cette intervention dans leur portail.'**
+  String get ivVisibleToClientHint;
+
+  /// No description provided for @ivAllowClientChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser le chat client'**
+  String get ivAllowClientChat;
+
+  /// No description provided for @ivAllowClientChatHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client peut répondre et joindre des fichiers.'**
+  String get ivAllowClientChatHint;
+
+  /// No description provided for @ivGroupChatDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le chat client est indisponible lorsque plusieurs clients sont liés.'**
+  String get ivGroupChatDisabled;
+
+  /// No description provided for @ivVisibilityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visibilité client & chat'**
+  String get ivVisibilityTitle;
+
+  /// No description provided for @ivCustomerResolution.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résolution affichée au client'**
+  String get ivCustomerResolution;
+
+  /// No description provided for @ivInternalOnlyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le chat client est désactivé pour cette intervention : seules des notes internes peuvent être ajoutées.'**
+  String get ivInternalOnlyHint;
+
+  /// No description provided for @ivTabDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détails & Consultation'**
+  String get ivTabDetails;
+
+  /// No description provided for @ivTabChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chat & Notes internes'**
+  String get ivTabChat;
+
+  /// No description provided for @ivTabCustomers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clients & Pièces jointes'**
+  String get ivTabCustomers;
+
+  /// No description provided for @ivNoAttachments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune pièce jointe pour le moment.'**
+  String get ivNoAttachments;
+
+  /// No description provided for @ivAttachmentsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièces jointes'**
+  String get ivAttachmentsTitle;
+
+  /// No description provided for @cfgLinkedProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit autonome lié'**
+  String get cfgLinkedProduct;
+
+  /// No description provided for @cfgNoLinkedProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun'**
+  String get cfgNoLinkedProduct;
+
+  /// No description provided for @cfgLinkedProductsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modules liés à des produits autonomes'**
+  String get cfgLinkedProductsTitle;
 }
 
 class _AppLocalizationsDelegate

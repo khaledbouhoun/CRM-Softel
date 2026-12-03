@@ -6,6 +6,7 @@ import '../../../../core/network/api_response.dart';
 import '../../../../core/utils/file_access.dart';
 import '../models/pack.dart';
 import '../models/product.dart';
+import '../models/product_configurator.dart';
 
 class ProductsRemoteDataSource {
   const ProductsRemoteDataSource(this._api);
@@ -90,6 +91,22 @@ class ProductsRemoteDataSource {
       data: {'is_active': isActive},
     );
     return Product.fromJson(ApiResponse.object(body));
+  }
+
+  Future<ProductConfigurator> fetchConfigurator(int productId) async {
+    final body = await _api.get(ApiEndpoints.productConfigurator(productId));
+    return ProductConfigurator.fromJson(ApiResponse.object(body));
+  }
+
+  Future<ProductConfigurator> saveConfigurator(
+    int productId,
+    ProductConfigurator configurator,
+  ) async {
+    final body = await _api.put(
+      ApiEndpoints.productConfigurator(productId),
+      data: configurator.toJson(),
+    );
+    return ProductConfigurator.fromJson(ApiResponse.object(body));
   }
 
   Future<List<Pack>> fetchPacks() async {

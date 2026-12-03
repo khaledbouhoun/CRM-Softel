@@ -1,4 +1,5 @@
 import '../../../../core/utils/json_utils.dart';
+import 'product_configurator.dart';
 
 class Product {
   const Product({
@@ -21,6 +22,8 @@ class Product {
     this.summaryI18n,
     this.descriptionI18n,
     this.sortOrder = 0,
+    this.configurator = ProductConfigurator.empty,
+    this.configuration,
   });
 
   final int id;
@@ -57,6 +60,16 @@ class Product {
   final Map<String, String>? descriptionI18n;
   final int sortOrder;
 
+  /// Plans / modules / add-ons the product can be configured with. Empty
+  /// (`hasPlans == false`) for classic fixed products.
+  final ProductConfigurator configurator;
+
+  /// Saved selection when the product is read through a prospect/customer.
+  final ProductConfiguration? configuration;
+
+  /// Configurable product: staff must choose a plan (and options) when linking it.
+  bool get isConfigurable => configurator.hasPlans;
+
   bool get hasImage => imagePath != null && imagePath!.trim().isNotEmpty;
 
   bool get hasDemo => demoUrl != null && demoUrl!.trim().isNotEmpty;
@@ -83,6 +96,12 @@ class Product {
       summaryI18n: _i18n(json['summary_i18n']),
       descriptionI18n: _i18n(json['description_i18n']),
       sortOrder: asInt(json['sort_order']),
+      configurator: asMapOrNull(json['configurator']) == null
+          ? ProductConfigurator.empty
+          : ProductConfigurator.fromJson(asMapOrNull(json['configurator'])!),
+      configuration: asMapOrNull(json['configuration']) == null
+          ? null
+          : ProductConfiguration.fromJson(asMapOrNull(json['configuration'])!),
     );
   }
 
@@ -132,8 +151,7 @@ Map<String, String>? _i18n(Object? value) {
   if (value is! Map) return null;
   final out = <String, String>{
     for (final e in value.entries)
-      if (e.value != null && e.value.toString().trim().isNotEmpty)
-        e.key.toString(): e.value.toString(),
+      if (e.value != null && e.value.toString().trim().isNotEmpty) e.key.toString(): e.value.toString(),
   };
   return out.isEmpty ? null : out;
 }
@@ -205,12 +223,10 @@ class ProductPayload {
           for (final f in features!)
             if (f.trim().isNotEmpty) f.trim(),
         ],
-      if (fullDescription != null)
-        'full_description': _blankToNull(fullDescription),
+      if (fullDescription != null) 'full_description': _blankToNull(fullDescription),
       if (titleI18n != null) 'title_i18n': _cleanI18n(titleI18n!),
       if (summaryI18n != null) 'summary_i18n': _cleanI18n(summaryI18n!),
-      if (descriptionI18n != null)
-        'description_i18n': _cleanI18n(descriptionI18n!),
+      if (descriptionI18n != null) 'description_i18n': _cleanI18n(descriptionI18n!),
       if (sortOrder != null) 'sort_order': sortOrder,
     };
   }

@@ -1,4 +1,7 @@
+import '../../../products/presentation/dialogs/product_configurator_dialog.dart';
+import '../../../products/presentation/widgets/product_config_summary.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/l10n/l10n.dart';
@@ -11,21 +14,33 @@ import '../../../../core/widgets/form_widgets.dart';
 import '../../../products/domain/products_repository.dart';
 import '../../../prospects/data/models/prospect.dart';
 import '../../data/models/customer_models.dart';
+import '../../data/models/customer_timeline.dart';
 import '../controllers/customers_controllers.dart';
 
 import 'package:hugeicons/hugeicons.dart';
 /// "Convert prospect to customer": choose the purchased products and an
 /// optional note. Resolves with the converted prospect, or null.
-Future<Prospect?> showConvertProspectDialog(Prospect prospect) =>
-    showControllerDialog<ConvertProspectController, Prospect>(
-      controller: ConvertProspectController(
-        repository: Get.find(),
-        prospect: prospect,
-        // Lets the checklist enforce "one product per pack".
-        catalog: Get.find<LookupService>().products.toList(),
-      ),
-      builder: (c) => _ConvertDialog(c),
-    );
+Future<Prospect?> showConvertProspectDialog(Prospect prospect) async {
+  final lookups = Get.find<LookupService>();
+  // The catalog carries the configurator schema (plans / modules); the
+  // prospect's own product copies do not, so make sure it is loaded first.
+  if (lookups.products.isEmpty) {
+    try {
+      await lookups.ensureLoaded();
+    } catch (_) {
+      // Offline: the dialog still works with the prospect's own products.
+    }
+  }
+  return showControllerDialog<ConvertProspectController, Prospect>(
+    controller: ConvertProspectController(
+      repository: Get.find(),
+      prospect: prospect,
+      // Lets the checklist enforce "one product per pack".
+      catalog: lookups.products.toList(),
+    ),
+    builder: (c) => _ConvertDialog(c),
+  );
+}
 
 class _ConvertDialog extends StatelessWidget {
   const _ConvertDialog(this.c);
@@ -39,13 +54,10 @@ class _ConvertDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lookups = Get.find<LookupService>();
     return Obx(() {
-      // Products already linked stay listed even if deactivated later.
-      final products = {
-        for (final p in lookups.activeProducts) p.id: p,
-        for (final p in c.prospect.products) p.id: p,
-      }.values.toList();
+      // Catalog copies (with the configurator) win over the prospect's
+      // lightweight copies; linked products stay listed even if deactivated.
+      final products = c.products;
       return FormDialog(
         title: tr.wfConvertTitle,
         icon: HugeIcons.strokeRoundedSecurityCheck,
@@ -88,8 +100,18 @@ class _ConvertDialog extends StatelessWidget {
                             label: Text(p.packName!),
                           ),
                         ),
-                  onChanged: (v) {
-                    final dropped = c.toggleProduct(p.id, v ?? false);
+                  onChanged: (v) async {
+                    final checked = v ?? false;
+                    if (checked && p.isConfigurable) {
+                      // Plan products need their licence before they can be bought.
+                      final cfg = await showProductConfiguratorDialog(
+                        p,
+                        initial: c.configurations[p.id],
+                      );
+                      if (cfg == null) return;
+                      c.setConfiguration(p.id, cfg);
+                    }
+                    final dropped = c.toggleProduct(p.id, checked);
                     if (dropped.isNotEmpty) {
                       AppFeedback.warning(
                         tr.prPackReplaced(dropped.map((e) => e.name).join(', ')),
@@ -97,7 +119,88 @@ class _ConvertDialog extends StatelessWidget {
                     }
                   },
                 ),
+            for (final p in products.where(
+              (p) => p.isConfigurable && c.selectedProductIds.contains(p.id),
+            ))
+              Padding(
+                key: ValueKey('convert-cfg-${p.id}'),
+                padding: const EdgeInsetsDirectional.only(start: 40, bottom: 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: c.configurations[p.id] == null
+                          ? Text(
+                              tr.cfgNotConfigured,
+                              style: context.text.bodySmall?.copyWith(
+                                color: context.colors.error,
+                              ),
+                            )
+                          : ProductConfigSummary(
+                              configuration: c.configurations[p.id]!,
+                            ),
+                    ),
+                    TextButton(
+                      onPressed: () async {
+                        final cfg = await showProductConfiguratorDialog(
+                          p,
+                          initial: c.configurations[p.id],
+                        );
+                        if (cfg != null) c.setConfiguration(p.id, cfg);
+                      },
+                      child: Text(tr.cfgConfigure),
+                    ),
+                  ],
+                ),
+              ),
             const SizedBox(height: 10),
+            FormSectionLabel('${tr.chPostes} / ${tr.chDossiers}'),
+            Text(
+              tr.chConvertQuotasHint,
+              style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    key: const ValueKey('convert-workstations'),
+                    controller: c.workstations,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    validator: ConvertProspectController.validateCount,
+                    decoration: InputDecoration(
+                      labelText: '${tr.chPostes} *',
+                      prefixIcon: const Padding(
+                        padding: EdgeInsets.all(12),
+                        child: HugeIcon(icon: HugeIcons.strokeRoundedComputerDesk01, size: 18),
+                      ),
+                      errorText: c.serverErrors['workstations_count'],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TextFormField(
+                    key: const ValueKey('convert-dossiers'),
+                    controller: c.dossiers,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    validator: ConvertProspectController.validateCount,
+                    decoration: InputDecoration(
+                      labelText: '${tr.chDossiers} *',
+                      prefixIcon: const Padding(
+                        padding: EdgeInsets.all(12),
+                        child: HugeIcon(icon: HugeIcons.strokeRoundedFolder01, size: 18),
+                      ),
+                      errorText: c.serverErrors['dossiers_count'],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
             TextField(
               controller: c.note,
               minLines: 2,
@@ -113,6 +216,95 @@ class _ConvertDialog extends StatelessWidget {
       );
     });
   }
+}
+
+/// "+ Add Poste / Dossier": staff increase the customer's quotas. Resolves
+/// with the new totals, or null when cancelled.
+Future<QuotaChangeResult?> showAddCustomerQuotaDialog({
+  required int customerId,
+  required int currentWorkstations,
+  required int currentDossiers,
+}) =>
+    showControllerDialog<AddQuotaController, QuotaChangeResult>(
+      controller: AddQuotaController(
+        repository: Get.find(),
+        customerId: customerId,
+        currentWorkstations: currentWorkstations,
+        currentDossiers: currentDossiers,
+      ),
+      builder: (c) => _AddQuotaDialog(c),
+    );
+
+class _AddQuotaDialog extends StatelessWidget {
+  const _AddQuotaDialog(this.c);
+
+  final AddQuotaController c;
+
+  Future<void> _submit() async {
+    final result = await c.submit();
+    if (result != null) Get.back(result: result);
+  }
+
+  @override
+  Widget build(BuildContext context) => Obx(() {
+    final label = c.kind.value == QuotaKind.workstation ? tr.chPostes : tr.chDossiers;
+    final added = c.quantityValue.value;
+    return FormDialog(
+      title: tr.chAddQuotaTitle,
+      icon: HugeIcons.strokeRoundedAddSquare,
+      width: 480,
+      busy: c.isSubmitting.value,
+      errorMessage: c.errorMessage.value,
+      submitLabel: tr.actionAdd,
+      onCancel: () => Get.back(),
+      onSubmit: _submit,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          FormSectionLabel(tr.chQuotaKind),
+          SegmentedButton<QuotaKind>(
+            segments: [
+              ButtonSegment(
+                value: QuotaKind.workstation,
+                icon: const HugeIcon(icon: HugeIcons.strokeRoundedComputerDesk01, size: 18),
+                label: Text(tr.chPosteOne),
+              ),
+              ButtonSegment(
+                value: QuotaKind.dossier,
+                icon: const HugeIcon(icon: HugeIcons.strokeRoundedFolder01, size: 18),
+                label: Text(tr.chDossierOne),
+              ),
+            ],
+            selected: {c.kind.value},
+            onSelectionChanged: (s) => c.kind.value = s.first,
+          ),
+          const SizedBox(height: 14),
+          TextFormField(
+            key: const ValueKey('quota-quantity'),
+            controller: c.quantity,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)],
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            validator: c.validateQuantity,
+            onChanged: c.onQuantityChanged,
+            decoration: InputDecoration(
+              labelText: tr.chQuotaQuantity,
+              helperText: '$label · ${tr.chQuotaPreview(c.current, c.current + (added > 0 ? added : 0))}',
+            ),
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            controller: c.note,
+            minLines: 3,
+            maxLines: 6,
+            maxLength: 2000,
+            decoration: InputDecoration(labelText: tr.chQuotaNote, alignLabelWithHint: true),
+          ),
+        ],
+      ),
+    );
+  });
 }
 
 /// Activates trial access for [prospectId]. Resolves with the new trial.

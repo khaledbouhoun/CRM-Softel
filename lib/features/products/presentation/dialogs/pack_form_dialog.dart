@@ -70,8 +70,8 @@ class _PackFormDialogState extends State<_PackFormDialog> {
         description: _descriptionController.text,
       );
       final created = await lookups.addPack(payload);
-      AppFeedback.success('${tr.productPack}: ${created.name}');
       Get.back(result: created);
+      AppFeedback.success('${tr.productPack}: ${created.name}');
     } on ValidationException catch (e) {
       setState(() {
         e.fieldErrors.forEach((k, m) {

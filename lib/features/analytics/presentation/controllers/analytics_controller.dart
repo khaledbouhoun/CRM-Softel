@@ -25,6 +25,9 @@ class AnalyticsController extends GetxController {
   final range = AnalyticsRange.month.obs;
   final lastUpdatedAt = Rxn<DateTime>();
 
+  /// Optional intervention type filter of the consultation-details ranking.
+  final detailTypeId = RxnInt();
+
   @override
   void onInit() {
     super.onInit();
@@ -35,12 +38,18 @@ class AnalyticsController extends GetxController {
     final requested = range.value;
     var latest = true;
     final ok = await state.run(() async {
-      final result = await _repository.getAnalytics(range: requested);
+      final result = await _repository.getAnalytics(range: requested, interventionTypeId: detailTypeId.value);
       // Ignore a slow answer if the user switched range meanwhile.
       latest = requested == range.value;
       if (latest) data.value = result;
     });
     if (ok && latest) lastUpdatedAt.value = DateTime.now();
+  }
+
+  Future<void> setDetailType(int? id) async {
+    if (id == detailTypeId.value) return;
+    detailTypeId.value = id;
+    await load();
   }
 
   Future<void> setRange(String value) async {

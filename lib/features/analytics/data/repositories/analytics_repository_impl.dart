@@ -8,6 +8,6 @@ class AnalyticsRepositoryImpl implements AnalyticsRepository {
   final AnalyticsRemoteDataSource _remote;
 
   @override
-  Future<AnalyticsData> getAnalytics({String range = 'month'}) =>
-      _remote.fetch(range);
+  Future<AnalyticsData> getAnalytics({String range = 'month', int? interventionTypeId}) =>
+      _remote.fetch(range, interventionTypeId: interventionTypeId);
 }

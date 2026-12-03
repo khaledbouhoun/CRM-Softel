@@ -75,6 +75,7 @@ abstract final class SettingsNav {
     ]),
     SettingsGroup(() => tr.settingsGroupAfterSales, HugeIcons.strokeRoundedHeadset, [
       SettingsEntry(Routes.workflowSettings, () => tr.wfCfgInterventionTypes, section: ConfigEntities.interventionTypes),
+      SettingsEntry(Routes.workflowSettings, () => tr.wfCfgInterventionDetails, section: ConfigEntities.interventionDetails),
       SettingsEntry(Routes.workflowSettings, () => tr.wfCfgInterventionStatuses, section: ConfigEntities.interventionStatuses),
       SettingsEntry(Routes.workflowSettings, () => tr.wfCfgTransitions, section: ConfigEntities.interventionTransitions),
       SettingsEntry(Routes.workflowSettings, () => tr.wfCfgPriorities, section: ConfigEntities.interventionPriorities),

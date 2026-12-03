@@ -581,6 +581,10 @@ void main() {
     // Status picker: only the configured transition is offered.
     expect(find.widgetWithText(OutlinedButton, 'En cours'), findsOneWidget);
     expect(find.widgetWithText(OutlinedButton, 'Résolu'), findsNothing);
+    // No standalone publish button any more; the conversation has its own tab.
+    expect(find.text(tr.wfPublish), findsNothing);
+    await tester.tap(find.text(tr.ivTabChat));
+    await settle(tester);
     // Internal note vs customer reply are clearly labelled.
     expect(find.text(tr.wfInternalNote), findsWidgets);
     expect(find.text(tr.wfCustomerReply), findsWidgets);

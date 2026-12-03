@@ -5,6 +5,7 @@ import '../../../../core/utils/file_access.dart';
 import '../../../../core/utils/json_utils.dart';
 import '../../domain/interventions_repository.dart';
 import '../datasources/interventions_remote_data_source.dart';
+import '../../../workflow_settings/data/models/config_models.dart';
 import '../models/intervention.dart';
 
 class InterventionsRepositoryImpl implements InterventionsRepository {
@@ -33,6 +34,9 @@ class InterventionsRepositoryImpl implements InterventionsRepository {
     DateTime? scheduledAt,
     bool clearSchedule = false,
     String? title,
+    bool? isPublished,
+    bool? allowCustomerChat,
+    String? customerResolution,
   }) {
     final changes = <String, dynamic>{
       if (priorityId != null || clearPriority)
@@ -42,6 +46,12 @@ class InterventionsRepositoryImpl implements InterventionsRepository {
       if (scheduledAt != null || clearSchedule)
         'scheduled_at': scheduledAt == null ? null : toApiDateTime(scheduledAt),
       if (title != null) 'title': title.trim(),
+      'is_published': ?isPublished,
+      'allow_customer_chat': ?allowCustomerChat,
+      if (customerResolution != null)
+        'customer_resolution': customerResolution.trim().isEmpty
+            ? null
+            : customerResolution.trim(),
     };
     return _remote.update(id, changes);
   }
@@ -55,13 +65,44 @@ class InterventionsRepositoryImpl implements InterventionsRepository {
     int id,
     int statusId, {
     String? customerMessage,
+    String? consultationNote,
+    List<int>? detailIds,
   }) {
     final text = customerMessage?.trim();
+    final note = consultationNote?.trim();
     return _remote.post(id, 'transition', {
       'status_id': statusId,
       if (text != null && text.isNotEmpty) 'customer_message': text,
+      if (note != null && note.isNotEmpty) 'consultation_note': note,
+      'detail_ids': ?detailIds,
     });
   }
+
+  @override
+  Future<Intervention> saveConsultation(
+    int id, {
+    String? note,
+    List<int>? detailIds,
+  }) => _remote.update(id, {
+    if (note != null)
+      'consultation_note': note.trim().isEmpty ? null : note.trim(),
+    'detail_ids': ?detailIds,
+  });
+
+  @override
+  Future<List<InterventionDetail>> searchDetails({
+    String search = '',
+    int? interventionTypeId,
+  }) => _remote.searchDetails(
+    search: search,
+    interventionTypeId: interventionTypeId,
+  );
+
+  @override
+  Future<InterventionDetail> createDetail(
+    String name, {
+    int? interventionTypeId,
+  }) => _remote.createDetail(name, interventionTypeId: interventionTypeId);
 
   @override
   Future<Intervention> addMessage(

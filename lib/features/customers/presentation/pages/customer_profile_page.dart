@@ -19,6 +19,7 @@ import '../../../interventions/data/models/intervention.dart';
 import '../../../prospects/data/models/prospect.dart';
 import '../../../prospects/data/models/prospect_catalogs.dart';
 import '../../../prospects/data/models/stage_history_entry.dart';
+import '../../../prospects/presentation/dialogs/prospect_dialogs.dart';
 import '../../../settings/presentation/widgets/stage_widgets.dart';
 import '../../../scheduling/data/models/appointment.dart';
 import '../../../scheduling/presentation/dialogs/appointment_dialogs.dart';
@@ -27,6 +28,7 @@ import '../../data/models/customer_models.dart';
 import '../controllers/customers_controllers.dart';
 import '../dialogs/customer_dialogs.dart';
 import '../dialogs/trial_details_dialog.dart';
+import '../widgets/customer_timeline_view.dart';
 
 import 'package:hugeicons/hugeicons.dart';
 import '../../../../core/widgets/huge_data.dart';
@@ -86,14 +88,34 @@ class _ProfileBody extends StatefulWidget {
 
 class _ProfileBodyState extends State<_ProfileBody>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabController = TabController(length: 6, vsync: this);
+  late final TabController _tabController = TabController(length: 7, vsync: this);
 
   CustomerProfileController get c => widget.c;
+
+  String get _timelineTag => 'customer-timeline-${c.prospectId}';
+
+  /// Inline "Timeline" tab (the full page has its own controller).
+  late final CustomerTimelineController _timeline = Get.put(
+    CustomerTimelineController(repository: Get.find(), customerId: c.prospectId),
+    tag: _timelineTag,
+  );
 
   @override
   void dispose() {
     _tabController.dispose();
+    Get.delete<CustomerTimelineController>(tag: _timelineTag);
     super.dispose();
+  }
+
+  Future<void> _addQuota(CustomerProfile profile) async {
+    final result = await showAddCustomerQuotaDialog(
+      customerId: profile.prospect.id,
+      currentWorkstations: profile.prospect.workstationsCount,
+      currentDossiers: profile.prospect.dossiersCount,
+    );
+    if (result == null) return;
+    AppFeedback.success(tr.chQuotaAdded);
+    await Future.wait([c.load(), _timeline.load()]);
   }
 
   @override
@@ -129,6 +151,15 @@ class _ProfileBodyState extends State<_ProfileBody>
               tooltip: tr.actionRefresh,
               onPressed: c.load,
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedRefresh),
+            ),
+            OutlinedButton.icon(
+              key: const ValueKey('open-event-timeline'),
+              icon: const HugeIcon(icon: HugeIcons.strokeRoundedTransactionHistory, size: 18),
+              label: Text(tr.chEventTimeline),
+              onPressed: () => Get.toNamed(
+                Routes.customerTimeline(p.id),
+                parameters: {'name': p.companyName},
+              ),
             ),
             OutlinedButton.icon(
               icon: const HugeIcon(icon: HugeIcons.strokeRoundedClock01, size: 18),
@@ -168,6 +199,7 @@ class _ProfileBodyState extends State<_ProfileBody>
           ],
         ),
         _BadgesRow(profile),
+        _QuotaRow(profile, onAdd: () => _addQuota(profile)),
         RefreshingBar(visible: c.state.isLoading),
         if (c.state.hasError)
           Padding(
@@ -190,6 +222,7 @@ class _ProfileBodyState extends State<_ProfileBody>
               _tab(HugeIcons.strokeRoundedCalendar03, tr.customerTabAppointments),
               _tab(HugeIcons.strokeRoundedUserCheck01, tr.customerTabPortal),
               _tab(HugeIcons.strokeRoundedTime02, tr.customerTabProspectArchive),
+              _tab(HugeIcons.strokeRoundedTransactionHistory, tr.chTimeline),
             ],
           ),
         ),
@@ -199,7 +232,14 @@ class _ProfileBodyState extends State<_ProfileBody>
             children: [
               _TabScroll([
                 _InfoCard(p),
-                _ProductsCard(profile.products),
+                _ProductsCard(
+                  profile.products,
+                  onEdit: () async {
+                    // Staff can re-choose the pack / options at any time, even after conversion.
+                    final updated = await showProspectProductsDialog(p);
+                    if (updated != null) await c.load();
+                  },
+                ),
                 _SubscriptionsCard(
                   profile.subscriptions.where((s) => !s.isMaintenance).toList(),
                   title: tr.customerSubscriptionLifetime,
@@ -223,6 +263,7 @@ class _ProfileBodyState extends State<_ProfileBody>
                 _ProspectActivitiesCard(profile.activities, onChanged: c.load),
                 _TrialsCard(c: c, trials: profile.trials),
               ]),
+              CustomerTimelineView(c: _timeline),
             ],
           ),
         ),
@@ -296,6 +337,75 @@ class _BadgesRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Postes (PCs) and Dossiers counters + "Add Poste / Dossier" (staff only).
+class _QuotaRow extends StatelessWidget {
+  const _QuotaRow(this.profile, {required this.onAdd});
+
+  final CustomerProfile profile;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.fromSTEB(28, 0, 28, 10),
+    child: Wrap(
+      spacing: 12,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        _CounterTile(
+          key: const ValueKey('quota-workstations'),
+          icon: HugeIcons.strokeRoundedComputerDesk01,
+          label: tr.chPostes,
+          value: profile.prospect.workstationsCount,
+          color: context.colors.primary,
+        ),
+        _CounterTile(
+          key: const ValueKey('quota-dossiers'),
+          icon: HugeIcons.strokeRoundedFolder01,
+          label: tr.chDossiers,
+          value: profile.prospect.dossiersCount,
+          color: context.crm.info,
+        ),
+        FilledButton.tonalIcon(
+          key: const ValueKey('add-quota'),
+          onPressed: onAdd,
+          icon: const HugeIcon(icon: HugeIcons.strokeRoundedAdd01, size: 18),
+          label: Text(tr.chAddQuota),
+        ),
+      ],
+    ),
+  );
+}
+
+class _CounterTile extends StatelessWidget {
+  const _CounterTile({super.key, required this.icon, required this.label, required this.value, required this.color});
+
+  final HugeData icon;
+  final String label;
+  final int value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: color.withValues(alpha: 0.25)),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        HugeIcon(icon: icon, size: 20, color: color),
+        const SizedBox(width: 10),
+        Text('$value', style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w800, color: color)),
+        const SizedBox(width: 8),
+        Text(label, style: context.text.bodyMedium),
+      ],
+    ),
+  );
 }
 
 class _SubscriptionsCard extends StatelessWidget {
@@ -550,14 +660,24 @@ class _InfoCard extends StatelessWidget {
 }
 
 class _ProductsCard extends StatelessWidget {
-  const _ProductsCard(this.products);
+  const _ProductsCard(this.products, {this.onEdit});
 
   final List<CustomerProduct> products;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) => SectionCard(
     title: tr.wfCustomerProducts,
     icon: HugeIcons.strokeRoundedPackageOpen,
+    actions: [
+      if (onEdit != null)
+        TextButton.icon(
+          key: const ValueKey('customer-edit-products'),
+          onPressed: onEdit,
+          icon: const HugeIcon(icon: HugeIcons.strokeRoundedEdit02, size: 18),
+          label: Text(tr.actionEdit),
+        ),
+    ],
     child: products.isEmpty
         ? EmptyView(compact: true, title: tr.wfNoCustomerProducts)
         : Column(

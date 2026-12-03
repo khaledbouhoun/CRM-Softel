@@ -1,3 +1,5 @@
+import '../../../products/data/models/product_configurator.dart';
+import '../../../products/domain/product_config_rules.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/network/api_exceptions.dart';
@@ -46,11 +48,22 @@ class ProspectsRemoteDataSource {
     return Prospect.fromJson(ApiResponse.object(body));
   }
 
-  /// Partial PUT: only `product_ids` changes.
-  Future<Prospect> syncProducts(int id, List<int> productIds) async {
+  /// Partial PUT: only `product_ids` (and their configurations) change.
+  Future<Prospect> syncProducts(
+    int id,
+    List<int> productIds, {
+    Map<int, ProductConfiguration> configurations = const {},
+  }) async {
     final body = await _api.put(
       ApiEndpoints.prospect(id),
-      data: {'product_ids': productIds},
+      data: {
+        'product_ids': productIds,
+        if (configurations.isNotEmpty)
+          'product_configurations': ProductConfigRules.payload(
+            configurations,
+            productIds,
+          ),
+      },
     );
     return Prospect.fromJson(ApiResponse.object(body));
   }

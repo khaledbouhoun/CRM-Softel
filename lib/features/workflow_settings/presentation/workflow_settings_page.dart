@@ -878,6 +878,10 @@ class _ConfigListViewState extends State<_ConfigListView> {
         final products = Get.find<LookupService>().products;
         return products.firstWhereOrNull((p) => p.id == id)?.name ??
             '${id ?? ''}';
+      case ConfigFieldKind.interventionType:
+        final id = row.intValue(f.key);
+        if (id == null) return tr.wfGlobalAllTypes;
+        return Get.find<WorkflowLookupService>().interventionTypes.firstWhereOrNull((t) => t.id == id)?.name ?? '$id';
       case ConfigFieldKind.date:
         return Formatters.date(DateTime.tryParse('${value ?? ''}'));
       default:
@@ -1150,6 +1154,22 @@ class ConfigFormDialog extends StatelessWidget {
           items: [
             for (final p in lookups.activeProducts)
               DropdownMenuItem(value: p.id, child: Text(p.name)),
+          ],
+          onChanged: enabled ? (v) => f.ids[field.key] = v : null,
+        );
+      case ConfigFieldKind.interventionType:
+        final workflow = Get.find<WorkflowLookupService>();
+        return DropdownButtonFormField<int?>(
+          initialValue: f.ids[field.key],
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: field.label(),
+            errorText: f.showValidation.value ? f.validate(field) : null,
+          ),
+          items: [
+            DropdownMenuItem<int?>(value: null, child: Text(tr.wfGlobalAllTypes)),
+            for (final t in workflow.interventionTypes.where((t) => t.isActive))
+              DropdownMenuItem<int?>(value: t.id, child: Text(t.name)),
           ],
           onChanged: enabled ? (v) => f.ids[field.key] = v : null,
         );

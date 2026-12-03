@@ -83,6 +83,12 @@ class InterventionsController extends GetxController {
     return load();
   }
 
+  Future<void> setSearch(String query) {
+    final value = query.trim();
+    if (value == filter.value.search) return Future.value();
+    return setFilter(filter.value.copyWith(search: value));
+  }
+
   Future<void> goToPage(int value) {
     filter.value = filter.value.copyWith(page: value);
     return load();
@@ -181,9 +187,26 @@ class InterventionDetailController extends GetxController {
   bool canTransitionTo(int statusId) =>
       transitions.any((t) => t.statusId == statusId);
 
+  /// Repository, for the consultation editor (topic search / "+ Add to list").
+  InterventionsRepository get repository => _repository;
+
+  /// Saves the optional consultation note and reusable detail topics.
+  Future<ActionResult<Intervention>> saveConsultation({
+    required String note,
+    required List<int> detailIds,
+  }) => _run(
+    () => _repository.saveConsultation(
+      interventionId,
+      note: note,
+      detailIds: detailIds,
+    ),
+  );
+
   Future<ActionResult<Intervention>> changeStatus(
     int statusId, {
     String? customerMessage,
+    String? consultationNote,
+    List<int>? detailIds,
   }) async {
     if (!canTransitionTo(statusId)) {
       return ActionResult.failure(
@@ -195,6 +218,8 @@ class InterventionDetailController extends GetxController {
         interventionId,
         statusId,
         customerMessage: customerMessage,
+        consultationNote: consultationNote,
+        detailIds: detailIds,
       ),
     );
   }
@@ -234,7 +259,10 @@ class InterventionDetailController extends GetxController {
     final result = await _run(
       () => _repository.addMessage(
         interventionId,
-        customerVisible: customerVisible.value,
+        // Employee interventions without client chat only take internal notes.
+        customerVisible:
+            customerVisible.value &&
+            (intervention.value?.customerChatEnabled ?? true),
         body: body,
         files: files,
         hotfix: isHotfix.value && files.isNotEmpty,
@@ -264,11 +292,7 @@ class InterventionDetailController extends GetxController {
       FileAccess.downloadsDirectory(),
       attachment.name,
     );
-    await _repository.downloadAttachment(
-      interventionId,
-      attachment.id,
-      path,
-    );
+    await _repository.downloadAttachment(interventionId, attachment.id, path);
     return path;
   });
 
@@ -299,6 +323,20 @@ class InterventionDetailController extends GetxController {
               throw e;
             }),
       );
+
+  /// Client visibility / chat switches and the resolution shown to the client.
+  Future<ActionResult<Intervention>> updateVisibility({
+    required bool isPublished,
+    required bool allowCustomerChat,
+    required String customerResolution,
+  }) => _run(
+    () => _repository.updateIntervention(
+      interventionId,
+      isPublished: isPublished,
+      allowCustomerChat: allowCustomerChat,
+      customerResolution: customerResolution,
+    ),
+  );
 
   Future<ActionResult<Intervention>> publish(String resolution) {
     if (resolution.trim().isEmpty) {
@@ -379,6 +417,11 @@ class InterventionFormController extends GetxController {
   final scheduledAt = Rxn<DateTime>();
   final customers = <NamedRef>[].obs;
 
+  /// Visible to the linked customers / client chat (off for group interventions).
+  final isPublished = false.obs;
+  final allowCustomerChat = false.obs;
+  bool get canAllowChat => customers.length <= 1;
+
   final isSubmitting = false.obs;
   final errorMessage = RxnString();
   final serverErrors = <String, String>{}.obs;
@@ -400,6 +443,7 @@ class InterventionFormController extends GetxController {
 
   void addCustomer(NamedRef customer) {
     if (!customers.contains(customer)) customers.add(customer);
+    if (!canAllowChat) allowCustomerChat.value = false;
   }
 
   void removeCustomer(NamedRef customer) => customers.remove(customer);
@@ -413,6 +457,8 @@ class InterventionFormController extends GetxController {
     customerIds: customers.map((c) => c.id).toList(),
     assignedEmployee: employee.value,
     scheduledAt: scheduledAt.value,
+    isPublished: isPublished.value,
+    allowCustomerChat: allowCustomerChat.value && canAllowChat,
   );
 
   Future<Intervention?> submit() async {

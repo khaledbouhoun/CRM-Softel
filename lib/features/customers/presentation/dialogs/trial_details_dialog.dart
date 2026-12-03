@@ -59,8 +59,8 @@ class _TrialDetailsDialogState extends State<_TrialDetailsDialog> {
     setState(() => _busy = true);
     try {
       await Get.find<CustomersRepository>().revokeTrial(t.id);
-      AppFeedback.success(tr.wfTrialRevokedDone);
       Get.back(result: true);
+      AppFeedback.success(tr.wfTrialRevokedDone);
     } catch (e) {
       AppFeedback.error(ApiException.from(e).message);
       if (mounted) setState(() => _busy = false);
