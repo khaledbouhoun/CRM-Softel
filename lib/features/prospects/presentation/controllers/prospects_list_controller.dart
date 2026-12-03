@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import '../../../../app/services/owner_filter_service.dart';
 
 import '../../../../app/services/lookup_service.dart';
 import '../../../../core/network/api_exceptions.dart';
@@ -10,7 +11,7 @@ import '../../data/models/prospect_filter.dart';
 import '../../domain/prospects_repository.dart';
 
 /// Server-side paginated / filtered / sorted prospects table.
-class ProspectsListController extends GetxController {
+class ProspectsListController extends GetxController with ReloadsOnOwnerFilter {
   ProspectsListController({
     required ProspectsRepository repository,
     required this.lookups,
@@ -40,6 +41,7 @@ class ProspectsListController extends GetxController {
     });
   }
 
+  @override
   Future<void> load() async {
     final requestId = ++_requestId;
     state.loading();

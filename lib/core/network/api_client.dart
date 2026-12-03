@@ -17,7 +17,9 @@ class ApiClient {
     required Duration timeout,
     HttpClientAdapter? httpClientAdapter,
     bool enableLogging = true,
-    String? Function()? employeeName,
+    String? Function()? token,
+    void Function(String? message)? onUnauthorized,
+    String? Function()? ownerFilter,
   }) : _dio = Dio(
          BaseOptions(
            baseUrl: baseUrl,
@@ -34,7 +36,8 @@ class ApiClient {
     if (httpClientAdapter != null) _dio.httpClientAdapter = httpClientAdapter;
     _dio.interceptors.addAll([
       JsonHeadersInterceptor(),
-      if (employeeName != null) EmployeeHeaderInterceptor(employeeName),
+      if (token != null) AuthTokenInterceptor(token, onUnauthorized),
+      if (ownerFilter != null) OwnerFilterInterceptor(ownerFilter),
       JsonResponseGuardInterceptor(),
       if (enableLogging) DebugLogInterceptor(),
     ]);

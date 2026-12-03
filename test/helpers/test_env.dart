@@ -1,4 +1,7 @@
 import 'package:get/get.dart';
+import 'package:softel_crm/app/services/auth/auth_service.dart';
+import 'package:softel_crm/app/services/auth/current_employee.dart';
+import 'package:softel_crm/app/services/auth/token_store.dart';
 import 'package:softel_crm/app/services/lookup_service.dart';
 import 'package:softel_crm/core/network/api_client.dart';
 import 'package:softel_crm/features/activities/data/datasources/activities_remote_data_source.dart';
@@ -90,5 +93,18 @@ class TestEnv {
       permanent: true,
     );
     Get.put<LookupService>(lookups, permanent: true);
+    // Pages sit behind the sign-in guard: start as a signed-in admin.
+    Get.put<AuthService>(
+      AuthService(api: api, store: MemoryTokenStore())
+        ..signInForTest(
+          const CurrentEmployee(
+            id: 1,
+            name: 'Test Admin',
+            role: 'admin',
+            permissions: ['records.view_all', 'records.modify_any'],
+          ),
+        ),
+      permanent: true,
+    );
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'account_widgets.dart';
 
 import '../../core/utils/formatters.dart';
 import '../../features/employees/data/employee_options.dart';
@@ -367,6 +368,10 @@ class _TopBar extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
             ),
+          if (ownerFilteredRoutes.contains(route)) ...[
+            const SizedBox(width: 12),
+            const OwnerFilterMenu(),
+          ],
           const SizedBox(width: 12),
           const _ConnectionIndicator(),
           const SizedBox(width: 4),
@@ -389,15 +394,15 @@ class _TopBar extends StatelessWidget {
           }),
           const SizedBox(width: 6),
           const _UserAvatar(),
+          const AccountMenu(),
         ],
       ),
     );
   }
 }
 
-/// The staff member using this workstation (Windows user name; the CRM has
-/// no per-employee login or roles). The menu switches this workstation's
-/// presence (available, in a call, on-site, on break) for the whole team.
+/// Presence of the signed-in employee on this workstation. The menu switches
+/// it (available, in a call, on-site, on break) for the whole team.
 class _UserAvatar extends StatelessWidget {
   const _UserAvatar();
 

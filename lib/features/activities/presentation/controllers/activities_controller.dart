@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import '../../../../app/services/owner_filter_service.dart';
 
 import '../../../../core/network/api_exceptions.dart';
 import '../../../../core/network/api_response.dart';
@@ -7,7 +8,7 @@ import '../../data/models/activity.dart';
 import '../../data/models/activity_type.dart';
 import '../../domain/activities_repository.dart';
 
-class ActivitiesController extends GetxController {
+class ActivitiesController extends GetxController with ReloadsOnOwnerFilter {
   ActivitiesController({required ActivitiesRepository repository})
     : _repository = repository;
 
@@ -24,6 +25,7 @@ class ActivitiesController extends GetxController {
     load();
   }
 
+  @override
   Future<void> load() async {
     final requestId = ++_requestId;
     state.loading();

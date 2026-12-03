@@ -4345,4 +4345,129 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cfgLinkedProductsTitle => 'الوحدات المرتبطة بمنتجات مستقلة';
+
+  @override
+  String get authTitle => 'تسجيل الدخول إلى CRM Softel';
+
+  @override
+  String get authSubtitle => 'استخدم حساب العمل الخاص بك.';
+
+  @override
+  String get authEmail => 'البريد الإلكتروني';
+
+  @override
+  String get authPassword => 'كلمة المرور';
+
+  @override
+  String get authShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get authHidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get authSignIn => 'تسجيل الدخول';
+
+  @override
+  String get authContinueGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get authOr => 'أو';
+
+  @override
+  String get authForgot => 'نسيت كلمة المرور؟';
+
+  @override
+  String get authEmailRequired => 'أدخل بريدك الإلكتروني.';
+
+  @override
+  String get authPasswordRequired => 'أدخل كلمة المرور.';
+
+  @override
+  String get authRestoring => 'جارٍ استعادة الجلسة…';
+
+  @override
+  String get authGoogleWaiting => 'أكمل تسجيل الدخول في المتصفح…';
+
+  @override
+  String get authGoogleDone =>
+      'تم تسجيل الدخول. يمكنك إغلاق هذه الصفحة والعودة إلى CRM Softel.';
+
+  @override
+  String get authGoogleCancelled => 'تم إلغاء تسجيل الدخول عبر Google.';
+
+  @override
+  String get authGoogleUnavailable =>
+      'تسجيل الدخول عبر Google غير مُعدّ على الخادم.';
+
+  @override
+  String get authSessionExpired => 'انتهت جلستك. يرجى تسجيل الدخول مجددًا.';
+
+  @override
+  String get authServerSettings => 'إعدادات الخادم';
+
+  @override
+  String get authResetTitle => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get authResetIntro =>
+      'سنرسل إليك رمزًا من 6 أرقام عبر البريد الإلكتروني.';
+
+  @override
+  String get authSendCode => 'إرسال الرمز';
+
+  @override
+  String get authCodeSent => 'إذا كان لهذا العنوان حساب في CRM، فقد أُرسل رمز.';
+
+  @override
+  String get authCode => 'الرمز';
+
+  @override
+  String get authNewPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get authPasswordRules => '10 أحرف على الأقل، تتضمن حروفًا وأرقامًا.';
+
+  @override
+  String get authResetDone => 'تم تغيير كلمة المرور. يمكنك الآن تسجيل الدخول.';
+
+  @override
+  String get authChangePassword => 'تغيير كلمة المرور';
+
+  @override
+  String get authCurrentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get authPasswordChanged =>
+      'تم تغيير كلمة المرور. تم تسجيل الخروج من أجهزتك الأخرى.';
+
+  @override
+  String get authSignOut => 'تسجيل الخروج';
+
+  @override
+  String get authSignOutConfirm =>
+      'تسجيل الخروج من CRM Softel على هذا الحاسوب؟';
+
+  @override
+  String get roleAdmin => 'مسؤول';
+
+  @override
+  String get roleManager => 'مدير';
+
+  @override
+  String get roleEmployee => 'موظف';
+
+  @override
+  String get ownerFilterLabel => 'السجلات';
+
+  @override
+  String get ownerMine => 'سجلاتي';
+
+  @override
+  String get ownerAll => 'جميع الموظفين';
+
+  @override
+  String get ownerUnassigned => 'غير مُسندة';
+
+  @override
+  String get ownerEmployees => 'الموظفون';
 }

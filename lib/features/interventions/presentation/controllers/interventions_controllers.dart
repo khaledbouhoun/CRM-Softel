@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import '../../../../app/services/owner_filter_service.dart';
 
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -17,7 +18,7 @@ import '../../domain/interventions_repository.dart';
 
 /// Triage list: filters by configured status / priority / type, sorted by
 /// priority (the order of priorities is configuration, not code).
-class InterventionsController extends GetxController {
+class InterventionsController extends GetxController with ReloadsOnOwnerFilter {
   InterventionsController({
     required InterventionsRepository repository,
     required this.workflow,
@@ -74,6 +75,7 @@ class InterventionsController extends GetxController {
     load();
   }
 
+  @override
   Future<void> load() => state.run(() async {
     page.value = await _repository.getInterventions(filter.value);
   });

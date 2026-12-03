@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import '../../../../app/services/owner_filter_service.dart';
 
 import '../../../../app/l10n/l10n.dart';
 import '../../../../app/services/lookup_service.dart';
@@ -17,7 +18,7 @@ import '../../data/models/customer_timeline.dart';
 import '../../domain/customers_repository.dart';
 
 /// Customer list (converted prospects), searchable and paged by the server.
-class CustomersListController extends GetxController {
+class CustomersListController extends GetxController with ReloadsOnOwnerFilter {
   CustomersListController({required CustomersRepository repository})
     : _repository = repository;
 
@@ -46,6 +47,7 @@ class CustomersListController extends GetxController {
     }
   }
 
+  @override
   Future<void> load() => state.run(() async {
     page.value = await _repository.getCustomers(
       search: search.value,

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import '../../../../app/services/owner_filter_service.dart';
 
 import '../../../../app/config/app_config.dart';
 import '../../../../core/network/api_exceptions.dart';
@@ -8,7 +9,7 @@ import '../../../../core/state/load_state.dart';
 import '../../data/models/follow_up.dart';
 import '../../domain/follow_ups_repository.dart';
 
-class FollowUpsController extends GetxController {
+class FollowUpsController extends GetxController with ReloadsOnOwnerFilter {
   FollowUpsController({
     required FollowUpsRepository repository,
     FollowUpView initialView = FollowUpView.today,
@@ -46,6 +47,7 @@ class FollowUpsController extends GetxController {
     refreshCounts();
   }
 
+  @override
   Future<void> load() async {
     final requestId = ++_requestId;
     state.loading();

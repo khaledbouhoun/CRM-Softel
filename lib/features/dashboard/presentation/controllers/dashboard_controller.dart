@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import '../../../../app/services/owner_filter_service.dart';
 
 import '../../../../core/state/load_state.dart';
 import '../../../follow_ups/data/models/follow_up.dart';
@@ -6,7 +7,7 @@ import '../../../follow_ups/domain/follow_ups_repository.dart';
 import '../../data/models/dashboard_summary.dart';
 import '../../domain/dashboard_repository.dart';
 
-class DashboardController extends GetxController {
+class DashboardController extends GetxController with ReloadsOnOwnerFilter {
   DashboardController({
     required DashboardRepository repository,
     FollowUpsRepository? followUpsRepository,
@@ -29,6 +30,7 @@ class DashboardController extends GetxController {
     load();
   }
 
+  @override
   Future<void> load() async {
     final ok = await state.run(() async {
       summary.value = await _repository.getSummary();

@@ -36,7 +36,9 @@ class SoftelCrmApp extends StatelessWidget {
       initialBinding: InitialBinding(),
       // First launch goes to the server settings: there is no sensible
       // default address on employee computers.
-      initialRoute: settings.isConfigured ? Routes.dashboard : Routes.settings,
+      // The sign-in page restores a saved session and continues to the
+      // dashboard, or asks the employee to sign in.
+      initialRoute: settings.isConfigured ? Routes.login : Routes.settings,
       getPages: AppPages.pages,
       unknownRoute: AppPages.pages.first,
       defaultTransition: Transition.fadeIn,

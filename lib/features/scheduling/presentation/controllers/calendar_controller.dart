@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import '../../../../app/services/owner_filter_service.dart';
 
 import '../../../../app/config/app_config.dart';
 import '../../../../app/l10n/l10n.dart';
@@ -18,7 +19,7 @@ enum CalendarQuick { all, demos, trainings, support, followUps }
 /// Unified calendar: scheduled appointments, follow-ups and interventions
 /// from the CRM, plus (optionally) the *completed* activities already
 /// recorded, drawn differently so plans and history are never confused.
-class CalendarController extends GetxController {
+class CalendarController extends GetxController with ReloadsOnOwnerFilter {
   CalendarController({
     required SchedulingRepository repository,
     required ActivitiesRepository activities,
@@ -113,6 +114,7 @@ class CalendarController extends GetxController {
     load();
   }
 
+  @override
   Future<void> load() async {
     final id = ++_requestId;
     final (from, to) = range;

@@ -4365,4 +4365,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cfgLinkedProductsTitle => 'Modules linked to standalone products';
+
+  @override
+  String get authTitle => 'Sign in to CRM Softel';
+
+  @override
+  String get authSubtitle => 'Use your work account.';
+
+  @override
+  String get authEmail => 'E-mail';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authSignIn => 'Sign in';
+
+  @override
+  String get authContinueGoogle => 'Continue with Google';
+
+  @override
+  String get authOr => 'or';
+
+  @override
+  String get authForgot => 'Forgot password?';
+
+  @override
+  String get authEmailRequired => 'Enter your e-mail address.';
+
+  @override
+  String get authPasswordRequired => 'Enter your password.';
+
+  @override
+  String get authRestoring => 'Restoring your session…';
+
+  @override
+  String get authGoogleWaiting => 'Finish signing in in your browser…';
+
+  @override
+  String get authGoogleDone =>
+      'You are signed in. You can close this tab and return to CRM Softel.';
+
+  @override
+  String get authGoogleCancelled => 'Google sign-in was cancelled.';
+
+  @override
+  String get authGoogleUnavailable =>
+      'Google sign-in is not configured on the server.';
+
+  @override
+  String get authSessionExpired =>
+      'Your session has ended. Please sign in again.';
+
+  @override
+  String get authServerSettings => 'Server settings';
+
+  @override
+  String get authResetTitle => 'Reset your password';
+
+  @override
+  String get authResetIntro => 'We will e-mail you a 6-digit code.';
+
+  @override
+  String get authSendCode => 'Send code';
+
+  @override
+  String get authCodeSent =>
+      'If this address has a CRM account, a code has been sent.';
+
+  @override
+  String get authCode => 'Code';
+
+  @override
+  String get authNewPassword => 'New password';
+
+  @override
+  String get authPasswordRules =>
+      'At least 10 characters, with letters and numbers.';
+
+  @override
+  String get authResetDone => 'Password changed. You can now sign in.';
+
+  @override
+  String get authChangePassword => 'Change password';
+
+  @override
+  String get authCurrentPassword => 'Current password';
+
+  @override
+  String get authPasswordChanged =>
+      'Password changed. Your other devices were signed out.';
+
+  @override
+  String get authSignOut => 'Sign out';
+
+  @override
+  String get authSignOutConfirm => 'Sign out of CRM Softel on this computer?';
+
+  @override
+  String get roleAdmin => 'Administrator';
+
+  @override
+  String get roleManager => 'Manager';
+
+  @override
+  String get roleEmployee => 'Employee';
+
+  @override
+  String get ownerFilterLabel => 'Records';
+
+  @override
+  String get ownerMine => 'My records';
+
+  @override
+  String get ownerAll => 'All employees';
+
+  @override
+  String get ownerUnassigned => 'Unassigned';
+
+  @override
+  String get ownerEmployees => 'Employees';
 }

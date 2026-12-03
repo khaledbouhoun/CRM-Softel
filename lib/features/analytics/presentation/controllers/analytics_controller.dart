@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import '../../../../app/services/owner_filter_service.dart';
 
 import '../../../../core/state/load_state.dart';
 import '../../data/models/analytics_models.dart';
@@ -14,7 +15,7 @@ abstract final class AnalyticsRange {
   static const values = [month, quarter, year, all];
 }
 
-class AnalyticsController extends GetxController {
+class AnalyticsController extends GetxController with ReloadsOnOwnerFilter {
   AnalyticsController({required AnalyticsRepository repository})
     : _repository = repository;
 
@@ -34,6 +35,7 @@ class AnalyticsController extends GetxController {
     load();
   }
 
+  @override
   Future<void> load() async {
     final requested = range.value;
     var latest = true;

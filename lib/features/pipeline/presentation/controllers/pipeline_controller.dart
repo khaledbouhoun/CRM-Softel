@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import '../../../../app/services/owner_filter_service.dart';
 
 import '../../../../core/network/api_exceptions.dart';
 import '../../../../core/state/load_state.dart';
@@ -24,7 +25,7 @@ class PipelineColumn {
 
 /// Prospects grouped by stage. Moves are applied only after the API
 /// confirmed the stage transition.
-class PipelineController extends GetxController {
+class PipelineController extends GetxController with ReloadsOnOwnerFilter {
   PipelineController({
     required ProspectsRepository prospectsRepository,
     required SalesStagesRepository stagesRepository,
@@ -49,6 +50,7 @@ class PipelineController extends GetxController {
   PipelineColumn? columnFor(int? stageId) =>
       columns.firstWhereOrNull((c) => c.stage.id == stageId);
 
+  @override
   Future<void> load() async {
     final ok = await stagesState.run(() async {
       final stages = await _stages.getStages(includeInactive: true);

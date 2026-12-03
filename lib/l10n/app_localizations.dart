@@ -8001,6 +8001,246 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Modules liés à des produits autonomes'**
   String get cfgLinkedProductsTitle;
+
+  /// No description provided for @authTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion au CRM Softel'**
+  String get authTitle;
+
+  /// No description provided for @authSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisez votre compte professionnel.'**
+  String get authSubtitle;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get authPassword;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le mot de passe'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le mot de passe'**
+  String get authHidePassword;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get authSignIn;
+
+  /// No description provided for @authContinueGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get authContinueGoogle;
+
+  /// No description provided for @authOr.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get authOr;
+
+  /// No description provided for @authForgot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get authForgot;
+
+  /// No description provided for @authEmailRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez votre adresse e-mail.'**
+  String get authEmailRequired;
+
+  /// No description provided for @authPasswordRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez votre mot de passe.'**
+  String get authPasswordRequired;
+
+  /// No description provided for @authRestoring.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restauration de votre session…'**
+  String get authRestoring;
+
+  /// No description provided for @authGoogleWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminez la connexion dans votre navigateur…'**
+  String get authGoogleWaiting;
+
+  /// No description provided for @authGoogleDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes connecté. Vous pouvez fermer cet onglet et revenir au CRM Softel.'**
+  String get authGoogleDone;
+
+  /// No description provided for @authGoogleCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion Google a été annulée.'**
+  String get authGoogleCancelled;
+
+  /// No description provided for @authGoogleUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion Google n\'est pas configurée sur le serveur.'**
+  String get authGoogleUnavailable;
+
+  /// No description provided for @authSessionExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre session a expiré. Veuillez vous reconnecter.'**
+  String get authSessionExpired;
+
+  /// No description provided for @authServerSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paramètres du serveur'**
+  String get authServerSettings;
+
+  /// No description provided for @authResetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser votre mot de passe'**
+  String get authResetTitle;
+
+  /// No description provided for @authResetIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous vous enverrons un code à 6 chiffres par e-mail.'**
+  String get authResetIntro;
+
+  /// No description provided for @authSendCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer le code'**
+  String get authSendCode;
+
+  /// No description provided for @authCodeSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si cette adresse a un compte CRM, un code a été envoyé.'**
+  String get authCodeSent;
+
+  /// No description provided for @authCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code'**
+  String get authCode;
+
+  /// No description provided for @authNewPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau mot de passe'**
+  String get authNewPassword;
+
+  /// No description provided for @authPasswordRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au moins 10 caractères, avec des lettres et des chiffres.'**
+  String get authPasswordRules;
+
+  /// No description provided for @authResetDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe modifié. Vous pouvez vous connecter.'**
+  String get authResetDone;
+
+  /// No description provided for @authChangePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer le mot de passe'**
+  String get authChangePassword;
+
+  /// No description provided for @authCurrentPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe actuel'**
+  String get authCurrentPassword;
+
+  /// No description provided for @authPasswordChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe modifié. Vos autres appareils ont été déconnectés.'**
+  String get authPasswordChanged;
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get authSignOut;
+
+  /// No description provided for @authSignOutConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter du CRM Softel sur cet ordinateur ?'**
+  String get authSignOutConfirm;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Administrateur'**
+  String get roleAdmin;
+
+  /// No description provided for @roleManager.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable'**
+  String get roleManager;
+
+  /// No description provided for @roleEmployee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Employé'**
+  String get roleEmployee;
+
+  /// No description provided for @ownerFilterLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrements'**
+  String get ownerFilterLabel;
+
+  /// No description provided for @ownerMine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes enregistrements'**
+  String get ownerMine;
+
+  /// No description provided for @ownerAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les employés'**
+  String get ownerAll;
+
+  /// No description provided for @ownerUnassigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non attribués'**
+  String get ownerUnassigned;
+
+  /// No description provided for @ownerEmployees.
+  ///
+  /// In fr, this message translates to:
+  /// **'Employés'**
+  String get ownerEmployees;
 }
 
 class _AppLocalizationsDelegate

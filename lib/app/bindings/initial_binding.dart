@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import '../../core/network/api_client.dart';
 import '../../core/network/network_info.dart';
@@ -50,7 +51,10 @@ import '../../features/workflow_settings/domain/workflow_config_repository.dart'
 import '../config/app_settings_service.dart';
 import '../services/connection_service.dart';
 import '../services/presence_service.dart';
+import '../routes/app_routes.dart';
+import '../services/auth/auth_service.dart';
 import '../services/employee_identity.dart';
+import '../services/owner_filter_service.dart';
 import '../services/lookup_service.dart';
 import '../services/workflow_lookup_service.dart';
 
@@ -65,12 +69,23 @@ class InitialBinding extends Bindings {
       EmployeeIdentity(),
       permanent: true,
     );
+    // The token, the 401 handling and the employee filter are read lazily:
+    // AuthService and OwnerFilterService are created right after the client.
     final api = ApiClient(
       baseUrl: settings.apiBaseUrl.value,
       timeout: settings.timeout,
-      employeeName: () => identity.headerValue,
+      token: () => Get.isRegistered<AuthService>() ? Get.find<AuthService>().token : null,
+      onUnauthorized: (message) {
+        if (Get.isRegistered<AuthService>()) Get.find<AuthService>().onSessionExpired(message);
+      },
+      ownerFilter: () => Get.isRegistered<OwnerFilterService>() && Get.find<AuthService>().isSignedIn
+          ? Get.find<OwnerFilterService>().queryValue
+          : null,
     );
     Get.put<ApiClient>(api, permanent: true);
+    final auth = Get.put<AuthService>(AuthService(api: api), permanent: true);
+    identity.signedInName = () => auth.employee.value?.name;
+    Get.put<OwnerFilterService>(OwnerFilterService(api: api, auth: auth, box: GetStorage()), permanent: true);
     Get.put<NetworkInfo>(NetworkInfo(), permanent: true);
 
     // Repositories are shared by several features, so they live for the whole
@@ -174,7 +189,7 @@ class InitialBinding extends Bindings {
       ConnectionService(
         Get.find(),
         settings,
-        onHeartbeat: () => employees.sendHeartbeat(
+        onHeartbeat: () async => !auth.isSignedIn ? null : employees.sendHeartbeat(
           employeeId: identity.employeeId,
           username: identity.username,
           deviceName: identity.deviceName.isEmpty ? null : identity.deviceName,
@@ -183,6 +198,17 @@ class InitialBinding extends Bindings {
       permanent: true,
     );
     connection.addReconnectListener(lookups.refreshQuietly);
+
+    // Data loaded before sign-in failed with 401: reload once signed in.
+    ever<AuthStatus>(auth.status, (status) {
+      if (status == AuthStatus.signedOut && Get.currentRoute != Routes.login && Get.currentRoute != Routes.settings) {
+        Get.offAllNamed(Routes.login);
+      }
+      if (status == AuthStatus.signedIn) {
+        lookups.refreshQuietly();
+        Get.find<WorkflowLookupService>().refreshQuietly();
+      }
+    });
 
     // Keep the HTTP client in sync with the saved server settings.
     ever<String>(settings.apiBaseUrl, (url) => api.configure(baseUrl: url));

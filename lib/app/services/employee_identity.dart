@@ -1,29 +1,29 @@
 import 'dart:io';
 
-/// Who is using this workstation. There is no employee login in the CRM (all
-/// employees share the same access level), so the Windows user name is the
-/// audit label sent in `X-Employee-Name` on write requests and the
-/// `assigned_employee` value of assignments.
+/// Who is using this workstation. Once an employee has signed in, [username]
+/// is their CRM account name (used for greetings, presence and as the
+/// default assignee); before that it is the Windows user name. The CRM never
+/// trusts this value: ownership comes from the API token.
 class EmployeeIdentity {
   EmployeeIdentity({String? username, String? deviceName})
-    : username = _clean(username ?? _detectUser()),
+    : _windowsUser = _clean(username ?? _detectUser()),
       deviceName = _clean(deviceName ?? _detectDevice());
 
-  final String username;
+  final String _windowsUser;
   final String deviceName;
+
+  /// Set by the app binding to read the signed-in employee's name.
+  String? Function()? signedInName;
+
+  String get username {
+    final name = signedInName?.call()?.trim();
+    return (name == null || name.isEmpty) ? _windowsUser : name;
+  }
 
   /// Stable id for the heartbeat (`user@computer`, max 50 characters).
   String get employeeId {
-    final id = deviceName.isEmpty ? username : '$username@$deviceName';
+    final id = deviceName.isEmpty ? _windowsUser : '$_windowsUser@$deviceName';
     return id.length > 50 ? id.substring(0, 50) : id;
-  }
-
-  /// Header value, or null when no usable (ASCII) name is known. HTTP headers
-  /// cannot carry arbitrary Unicode, so other characters are dropped.
-  String? get headerValue {
-    final ascii = username.replaceAll(RegExp(r'[^\x20-\x7E]'), '').trim();
-    if (ascii.isEmpty) return null;
-    return ascii.length > 100 ? ascii.substring(0, 100) : ascii;
   }
 
   static String _clean(String value) => value.trim();

@@ -50,6 +50,8 @@ dependencies:
   # Quicksand (fr/en) and Alexandria (ar), downloaded and cached at runtime so
   # desktop builds do not depend on system-installed fonts.
   google_fonts: ^6.2.1
+  flutter_secure_storage: ^10.3.4
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:

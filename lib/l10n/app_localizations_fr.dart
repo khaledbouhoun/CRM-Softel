@@ -4385,4 +4385,134 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cfgLinkedProductsTitle => 'Modules liés à des produits autonomes';
+
+  @override
+  String get authTitle => 'Connexion au CRM Softel';
+
+  @override
+  String get authSubtitle => 'Utilisez votre compte professionnel.';
+
+  @override
+  String get authEmail => 'E-mail';
+
+  @override
+  String get authPassword => 'Mot de passe';
+
+  @override
+  String get authShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get authHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get authSignIn => 'Se connecter';
+
+  @override
+  String get authContinueGoogle => 'Continuer avec Google';
+
+  @override
+  String get authOr => 'ou';
+
+  @override
+  String get authForgot => 'Mot de passe oublié ?';
+
+  @override
+  String get authEmailRequired => 'Saisissez votre adresse e-mail.';
+
+  @override
+  String get authPasswordRequired => 'Saisissez votre mot de passe.';
+
+  @override
+  String get authRestoring => 'Restauration de votre session…';
+
+  @override
+  String get authGoogleWaiting =>
+      'Terminez la connexion dans votre navigateur…';
+
+  @override
+  String get authGoogleDone =>
+      'Vous êtes connecté. Vous pouvez fermer cet onglet et revenir au CRM Softel.';
+
+  @override
+  String get authGoogleCancelled => 'La connexion Google a été annulée.';
+
+  @override
+  String get authGoogleUnavailable =>
+      'La connexion Google n\'est pas configurée sur le serveur.';
+
+  @override
+  String get authSessionExpired =>
+      'Votre session a expiré. Veuillez vous reconnecter.';
+
+  @override
+  String get authServerSettings => 'Paramètres du serveur';
+
+  @override
+  String get authResetTitle => 'Réinitialiser votre mot de passe';
+
+  @override
+  String get authResetIntro =>
+      'Nous vous enverrons un code à 6 chiffres par e-mail.';
+
+  @override
+  String get authSendCode => 'Envoyer le code';
+
+  @override
+  String get authCodeSent =>
+      'Si cette adresse a un compte CRM, un code a été envoyé.';
+
+  @override
+  String get authCode => 'Code';
+
+  @override
+  String get authNewPassword => 'Nouveau mot de passe';
+
+  @override
+  String get authPasswordRules =>
+      'Au moins 10 caractères, avec des lettres et des chiffres.';
+
+  @override
+  String get authResetDone =>
+      'Mot de passe modifié. Vous pouvez vous connecter.';
+
+  @override
+  String get authChangePassword => 'Changer le mot de passe';
+
+  @override
+  String get authCurrentPassword => 'Mot de passe actuel';
+
+  @override
+  String get authPasswordChanged =>
+      'Mot de passe modifié. Vos autres appareils ont été déconnectés.';
+
+  @override
+  String get authSignOut => 'Se déconnecter';
+
+  @override
+  String get authSignOutConfirm =>
+      'Se déconnecter du CRM Softel sur cet ordinateur ?';
+
+  @override
+  String get roleAdmin => 'Administrateur';
+
+  @override
+  String get roleManager => 'Responsable';
+
+  @override
+  String get roleEmployee => 'Employé';
+
+  @override
+  String get ownerFilterLabel => 'Enregistrements';
+
+  @override
+  String get ownerMine => 'Mes enregistrements';
+
+  @override
+  String get ownerAll => 'Tous les employés';
+
+  @override
+  String get ownerUnassigned => 'Non attribués';
+
+  @override
+  String get ownerEmployees => 'Employés';
 }

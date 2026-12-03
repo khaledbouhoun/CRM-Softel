@@ -1,4 +1,5 @@
 import 'package:flutter/animation.dart' show Curves;
+import 'package:flutter/widgets.dart' show RouteSettings;
 import 'package:get/get.dart';
 
 import '../../core/widgets/animated_entrance.dart';
@@ -42,6 +43,8 @@ import '../../features/settings/presentation/pages/loss_reasons_settings_page.da
 import '../../features/settings/presentation/pages/prospect_form_options_settings_page.dart';
 import '../../features/settings/presentation/pages/stages_settings_page.dart';
 import '../../features/workflow_settings/presentation/workflow_settings_page.dart';
+import '../../features/auth/presentation/login_page.dart';
+import '../services/auth/auth_service.dart';
 import 'app_routes.dart';
 
 abstract final class AppPages {
@@ -59,7 +62,16 @@ abstract final class AppPages {
   /// Fallback used by `GetMaterialApp` for routes without their own duration.
   static Duration get defaultDuration => _duration;
 
-  static final pages = <GetPage<dynamic>>[
+  /// Every page except sign-in and the server settings needs a signed-in
+  /// employee ([AuthGuard]); the API enforces it again on each request.
+  static final pages = _guarded(<GetPage<dynamic>>[
+    GetPage(
+      name: Routes.login,
+      page: () => const LoginPage(),
+      transition: _transition,
+      transitionDuration: _duration,
+      curve: _curve,
+    ),
     GetPage(
       name: Routes.dashboard,
       page: () => const DashboardPage(),
@@ -262,5 +274,21 @@ abstract final class AppPages {
       transitionDuration: _duration,
       curve: _curve,
     ),
+  ]);
+
+  static const _public = {Routes.login, Routes.settings};
+
+  static List<GetPage<dynamic>> _guarded(List<GetPage<dynamic>> pages) => [
+    for (final page in pages)
+      _public.contains(page.name) ? page : page.copy(middlewares: [...?page.middlewares, AuthGuard()]),
   ];
+}
+
+/// Sends anyone without a session to the sign-in page.
+class AuthGuard extends GetMiddleware {
+  @override
+  RouteSettings? redirect(String? route) {
+    final signedIn = Get.isRegistered<AuthService>() && Get.find<AuthService>().isSignedIn;
+    return signedIn ? null : const RouteSettings(name: Routes.login);
+  }
 }

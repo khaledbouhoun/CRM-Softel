@@ -1,4 +1,5 @@
 abstract final class Routes {
+  static const login = '/login';
   static const dashboard = '/dashboard';
   static const analytics = '/analytics';
   static const prospects = '/prospects';

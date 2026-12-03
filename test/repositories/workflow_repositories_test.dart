@@ -24,8 +24,8 @@ void main() {
     env = WorkflowTestEnv(base);
   });
 
-  group('employee name header', () {
-    test('is sent on writes only, never on reads', () async {
+  group('session token and employee filter', () {
+    test('the bearer token is sent and the owner filter only on list endpoints', () async {
       final adapter = MockHttpAdapter()
         ..reply('POST', '/prospects/42/convert', wrap(prospectJson()))
         ..reply('GET', '/customers', paginated([prospectJson()]));
@@ -34,53 +34,41 @@ void main() {
         timeout: const Duration(seconds: 2),
         httpClientAdapter: adapter,
         enableLogging: false,
-        employeeName: () => 'salim',
+        token: () => '1|crm_abc',
+        ownerFilter: () => 'all',
       );
       final repo = CustomersRepositoryImpl(CustomersRemoteDataSource(api));
       await repo.getCustomers();
       await repo.convertProspect(42, const ConvertPayload());
-      expect(
-        adapter
-            .lastTo('GET', '/customers')
-            .headers
-            .containsKey('X-Employee-Name'),
-        isFalse,
-      );
-      expect(
-        adapter
-            .lastTo('POST', '/prospects/42/convert')
-            .headers['X-Employee-Name'],
-        'salim',
-      );
+
+      final list = adapter.lastTo('GET', '/customers');
+      expect(list.headers['Authorization'], 'Bearer 1|crm_abc');
+      expect(list.query['owner'], 'all');
+      final write = adapter.lastTo('POST', '/prospects/42/convert');
+      expect(write.headers['Authorization'], 'Bearer 1|crm_abc');
+      expect(write.query.containsKey('owner'), isFalse);
+      expect(write.headers.containsKey('X-Employee-Name'), isFalse);
     });
 
-    test('a blank name sends no header', () async {
+    test('a 401 reports an ended session, but not on the sign-in call', () async {
       final adapter = MockHttpAdapter()
-        ..reply(
-          'POST',
-          '/trials/1/revoke',
-          wrap({
-            'id': 1,
-            'product': {'id': 1, 'name': 'X'},
-            'state': 'revoked',
-          }),
-        );
+        ..reply('GET', '/customers', {'success': false, 'message': 'Please sign in to continue.', 'error_code': 'UNAUTHENTICATED'}, status: 401)
+        ..reply('POST', '/auth/login', {'success': false, 'message': 'Incorrect e-mail or password.', 'error_code': 'INVALID_CREDENTIALS'}, status: 401);
+      final expired = <String?>[];
       final api = ApiClient(
         baseUrl: testBaseUrl,
         timeout: const Duration(seconds: 2),
         httpClientAdapter: adapter,
         enableLogging: false,
-        employeeName: () => null,
+        token: () => null,
+        onUnauthorized: expired.add,
       );
-      await CustomersRepositoryImpl(CustomersRemoteDataSource(api))
-          .revokeTrial(1);
-      expect(
-        adapter
-            .lastTo('POST', '/trials/1/revoke')
-            .headers
-            .containsKey('X-Employee-Name'),
-        isFalse,
-      );
+
+      await expectLater(api.post('/auth/login', data: {'email': 'a@b.c', 'password': 'x'}), throwsA(isA<Exception>()));
+      expect(expired, isEmpty);
+
+      await expectLater(CustomersRepositoryImpl(CustomersRemoteDataSource(api)).getCustomers(), throwsA(isA<Exception>()));
+      expect(expired, ['Please sign in to continue.']);
     });
   });
 
