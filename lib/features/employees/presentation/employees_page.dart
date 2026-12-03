@@ -398,20 +398,27 @@ class _StatusDotState extends State<_StatusDot>
     duration: const Duration(milliseconds: 1600),
   );
 
+  // Pulses only while "pulsing" and when the system does not ask for
+  // reduced motion (Windows "Animation effects" off).
+  void _sync() {
+    final animate = widget.pulsing && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
+    if (animate && !_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    } else if (!animate && _pulse.isAnimating) {
+      _pulse.stop();
+    }
+  }
+
   @override
-  void initState() {
-    super.initState();
-    if (widget.pulsing) _pulse.repeat(reverse: true);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
   }
 
   @override
   void didUpdateWidget(_StatusDot old) {
     super.didUpdateWidget(old);
-    if (widget.pulsing && !_pulse.isAnimating) {
-      _pulse.repeat(reverse: true);
-    } else if (!widget.pulsing && _pulse.isAnimating) {
-      _pulse.stop();
-    }
+    _sync();
   }
 
   @override

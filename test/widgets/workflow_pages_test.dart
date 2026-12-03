@@ -601,6 +601,10 @@ void main() {
     base.adapter
       ..reply('GET', '/calendar', wrap(<Object>[]))
       ..reply('GET', '/interventions', paginated([interventionJson()]));
+    // The "busy" dot pulses forever unless reduced motion is on.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await pumpRoute(tester, Routes.employees);
     // No nickname yet: the card falls back to user@computer.
     expect(find.text('salim@PC1'), findsOneWidget);
