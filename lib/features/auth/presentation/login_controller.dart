@@ -101,10 +101,9 @@ class LoginController extends GetxController {
       '<body style="font-family:Arial,sans-serif;text-align:center;padding:60px;color:#0F172A">'
       '<h2 style="color:#009EE0">CRM Softel</h2><p>${const HtmlEscape().convert(tr.authGoogleDone)}</p></body></html>';
 
-  @override
-  void onClose() {
-    emailController.dispose();
-    passwordController.dispose();
-    super.onClose();
-  }
+  // The text controllers are deliberately not disposed in onClose: GetX closes
+  // this controller as soon as Get.offAllNamed runs, while the login page is
+  // still rebuilding during its exit transition, and its fields would then
+  // touch disposed controllers. Once the fields unmount they detach their
+  // listeners, so the controllers are simply garbage-collected.
 }

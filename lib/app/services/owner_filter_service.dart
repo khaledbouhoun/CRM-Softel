@@ -93,8 +93,9 @@ class OwnerFilterService extends GetxService {
   }
 
   bool _allowed(String value) {
-    if (value == me || value == _auth.employee.value?.id.toString())
+    if (value == me || value == _auth.employee.value?.id.toString()) {
       return true;
+    }
     if (!canViewOthers) return false;
     return value == all || value == unassigned || int.tryParse(value) != null;
   }

@@ -81,8 +81,9 @@ class OwnerFilterMenu extends StatelessWidget {
         ),
       );
 
-      if (!filter.canViewOthers)
+      if (!filter.canViewOthers) {
         return Tooltip(message: tr.ownerFilterLabel, child: chip);
+      }
 
       final me = Get.find<AuthService>().employee.value?.id;
       return PopupMenuButton<String>(
