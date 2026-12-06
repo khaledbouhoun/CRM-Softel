@@ -8241,6 +8241,168 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Employés'**
   String get ownerEmployees;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de compte ?'**
+  String get authNoAccount;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get authCreateAccount;
+
+  /// No description provided for @authRegisterTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre compte'**
+  String get authRegisterTitle;
+
+  /// No description provided for @authFullName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom complet'**
+  String get authFullName;
+
+  /// No description provided for @authNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez votre nom complet.'**
+  String get authNameRequired;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez une adresse e-mail valide.'**
+  String get authEmailInvalid;
+
+  /// No description provided for @authConfirmPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer le mot de passe'**
+  String get authConfirmPassword;
+
+  /// No description provided for @authPasswordsDontMatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les mots de passe ne correspondent pas.'**
+  String get authPasswordsDontMatch;
+
+  /// No description provided for @authPasswordRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au moins {min} caractères, avec des lettres et des chiffres.'**
+  String authPasswordRule(int min);
+
+  /// No description provided for @authRegisterSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer le compte'**
+  String get authRegisterSubmit;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà un compte ?'**
+  String get authHaveAccount;
+
+  /// No description provided for @authBackToSignIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get authBackToSignIn;
+
+  /// No description provided for @authRegistered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue, {name}. Votre compte a été créé.'**
+  String authRegistered(String name);
+
+  /// No description provided for @authRegistrationClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'La création de compte est désactivée. Demandez à un administrateur de créer votre compte.'**
+  String get authRegistrationClosed;
+
+  /// No description provided for @authRegisteredPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre compte a été créé. Un administrateur doit l\'approuver avant que vous puissiez vous connecter.'**
+  String get authRegisteredPending;
+
+  /// No description provided for @authPendingAccounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes en attente'**
+  String get authPendingAccounts;
+
+  /// No description provided for @authPendingEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun compte n\'attend d\'approbation.'**
+  String get authPendingEmpty;
+
+  /// No description provided for @authApprove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Approuver'**
+  String get authApprove;
+
+  /// No description provided for @authReject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get authReject;
+
+  /// No description provided for @authApprovedNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} peut maintenant se connecter.'**
+  String authApprovedNotice(String name);
+
+  /// No description provided for @authRejectedNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le compte de {name} a été refusé.'**
+  String authRejectedNotice(String name);
+
+  /// No description provided for @authRejectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser ce compte ?'**
+  String get authRejectTitle;
+
+  /// No description provided for @authRejectMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} ne pourra pas se connecter. Le compte est conservé dans l\'historique.'**
+  String authRejectMessage(String name);
+
+  /// No description provided for @authRegisteredOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inscrit le {date}'**
+  String authRegisteredOn(String date);
+
+  /// No description provided for @authViaGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Google'**
+  String get authViaGoogle;
+
+  /// No description provided for @authViaForm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Formulaire'**
+  String get authViaForm;
+
+  /// No description provided for @authRegisterPendingSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un administrateur approuve les nouveaux comptes avant leur première connexion.'**
+  String get authRegisterPendingSubtitle;
 }
 
 class _AppLocalizationsDelegate

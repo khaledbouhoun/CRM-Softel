@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../app/config/app_config.dart';
 import '../../../app/l10n/l10n.dart';
+import '../../../app/routes/app_routes.dart';
 import '../../../app/services/auth/auth_service.dart';
-import '../../../app/theme/app_theme.dart';
+import 'auth_widgets.dart';
 import 'login_controller.dart';
 import 'password_reset_dialog.dart';
 
@@ -27,7 +27,7 @@ class LoginPage extends StatelessWidget {
                   ? Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const _Logo(),
+                        const AuthLogo(),
                         const SizedBox(height: 24),
                         const CircularProgressIndicator(),
                         const SizedBox(height: 16),
@@ -47,7 +47,7 @@ class LoginPage extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                const _Logo(),
+                                const AuthLogo(),
                                 const SizedBox(height: 16),
                                 Text(
                                   tr.authTitle,
@@ -66,7 +66,7 @@ class LoginPage extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 24),
                                 if (c.error.value != null) ...[
-                                  _ErrorBanner(message: c.error.value!),
+                                  AuthErrorBanner(message: c.error.value!),
                                   const SizedBox(height: 16),
                                 ],
                                 TextFormField(
@@ -144,56 +144,20 @@ class LoginPage extends StatelessWidget {
                                 ),
                                 if (c.googleEnabled.value) ...[
                                   const SizedBox(height: 16),
-                                  Row(
-                                    children: [
-                                      const Expanded(child: Divider()),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                        ),
-                                        child: Text(
-                                          tr.authOr,
-                                          style: TextStyle(
-                                            color: theme.hintColor,
-                                          ),
-                                        ),
-                                      ),
-                                      const Expanded(child: Divider()),
-                                    ],
-                                  ),
+                                  AuthOrDivider(label: tr.authOr),
                                   const SizedBox(height: 16),
-                                  OutlinedButton.icon(
+                                  GoogleAuthButton(
                                     key: const Key('login-google'),
-                                    onPressed: c.googleBusy.value
-                                        ? null
-                                        : c.signInWithGoogle,
-                                    style: OutlinedButton.styleFrom(
-                                      minimumSize: const Size.fromHeight(46),
-                                    ),
-                                    icon: c.googleBusy.value
-                                        ? const SizedBox(
-                                            width: 18,
-                                            height: 18,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                            ),
-                                          )
-                                        : const Text(
-                                            'G',
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.w800,
-                                              fontSize: 18,
-                                              color: BrandColors.primary,
-                                            ),
-                                          ),
-                                    label: Text(
-                                      c.googleBusy.value
-                                          ? tr.authGoogleWaiting
-                                          : tr.authContinueGoogle,
-                                    ),
+                                    busy: c.googleBusy.value,
+                                    label: tr.authContinueGoogle,
+                                    busyLabel: tr.authGoogleWaiting,
+                                    onPressed: c.signInWithGoogle,
                                   ),
                                 ],
-                                const SizedBox(height: 12),
+                                const SizedBox(height: 8),
+                                _CreateAccountLink(
+                                  email: () => c.emailController.text,
+                                ),
                                 TextButton.icon(
                                   onPressed: c.openServerSettings,
                                   icon: const Icon(
@@ -216,50 +180,43 @@ class LoginPage extends StatelessWidget {
   }
 }
 
-class _Logo extends StatelessWidget {
-  const _Logo();
+/// "No account yet? Create an account", shown while the server accepts
+/// self-registration (hidden if it is off or cannot be reached).
+class _CreateAccountLink extends StatefulWidget {
+  const _CreateAccountLink({required this.email});
+
+  final String Function() email;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Image.asset('assets/branding/crm-softel-icon.png', width: 56, height: 56),
-      const SizedBox(height: 8),
-      Text(
-        AppConfig.appName,
-        style: Theme.of(context).textTheme.titleMedium
-            ?.copyWith(color: BrandColors.primary, fontWeight: FontWeight.w800),
-      ),
-    ],
-  );
+  State<_CreateAccountLink> createState() => _CreateAccountLinkState();
 }
 
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({required this.message});
-
-  final String message;
+class _CreateAccountLinkState extends State<_CreateAccountLink> {
+  late final Future<bool> _open = Get.find<AuthService>()
+      .registrationConfig()
+      .then((c) => c.enabled, onError: (_) => false);
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      key: const Key('login-error'),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: scheme.errorContainer,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+    future: _open,
+    builder: (context, snapshot) {
+      if (snapshot.data != true) return const SizedBox.shrink();
+      return Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Icon(Icons.error_outline, color: scheme.onErrorContainer, size: 20),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              message,
-              style: TextStyle(color: scheme.onErrorContainer),
-            ),
+          Text(
+            tr.authNoAccount,
+            style: TextStyle(color: Theme.of(context).hintColor),
+          ),
+          TextButton(
+            key: const Key('login-create-account'),
+            onPressed: () =>
+                Get.toNamed(Routes.register, arguments: widget.email().trim()),
+            child: Text(tr.authCreateAccount),
           ),
         ],
-      ),
-    );
-  }
+      );
+    },
+  );
 }

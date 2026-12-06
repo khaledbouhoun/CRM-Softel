@@ -4515,4 +4515,101 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ownerEmployees => 'Employés';
+
+  @override
+  String get authNoAccount => 'Pas encore de compte ?';
+
+  @override
+  String get authCreateAccount => 'Créer un compte';
+
+  @override
+  String get authRegisterTitle => 'Créez votre compte';
+
+  @override
+  String get authFullName => 'Nom complet';
+
+  @override
+  String get authNameRequired => 'Saisissez votre nom complet.';
+
+  @override
+  String get authEmailInvalid => 'Saisissez une adresse e-mail valide.';
+
+  @override
+  String get authConfirmPassword => 'Confirmer le mot de passe';
+
+  @override
+  String get authPasswordsDontMatch =>
+      'Les mots de passe ne correspondent pas.';
+
+  @override
+  String authPasswordRule(int min) {
+    return 'Au moins $min caractères, avec des lettres et des chiffres.';
+  }
+
+  @override
+  String get authRegisterSubmit => 'Créer le compte';
+
+  @override
+  String get authHaveAccount => 'Vous avez déjà un compte ?';
+
+  @override
+  String get authBackToSignIn => 'Se connecter';
+
+  @override
+  String authRegistered(String name) {
+    return 'Bienvenue, $name. Votre compte a été créé.';
+  }
+
+  @override
+  String get authRegistrationClosed =>
+      'La création de compte est désactivée. Demandez à un administrateur de créer votre compte.';
+
+  @override
+  String get authRegisteredPending =>
+      'Votre compte a été créé. Un administrateur doit l\'approuver avant que vous puissiez vous connecter.';
+
+  @override
+  String get authPendingAccounts => 'Comptes en attente';
+
+  @override
+  String get authPendingEmpty => 'Aucun compte n\'attend d\'approbation.';
+
+  @override
+  String get authApprove => 'Approuver';
+
+  @override
+  String get authReject => 'Refuser';
+
+  @override
+  String authApprovedNotice(String name) {
+    return '$name peut maintenant se connecter.';
+  }
+
+  @override
+  String authRejectedNotice(String name) {
+    return 'Le compte de $name a été refusé.';
+  }
+
+  @override
+  String get authRejectTitle => 'Refuser ce compte ?';
+
+  @override
+  String authRejectMessage(String name) {
+    return '$name ne pourra pas se connecter. Le compte est conservé dans l\'historique.';
+  }
+
+  @override
+  String authRegisteredOn(String date) {
+    return 'Inscrit le $date';
+  }
+
+  @override
+  String get authViaGoogle => 'Google';
+
+  @override
+  String get authViaForm => 'Formulaire';
+
+  @override
+  String get authRegisterPendingSubtitle =>
+      'Un administrateur approuve les nouveaux comptes avant leur première connexion.';
 }

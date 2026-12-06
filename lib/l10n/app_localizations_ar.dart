@@ -4470,4 +4470,100 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ownerEmployees => 'الموظفون';
+
+  @override
+  String get authNoAccount => 'ليس لديك حساب؟';
+
+  @override
+  String get authCreateAccount => 'إنشاء حساب';
+
+  @override
+  String get authRegisterTitle => 'أنشئ حسابك';
+
+  @override
+  String get authFullName => 'الاسم الكامل';
+
+  @override
+  String get authNameRequired => 'أدخل اسمك الكامل.';
+
+  @override
+  String get authEmailInvalid => 'أدخل عنوان بريد إلكتروني صالحًا.';
+
+  @override
+  String get authConfirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get authPasswordsDontMatch => 'كلمتا المرور غير متطابقتين.';
+
+  @override
+  String authPasswordRule(int min) {
+    return '$min أحرف على الأقل، تتضمن حروفًا وأرقامًا.';
+  }
+
+  @override
+  String get authRegisterSubmit => 'إنشاء الحساب';
+
+  @override
+  String get authHaveAccount => 'لديك حساب بالفعل؟';
+
+  @override
+  String get authBackToSignIn => 'تسجيل الدخول';
+
+  @override
+  String authRegistered(String name) {
+    return 'مرحبًا $name. تم إنشاء حسابك.';
+  }
+
+  @override
+  String get authRegistrationClosed =>
+      'إنشاء الحسابات معطّل. اطلب من المسؤول إنشاء حسابك.';
+
+  @override
+  String get authRegisteredPending =>
+      'تم إنشاء حسابك. يجب أن يوافق عليه المسؤول قبل أن تتمكن من تسجيل الدخول.';
+
+  @override
+  String get authPendingAccounts => 'حسابات قيد الانتظار';
+
+  @override
+  String get authPendingEmpty => 'لا يوجد حساب بانتظار الموافقة.';
+
+  @override
+  String get authApprove => 'موافقة';
+
+  @override
+  String get authReject => 'رفض';
+
+  @override
+  String authApprovedNotice(String name) {
+    return 'يمكن لـ $name الآن تسجيل الدخول.';
+  }
+
+  @override
+  String authRejectedNotice(String name) {
+    return 'تم رفض حساب $name.';
+  }
+
+  @override
+  String get authRejectTitle => 'رفض هذا الحساب؟';
+
+  @override
+  String authRejectMessage(String name) {
+    return 'لن يتمكن $name من تسجيل الدخول. يُحتفظ بالحساب في السجل.';
+  }
+
+  @override
+  String authRegisteredOn(String date) {
+    return 'سُجّل في $date';
+  }
+
+  @override
+  String get authViaGoogle => 'Google';
+
+  @override
+  String get authViaForm => 'النموذج';
+
+  @override
+  String get authRegisterPendingSubtitle =>
+      'يوافق المسؤول على الحسابات الجديدة قبل أن تتمكن من تسجيل الدخول.';
 }

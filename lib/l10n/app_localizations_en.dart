@@ -4491,4 +4491,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ownerEmployees => 'Employees';
+
+  @override
+  String get authNoAccount => 'No account yet?';
+
+  @override
+  String get authCreateAccount => 'Create an account';
+
+  @override
+  String get authRegisterTitle => 'Create your account';
+
+  @override
+  String get authFullName => 'Full name';
+
+  @override
+  String get authNameRequired => 'Enter your full name.';
+
+  @override
+  String get authEmailInvalid => 'Enter a valid e-mail address.';
+
+  @override
+  String get authConfirmPassword => 'Confirm password';
+
+  @override
+  String get authPasswordsDontMatch => 'The passwords do not match.';
+
+  @override
+  String authPasswordRule(int min) {
+    return 'At least $min characters, with letters and numbers.';
+  }
+
+  @override
+  String get authRegisterSubmit => 'Create account';
+
+  @override
+  String get authHaveAccount => 'Already have an account?';
+
+  @override
+  String get authBackToSignIn => 'Sign in';
+
+  @override
+  String authRegistered(String name) {
+    return 'Welcome, $name. Your account has been created.';
+  }
+
+  @override
+  String get authRegistrationClosed =>
+      'Account creation is disabled. Ask an administrator to create your account.';
+
+  @override
+  String get authRegisteredPending =>
+      'Your account has been created. An administrator must approve it before you can sign in.';
+
+  @override
+  String get authPendingAccounts => 'Pending accounts';
+
+  @override
+  String get authPendingEmpty => 'No account is waiting for approval.';
+
+  @override
+  String get authApprove => 'Approve';
+
+  @override
+  String get authReject => 'Reject';
+
+  @override
+  String authApprovedNotice(String name) {
+    return '$name can now sign in.';
+  }
+
+  @override
+  String authRejectedNotice(String name) {
+    return 'The account of $name has been rejected.';
+  }
+
+  @override
+  String get authRejectTitle => 'Reject this account?';
+
+  @override
+  String authRejectMessage(String name) {
+    return '$name will not be able to sign in. The account is kept in the history.';
+  }
+
+  @override
+  String authRegisteredOn(String date) {
+    return 'Registered $date';
+  }
+
+  @override
+  String get authViaGoogle => 'Google';
+
+  @override
+  String get authViaForm => 'Form';
+
+  @override
+  String get authRegisterPendingSubtitle =>
+      'An administrator approves new accounts before they can sign in.';
 }

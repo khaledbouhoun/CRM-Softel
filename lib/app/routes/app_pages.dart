@@ -44,6 +44,7 @@ import '../../features/settings/presentation/pages/prospect_form_options_setting
 import '../../features/settings/presentation/pages/stages_settings_page.dart';
 import '../../features/workflow_settings/presentation/workflow_settings_page.dart';
 import '../../features/auth/presentation/login_page.dart';
+import '../../features/auth/presentation/register_page.dart';
 import '../services/auth/auth_service.dart';
 import 'app_routes.dart';
 
@@ -68,6 +69,13 @@ abstract final class AppPages {
     GetPage(
       name: Routes.login,
       page: () => const LoginPage(),
+      transition: _transition,
+      transitionDuration: _duration,
+      curve: _curve,
+    ),
+    GetPage(
+      name: Routes.register,
+      page: () => const RegisterPage(),
       transition: _transition,
       transitionDuration: _duration,
       curve: _curve,
@@ -276,7 +284,7 @@ abstract final class AppPages {
     ),
   ]);
 
-  static const _public = {Routes.login, Routes.settings};
+  static const _public = {Routes.login, Routes.register, Routes.settings};
 
   static List<GetPage<dynamic>> _guarded(List<GetPage<dynamic>> pages) => [
     for (final page in pages)

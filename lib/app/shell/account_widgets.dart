@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../core/network/api_exceptions.dart';
 import '../../core/widgets/app_feedback.dart';
 import '../../core/widgets/confirm_dialog.dart';
+import '../../features/auth/presentation/pending_accounts_dialog.dart';
 import '../l10n/l10n.dart';
 import '../routes/app_routes.dart';
 import '../services/auth/auth_service.dart';
@@ -123,7 +124,8 @@ class OwnerFilterMenu extends StatelessWidget {
       );
 }
 
-/// Signed-in employee: name, role, change password and sign out.
+/// Signed-in employee: name, role, pending accounts (administrators),
+/// change password and sign out.
 class AccountMenu extends StatelessWidget {
   const AccountMenu({super.key});
 
@@ -142,6 +144,7 @@ class AccountMenu extends StatelessWidget {
         position: PopupMenuPosition.under,
         onSelected: (action) => switch (action) {
           'password' => Get.dialog<void>(const _ChangePasswordDialog()),
+          'pending' => showPendingAccountsDialog(),
           _ => _signOut(auth),
         },
         itemBuilder: (_) => [
@@ -169,6 +172,18 @@ class AccountMenu extends StatelessWidget {
             ),
           ),
           const PopupMenuDivider(),
+          if (employee.can('employees.manage'))
+            PopupMenuItem(
+              key: const Key('account-pending'),
+              value: 'pending',
+              child: Row(
+                children: [
+                  const Icon(Icons.how_to_reg_outlined, size: 18),
+                  const SizedBox(width: 10),
+                  Text(tr.authPendingAccounts),
+                ],
+              ),
+            ),
           PopupMenuItem(
             value: 'password',
             child: Row(

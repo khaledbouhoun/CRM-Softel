@@ -12,6 +12,41 @@ import 'token_store.dart';
 
 enum AuthStatus { unknown, signedOut, signedIn }
 
+/// A self-registered account waiting for an administrator.
+class PendingAccount {
+  const PendingAccount({
+    required this.id,
+    required this.name,
+    required this.email,
+    this.viaGoogle = false,
+    this.registeredAt,
+  });
+
+  factory PendingAccount.fromJson(Map<String, dynamic> json) => PendingAccount(
+    id: (json['id'] as num).toInt(),
+    name: json['name']?.toString() ?? '',
+    email: json['email']?.toString() ?? '',
+    viaGoogle: json['registered_via'] == 'google',
+    registeredAt: DateTime.tryParse(json['created_at']?.toString() ?? ''),
+  );
+
+  final int id;
+  final String name;
+  final String email;
+  final bool viaGoogle;
+  final DateTime? registeredAt;
+}
+
+class RegistrationConfig {
+  const RegistrationConfig({
+    required this.enabled,
+    this.passwordMinLength = 10,
+  });
+
+  final bool enabled;
+  final int passwordMinLength;
+}
+
 /// Employee session for the whole app: token storage, sign-in (password or
 /// Google), session restore on start-up and sign-out.
 ///
@@ -81,6 +116,52 @@ class AuthService extends GetxService {
       },
     );
     await _accept(ApiResponse.object(body));
+  }
+
+  /// Creates an employee account that waits for an administrator's
+  /// approval: nobody is signed in. The server decides the role and
+  /// permissions; nothing else is sent. Returns the server's message.
+  Future<String> register({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    final body = await _api.post(
+      '/auth/register',
+      data: {
+        'name': name.trim(),
+        'email': email.trim(),
+        'password': password,
+        'password_confirmation': password,
+      },
+    );
+    return body is Map && body['message'] is String
+        ? body['message'] as String
+        : '';
+  }
+
+  /// Self-registered accounts awaiting approval (administrators only).
+  Future<List<PendingAccount>> pendingAccounts() async {
+    final body = await _api.get(
+      '/employees',
+      query: {'approval_status': 'pending'},
+    );
+    return ApiResponse.list(body, PendingAccount.fromJson);
+  }
+
+  Future<void> approveAccount(int id) => _api.post('/employees/$id/approve');
+
+  Future<void> rejectAccount(int id) => _api.post('/employees/$id/reject');
+
+  /// Whether the server accepts new accounts, and its password length.
+  Future<RegistrationConfig> registrationConfig() async {
+    final data = ApiResponse.object(
+      await _api.get('/auth/registration/config'),
+    );
+    return RegistrationConfig(
+      enabled: data['enabled'] == true,
+      passwordMinLength: (data['password_min_length'] as num?)?.toInt() ?? 10,
+    );
   }
 
   /// Null when the server has no Google client configured.
